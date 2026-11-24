@@ -8,7 +8,7 @@
 | Estimación | PENDIENTE |
 | Responsable | PENDIENTE |
 | Sprint/semana | PENDIENTE |
-| Estado | Propuesto |
+| Estado | Implementado, pendiente de PR |
 
 ## Historia
 Como **estudiante**, quiero **ver el cumplimiento de mis metas según evidencias validadas**, para **conocer mi avance real**.

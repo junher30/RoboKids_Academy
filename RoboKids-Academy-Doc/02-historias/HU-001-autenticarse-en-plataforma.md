@@ -8,7 +8,7 @@
 | Estimación | PENDIENTE |
 | Responsable | PENDIENTE |
 | Sprint/semana | PENDIENTE |
-| Estado | Propuesto |
+| Estado | Implementado, pendiente de PR |
 
 ## Historia
 Como **usuario registrado**, quiero **iniciar sesión con mis credenciales**, para **acceder a las funcionalidades que me corresponden**.

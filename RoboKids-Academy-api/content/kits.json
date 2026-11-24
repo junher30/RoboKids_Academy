@@ -1,0 +1,467 @@
+[
+  {
+    "codigo": "robot-explorador",
+    "titulo": "Robot explorador",
+    "descripcion": "Arma un robot con ruedas y descubre cómo evita obstáculos.",
+    "categoria": "Robótica",
+    "nivel": "Inicial",
+    "objetivos": "Reconocer las partes de un robot móvil y explicar cómo percibe y actúa.",
+    "armado": {
+      "pasos": [
+        {
+          "id": "chasis",
+          "nombre": "Chasis",
+          "instruccion": "Empieza por la base plana: sostiene todas las demás piezas.",
+          "partes": [
+            {
+              "forma": "caja",
+              "tamano": [
+                8,
+                0.4,
+                4.4
+              ],
+              "posicion": [
+                0,
+                2.2,
+                0
+              ],
+              "rotacion": [
+                0,
+                0,
+                0
+              ],
+              "color": "azul"
+            }
+          ]
+        },
+        {
+          "id": "motor-izq",
+          "nombre": "Motor izquierdo",
+          "instruccion": "Coloca el motor izquierdo debajo del chasis, en la parte trasera.",
+          "partes": [
+            {
+              "forma": "caja",
+              "tamano": [
+                1.8,
+                1.1,
+                1.1
+              ],
+              "posicion": [
+                -2,
+                1.45,
+                1.65
+              ],
+              "rotacion": [
+                0,
+                0,
+                0
+              ],
+              "color": "gris"
+            }
+          ]
+        },
+        {
+          "id": "motor-der",
+          "nombre": "Motor derecho",
+          "instruccion": "Coloca el motor derecho frente al primero.",
+          "partes": [
+            {
+              "forma": "caja",
+              "tamano": [
+                1.8,
+                1.1,
+                1.1
+              ],
+              "posicion": [
+                -2,
+                1.45,
+                -1.65
+              ],
+              "rotacion": [
+                0,
+                0,
+                0
+              ],
+              "color": "gris"
+            }
+          ]
+        },
+        {
+          "id": "rueda-izq",
+          "nombre": "Rueda izquierda",
+          "instruccion": "Encaja la rueda izquierda en el eje de su motor.",
+          "partes": [
+            {
+              "forma": "cilindro",
+              "tamano": [
+                1.4,
+                0.7
+              ],
+              "posicion": [
+                -2,
+                1.4,
+                2.7
+              ],
+              "rotacion": [
+                90,
+                0,
+                0
+              ],
+              "color": "carbon"
+            },
+            {
+              "forma": "cilindro",
+              "tamano": [
+                0.6,
+                0.76
+              ],
+              "posicion": [
+                -2,
+                1.4,
+                2.7
+              ],
+              "rotacion": [
+                90,
+                0,
+                0
+              ],
+              "color": "amarillo"
+            }
+          ]
+        },
+        {
+          "id": "rueda-der",
+          "nombre": "Rueda derecha",
+          "instruccion": "Encaja la otra rueda en el motor derecho.",
+          "partes": [
+            {
+              "forma": "cilindro",
+              "tamano": [
+                1.4,
+                0.7
+              ],
+              "posicion": [
+                -2,
+                1.4,
+                -2.7
+              ],
+              "rotacion": [
+                90,
+                0,
+                0
+              ],
+              "color": "carbon"
+            },
+            {
+              "forma": "cilindro",
+              "tamano": [
+                0.6,
+                0.76
+              ],
+              "posicion": [
+                -2,
+                1.4,
+                -2.7
+              ],
+              "rotacion": [
+                90,
+                0,
+                0
+              ],
+              "color": "amarillo"
+            }
+          ]
+        },
+        {
+          "id": "rueda-loca",
+          "nombre": "Rueda loca",
+          "instruccion": "Pon la bola de apoyo debajo de la parte delantera.",
+          "partes": [
+            {
+              "forma": "esfera",
+              "tamano": [
+                1
+              ],
+              "posicion": [
+                3,
+                1,
+                0
+              ],
+              "rotacion": [
+                0,
+                0,
+                0
+              ],
+              "color": "naranja"
+            }
+          ]
+        },
+        {
+          "id": "bateria",
+          "nombre": "Portabaterías",
+          "instruccion": "Fija el portabaterías vacío encima, sobre los motores.",
+          "partes": [
+            {
+              "forma": "caja",
+              "tamano": [
+                2.8,
+                1.2,
+                3
+              ],
+              "posicion": [
+                -2,
+                3,
+                0
+              ],
+              "rotacion": [
+                0,
+                0,
+                0
+              ],
+              "color": "carbon"
+            }
+          ]
+        },
+        {
+          "id": "placa",
+          "nombre": "Placa de control",
+          "instruccion": "Coloca la placa de control en el centro del chasis.",
+          "partes": [
+            {
+              "forma": "caja",
+              "tamano": [
+                2.6,
+                0.25,
+                2.8
+              ],
+              "posicion": [
+                1.1,
+                2.53,
+                0
+              ],
+              "rotacion": [
+                0,
+                0,
+                0
+              ],
+              "color": "purpura"
+            },
+            {
+              "forma": "caja",
+              "tamano": [
+                0.9,
+                0.25,
+                0.9
+              ],
+              "posicion": [
+                1.1,
+                2.78,
+                0
+              ],
+              "rotacion": [
+                0,
+                0,
+                0
+              ],
+              "color": "carbon"
+            }
+          ]
+        },
+        {
+          "id": "sensor",
+          "nombre": "Sensor de distancia",
+          "instruccion": "Termina con el sensor, mirando hacia delante.",
+          "partes": [
+            {
+              "forma": "caja",
+              "tamano": [
+                0.4,
+                1.6,
+                3.2
+              ],
+              "posicion": [
+                3.6,
+                3.2,
+                0
+              ],
+              "rotacion": [
+                0,
+                0,
+                0
+              ],
+              "color": "rojo"
+            },
+            {
+              "forma": "cilindro",
+              "tamano": [
+                0.55,
+                0.5
+              ],
+              "posicion": [
+                3.95,
+                3.3,
+                0.8
+              ],
+              "rotacion": [
+                0,
+                0,
+                90
+              ],
+              "color": "gris"
+            },
+            {
+              "forma": "cilindro",
+              "tamano": [
+                0.55,
+                0.5
+              ],
+              "posicion": [
+                3.95,
+                3.3,
+                -0.8
+              ],
+              "rotacion": [
+                0,
+                0,
+                90
+              ],
+              "color": "gris"
+            }
+          ]
+        }
+      ]
+    },
+    "materiales": [
+      {
+        "nombre": "Chasis",
+        "cantidad": 1,
+        "funcion": "Sostiene las piezas"
+      },
+      {
+        "nombre": "Motor",
+        "cantidad": 2,
+        "funcion": "Hace girar una rueda"
+      },
+      {
+        "nombre": "Rueda",
+        "cantidad": 2,
+        "funcion": "Mueve el robot"
+      },
+      {
+        "nombre": "Rueda loca",
+        "cantidad": 1,
+        "funcion": "Da el tercer punto de apoyo"
+      },
+      {
+        "nombre": "Portabaterías",
+        "cantidad": 1,
+        "funcion": "Guarda la energía",
+        "seguridad": "Mantenlo sin baterías durante el armado. Pide ayuda a una persona adulta para colocarlas."
+      },
+      {
+        "nombre": "Placa de control",
+        "cantidad": 1,
+        "funcion": "Ejecuta las instrucciones"
+      },
+      {
+        "nombre": "Sensor de distancia",
+        "cantidad": 1,
+        "funcion": "Detecta obstáculos"
+      }
+    ],
+    "etapas": [
+      {
+        "tipo": "explora",
+        "titulo": "Explora",
+        "contenido": "¿Has visto una aspiradora que esquiva los muebles? Es un robot móvil: percibe su entorno, decide y se mueve.\n\nPiensa en un lugar de tu comunidad donde un robot explorador podría ayudar."
+      },
+      {
+        "tipo": "descubre",
+        "titulo": "Descubre",
+        "contenido": "Un robot repite un ciclo: el sensor mide, el programa decide y los motores actúan.\n\nSi una rueda gira más rápido que la otra, el robot cambia de dirección."
+      },
+      {
+        "tipo": "conoce",
+        "titulo": "Conoce tu kit",
+        "contenido": "Revisa la lista de materiales y localiza cada pieza. Comprueba que no falte ninguna antes de empezar."
+      },
+      {
+        "tipo": "construye",
+        "titulo": "Construye",
+        "contenido": "Practica el montaje en el armado 3D. Después, monta tu kit físico con las baterías retiradas y sigue las indicaciones de tu profesor."
+      },
+      {
+        "tipo": "experimenta",
+        "titulo": "Experimenta",
+        "contenido": "Programa un recorrido con bloques. Cambia una sola instrucción y observa qué ocurre. Anota el resultado de tres intentos."
+      },
+      {
+        "tipo": "conecta",
+        "titulo": "Conecta",
+        "contenido": "Ciencia: observas y compruebas ideas. Tecnología: usas sensores. Ingeniería: montas una estructura estable. Matemáticas: mides distancias y giros."
+      },
+      {
+        "tipo": "demuestra",
+        "titulo": "Demuestra",
+        "contenido": "Prepara una explicación breve de tu robot: qué hace, qué pieza lo permite y qué problema podría resolver."
+      },
+      {
+        "tipo": "reflexiona",
+        "titulo": "Reflexiona",
+        "contenido": "¿Qué parte fue más difícil? ¿Qué cambiarías? Escribe una mejora y explica por qué ayudaría."
+      }
+    ]
+  },
+  {
+    "codigo": "componentes",
+    "titulo": "Reconocer los componentes del kit",
+    "descripcion": "Aprende paso a paso con tu kit.",
+    "categoria": "Robótica",
+    "nivel": "Inicial",
+    "objetivos": "",
+    "materiales": [],
+    "etapas": [
+      {
+        "tipo": "observar",
+        "titulo": "Observar",
+        "contenido": "Observa las piezas del kit y dibuja las que reconoces."
+      },
+      {
+        "tipo": "explorar",
+        "titulo": "Explorar",
+        "contenido": "Agrupa las piezas según su función: estructura, conexión o movimiento."
+      },
+      {
+        "tipo": "explicar",
+        "titulo": "Explicar",
+        "contenido": "Escoge dos piezas y explica qué ocurriría si faltara una de ellas."
+      }
+    ]
+  },
+  {
+    "codigo": "circuito",
+    "titulo": "Construir un circuito",
+    "descripcion": "Aprende paso a paso con tu kit.",
+    "categoria": "Electrónica",
+    "nivel": "Inicial",
+    "objetivos": "",
+    "materiales": [],
+    "etapas": [
+      {
+        "tipo": "observar",
+        "titulo": "Observar",
+        "contenido": "Dibuja un recorrido cerrado entre una pila y una lámpara."
+      },
+      {
+        "tipo": "explorar",
+        "titulo": "Explorar",
+        "contenido": "Con el kit desconectado, compara tu dibujo con el esquema del manual. Localiza el interruptor."
+      },
+      {
+        "tipo": "explicar",
+        "titulo": "Explicar",
+        "contenido": "Marca en tu dibujo dónde se interrumpe el recorrido al abrir el interruptor."
+      }
+    ]
+  }
+]

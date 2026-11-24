@@ -1,0 +1,275 @@
+openapi: 3.1.0
+info:
+  title: RoboKids Academy API
+  version: 0.1.0
+  description: Solo rutas implementadas.
+servers:
+  - url: /v1
+security:
+  - session: []
+paths:
+  /health:
+    get:
+      security: []
+      responses: { '200': { description: Servicio disponible } }
+  /auth/login:
+    post:
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [email, password]
+              properties:
+                email: { type: string, maxLength: 254 }
+                password: { type: string, maxLength: 256 }
+                remember: { type: boolean }
+      responses:
+        '200': { description: Sesión creada, content: { application/json: { schema: { $ref: '#/components/schemas/Account' } } } }
+        '400': { description: Datos inválidos }
+        '401': { description: Acceso denegado sin indicar el motivo }
+        '429': { description: Demasiados intentos }
+  /auth/logout:
+    post:
+      security: []
+      responses: { '204': { description: Sesión cerrada } }
+  /me:
+    get:
+      responses:
+        '200': { description: Cuenta actual, content: { application/json: { schema: { $ref: '#/components/schemas/Account' } } } }
+        '401': { description: Sin sesión vigente }
+  /groups:
+    get:
+      description: Grupos propios. Requiere grupos.administrar.
+      responses:
+        '200': { description: Lista de grupos, content: { application/json: { schema: { type: array, items: { $ref: '#/components/schemas/Group' } } } } }
+        '401': { description: Sin sesión vigente }
+        '403': { description: Sin permiso }
+    post:
+      description: Crear un grupo
+      requestBody: { required: true, content: { application/json: { schema: { type: object, properties: { nombre: { type: string } } } } } }
+      responses:
+        '201': { description: Grupo }
+        '400': { description: Datos inválidos }
+        '401': { description: Sin sesión vigente }
+        '403': { description: Sin permiso }
+  /groups/{id}/activities:
+    get:
+      description: Actividades de un grupo propio. Requiere grupos.administrar.
+      parameters:
+        - { name: id, in: path, required: true, schema: { type: string, format: uuid } }
+      responses:
+        '200': { description: Lista de actividades, content: { application/json: { schema: { type: array, items: { $ref: '#/components/schemas/Activity' } } } } }
+        '400': { description: Identificador inválido }
+        '401': { description: Sin sesión vigente }
+        '403': { description: Grupo ajeno o inexistente, o sin permiso }
+    post:
+      description: Crear una actividad
+      requestBody: { required: true, content: { application/json: { schema: { type: object, properties: { asignacionId: { type: string }, titulo: { type: string }, instrucciones: { type: string }, modalidad: { type: string } } } } } }
+      parameters:
+        - { name: id, in: path, required: true, schema: { type: string, format: uuid } }
+      responses:
+        '201': { description: Actividad }
+        '400': { description: Datos inválidos }
+        '401': { description: Sin sesión vigente }
+        '403': { description: Sin permiso }
+  /kits:
+    get:
+      description: Kits publicados y avance propio
+      responses:
+        '200': { description: Lista }
+        '401': { description: Sin sesión vigente }
+  /kits/versions/{id}:
+    get:
+      description: Versión publicada con etapas, materiales y armado
+      parameters:
+        - { name: id, in: path, required: true, schema: { type: string, format: uuid } }
+      responses:
+        '200': { description: Versión del kit }
+        '401': { description: Sin sesión vigente }
+        '404': { description: No disponible }
+  /kits/versions/{id}/assembly:
+    put:
+      description: Piezas colocadas
+      parameters:
+        - { name: id, in: path, required: true, schema: { type: string, format: uuid } }
+      requestBody: { required: true, content: { application/json: { schema: { type: object, required: [pasos], properties: { pasos: { type: integer } } } } } }
+      responses:
+        '204': { description: Guardado }
+        '400': { description: Datos inválidos }
+        '401': { description: Sin sesión vigente }
+        '403': { description: Sin permiso }
+        '404': { description: No disponible }
+  /kits/stages/{id}/progress:
+    put:
+      description: Avance propio de una etapa
+      parameters:
+        - { name: id, in: path, required: true, schema: { type: string, format: uuid } }
+      requestBody: { required: true, content: { application/json: { schema: { type: object, required: [completada], properties: { completada: { type: boolean } } } } } }
+      responses:
+        '204': { description: Guardado }
+        '400': { description: Datos inválidos }
+        '401': { description: Sin sesión vigente }
+        '403': { description: Sin permiso }
+        '404': { description: No disponible }
+  /learning:
+    get:
+      description: Asignaciones y actividades del estudiante
+      responses:
+        '200': { description: Lista }
+        '401': { description: Sin sesión vigente }
+        '403': { description: Sin permiso }
+  /activities/{id}/submissions:
+    post:
+      description: Entrega de un enlace
+      parameters:
+        - { name: id, in: path, required: true, schema: { type: string, format: uuid } }
+      requestBody: { required: true, content: { application/json: { schema: { type: object, required: [enlace], properties: { enlace: { type: string } } } } } }
+      responses:
+        '200': { description: Entrega }
+        '400': { description: Datos inválidos }
+        '401': { description: Sin sesión vigente }
+        '403': { description: Sin permiso }
+        '409': { description: Ya existe otra entrega }
+  /projects:
+    get:
+      description: Proyectos propios
+      responses:
+        '200': { description: Lista }
+        '401': { description: Sin sesión vigente }
+        '403': { description: Sin permiso }
+    post:
+      description: Crear proyecto de bloques
+      requestBody: { required: true, content: { application/json: { schema: { type: object, required: [titulo, tipo], properties: { titulo: { type: string }, tipo: { type: string } } } } } }
+      responses:
+        '201': { description: Creado }
+        '400': { description: Datos inválidos }
+        '401': { description: Sin sesión vigente }
+        '403': { description: Sin permiso }
+  /projects/{id}:
+    get:
+      description: Proyecto propio con su última versión
+      parameters:
+        - { name: id, in: path, required: true, schema: { type: string, format: uuid } }
+      responses:
+        '200': { description: Proyecto }
+        '401': { description: Sin sesión vigente }
+        '403': { description: Sin permiso }
+        '404': { description: No disponible }
+  /projects/{id}/versions:
+    put:
+      description: Guardar una versión
+      parameters:
+        - { name: id, in: path, required: true, schema: { type: string, format: uuid } }
+      requestBody: { required: true, content: { application/json: { schema: { type: object, required: [contenido, expectedVersion], properties: { contenido: { type: object }, expectedVersion: { type: integer } } } } } }
+      responses:
+        '200': { description: Versión guardada }
+        '400': { description: Datos inválidos }
+        '401': { description: Sin sesión vigente }
+        '403': { description: Sin permiso }
+        '404': { description: No disponible }
+        '409': { description: Conflicto de versión }
+  /submissions/{id}/reviews:
+    post:
+      description: Revisar una entrega de un grupo propio
+      parameters:
+        - { name: id, in: path, required: true, schema: { type: string, format: uuid } }
+      requestBody: { required: true, content: { application/json: { schema: { type: object, required: [retroalimentacion, validada], properties: { retroalimentacion: { type: string }, validada: { type: boolean } } } } } }
+      responses:
+        '200': { description: Revisión }
+        '400': { description: Datos inválidos }
+        '401': { description: Sin sesión vigente }
+        '403': { description: Sin permiso }
+        '409': { description: La meta ya fue alcanzada }
+  /activities/{id}/goals:
+    post:
+      description: Definir la meta e insignia de una actividad propia
+      parameters:
+        - { name: id, in: path, required: true, schema: { type: string, format: uuid } }
+      requestBody: { required: true, content: { application/json: { schema: { type: object, required: [nombre, condicion, insignia], properties: { nombre: { type: string }, condicion: { type: string }, insignia: { type: string } } } } } }
+      responses:
+        '201': { description: Meta }
+        '400': { description: Datos inválidos }
+        '401': { description: Sin sesión vigente }
+        '403': { description: Sin permiso }
+        '409': { description: Ya existe una meta }
+  /rewards/me:
+    get:
+      description: Metas e insignias propias
+      responses:
+        '200': { description: Metas e insignias }
+        '401': { description: Sin sesión vigente }
+        '403': { description: Sin permiso }
+  /groups/{id}:
+    parameters:
+      - { name: id, in: path, required: true, schema: { type: string, format: uuid } }
+    get:
+      description: Detalle de un grupo propio
+      responses:
+        '200': { description: Grupo }
+        '400': { description: Datos inválidos }
+        '401': { description: Sin sesión vigente }
+        '403': { description: Sin permiso }
+    patch:
+      description: Cambiar el nombre
+      requestBody: { required: true, content: { application/json: { schema: { type: object, properties: { nombre: { type: string } } } } } }
+      responses:
+        '200': { description: Grupo }
+        '400': { description: Datos inválidos }
+        '401': { description: Sin sesión vigente }
+        '403': { description: Sin permiso }
+  /groups/{id}/members:
+    parameters:
+      - { name: id, in: path, required: true, schema: { type: string, format: uuid } }
+    post:
+      description: Vincular un estudiante
+      requestBody: { required: true, content: { application/json: { schema: { type: object, properties: { email: { type: string } } } } } }
+      responses:
+        '201': { description: Estudiante }
+        '400': { description: Datos inválidos }
+        '401': { description: Sin sesión vigente }
+        '403': { description: Sin permiso }
+        '404': { description: Estudiante no disponible }
+  /groups/{id}/members/{studentId}:
+    parameters:
+      - { name: id, in: path, required: true, schema: { type: string, format: uuid } }
+      - { name: studentId, in: path, required: true, schema: { type: string, format: uuid } }
+    delete:
+      description: Retirar un estudiante
+      responses:
+        '204': { description: Retirado }
+        '400': { description: Datos inválidos }
+        '401': { description: Sin sesión vigente }
+        '403': { description: Sin permiso }
+  /groups/{id}/assignments:
+    parameters:
+      - { name: id, in: path, required: true, schema: { type: string, format: uuid } }
+    post:
+      description: Asignar un kit publicado
+      requestBody: { required: true, content: { application/json: { schema: { type: object, properties: { versionKitId: { type: string }, estudianteId: { type: string } } } } } }
+      responses:
+        '201': { description: Asignación }
+        '400': { description: Datos inválidos }
+        '401': { description: Sin sesión vigente }
+        '403': { description: Sin permiso }
+        '409': { description: Ya asignado }
+components:
+  securitySchemes:
+    session: { type: apiKey, in: cookie, name: rk_session }
+  schemas:
+    Account:
+      type: object
+      properties:
+        id: { type: string, format: uuid }
+        nombre: { type: string }
+        email: { type: string }
+        roles: { type: array, items: { type: string, enum: [estudiante, profesor, administrador] } }
+        permisos: { type: array, items: { type: string } }
+    Group:
+      type: object
+      properties: { id: { type: string, format: uuid }, nombre: { type: string } }
+    Activity:
+      type: object
+      properties: { id: { type: string, format: uuid }, titulo: { type: string }, instrucciones: { type: string }, meta: { type: [object, "null"] }, entregas: { type: array, items: { type: object } } }

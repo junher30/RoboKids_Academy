@@ -52,6 +52,9 @@ erDiagram
 | `Usuario` | `id`, `nombre`, `email`, `password_hash`, `estado`, `created_at` | Cuentas y perfiles: RF-001, 003, 005, 006 |
 | `Rol`, `Permiso`, `UsuarioRol` | `id`, `codigo`, claves de asociación | RBAC: RF-002 |
 | `TokenRecuperacion` | `id`, `usuario_id`, `token_hash`, `expira_at`, `usado_at` | Recuperación: RF-004 |
+| `RolPermiso` | `rol_id`, `permiso_id` | Permisos de cada rol: RF-002 |
+| `Sesion` | `token_hash`, `usuario_id`, `expira_at` | Sesiones revocables: RF-001 |
+| `IntentoAcceso` | `id`, `email`, `ip`, `created_at` | Límite de intentos: RNF-002 |
 | `Curso` | `id`, `nombre`, `estado` | Cursos: RF-009 |
 | `Grupo` | `id`, `curso_id`, `profesor_id`, `nombre` | Grupos: RF-007, 008 |
 | `MembresiaGrupo` | `id`, `grupo_id`, `estudiante_id`, `estado` | Matrícula/vinculación: RF-008 |
@@ -93,3 +96,14 @@ erDiagram
 - Las calificaciones nunca se infieren directamente de los puntos XP.
 
 > PENDIENTE: aprobar invariantes, normalización, índices, tipos de archivos y soporte para versiones históricas en informes.
+
+## 5. Estado físico
+
+Migraciones de `RoboKids-Academy-api`: `20261124000000_identity`, `20261124010000_learning`, `20261124020000_rewards` y `20261124030000_classroom`.
+
+- `Progreso` se divide en `ProgresoEtapa` y `ProgresoArmado`.
+- `VersionKit.armado` guarda los pasos del modelo 3D como JSON.
+- `Evidencia` todavía no existe: `Entrega.enlace` guarda el enlace.
+- `Adjudicacion` es única por regla y estudiante. Una actividad admite una meta; no se puede retirar una validación con meta alcanzada.
+- `Actividad.modalidad` solo admite `enlace`. Una versión de kit se asigna una vez por destinatario; el índice `asignacion_destinatario_key` se define en SQL porque Prisma no expresa `NULLS NOT DISTINCT`.
+- Faltan cursos, recursos, competencias, cuestionarios, XP y niveles, y los campos de fecha y estado de actividades.

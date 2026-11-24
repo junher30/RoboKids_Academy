@@ -8,7 +8,7 @@
 | Estimación | PENDIENTE |
 | Responsable | PENDIENTE |
 | Sprint/semana | PENDIENTE |
-| Estado | Propuesto |
+| Estado | Implementado parcialmente, pendiente de PR |
 
 ## Historia
 Como **estudiante**, quiero **consultar los kits educativos publicados**, para **explorar las experiencias STEM disponibles**.

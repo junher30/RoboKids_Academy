@@ -8,7 +8,7 @@
 | Estimación | PENDIENTE |
 | Responsable | PENDIENTE |
 | Sprint/semana | PENDIENTE |
-| Estado | Propuesto |
+| Estado | Implementado, pendiente de PR |
 
 ## Historia
 Como **profesor**, quiero **crear actividades vinculadas con experiencias STEM**, para **evaluar los conocimientos y el trabajo de mis estudiantes**.

@@ -9,7 +9,7 @@
 
 Definir los límites técnicos, las dependencias y los mecanismos necesarios para cubrir el catálogo de [RF](../01-requerimientos/RF.md), [RNF](../01-requerimientos/RNF.md), [necesidades](../01-requerimientos/necesidades.md) y [HU](../02-historias/README.md), sin reproducir sus definiciones. Los detalles de entidades están en [modelo-datos.md](modelo-datos.md), rutas y contratos en [api.md](api.md), decisiones en [ADR](adr/) y diagramas editables en [04-diagramas](../04-diagramas/).
 
-> PENDIENTE: confirmar alcance MVP, responsables, hosting, presupuesto, concurrencia, retención y requisitos legales aplicables a datos de menores. Ninguna tecnología, versión o decisión de este documento se considera aprobada.
+> PENDIENTE: confirmar alcance MVP, responsables, hosting, presupuesto, concurrencia, retención y requisitos legales aplicables a datos de menores. Solo se considera aprobado lo indicado en [ADR-005](adr/ADR-005-stack-mvp.md).
 
 ## 2. Principios
 
@@ -77,7 +77,11 @@ Los módulos internos de `api` no son repositorios independientes: `identity`, `
 
 La atribución de RF es un **mapa arquitectónico**, no altera la fuente canónica [RF.md](../01-requerimientos/RF.md) ni su prioridad [moscow.md](../01-requerimientos/moscow.md).
 
-## 6. Stack propuesto (no aprobado)
+## 6. Stack
+
+Next.js, NestJS, Prisma y PostgreSQL están aprobados en [ADR-005](adr/ADR-005-stack-mvp.md). El resto sigue propuesto.
+
+La web usa además Blockly (bloques) y Three.js (armado 3D). Los bloques se interpretan en el navegador, sin generar ni evaluar código; por eso no requieren el `runner`. Python sigue pendiente de [ADR-002](adr/ADR-002-ejecucion-aislada.md). El armado 3D es un visor guiado sin física: no es la simulación tridimensional avanzada excluida del alcance.
 
 | Capa | Tecnología candidata | Versión |
 |---|---|---|
@@ -171,5 +175,6 @@ Despliegue propuesto para piloto: un host con reverse proxy, `web`, `api`, Postg
 - [ADR-002](adr/ADR-002-ejecucion-aislada.md): entorno seguro de ejecución.
 - [ADR-003](adr/ADR-003-contenido-versionado.md): versiones de kits.
 - [ADR-004](adr/ADR-004-recompensas-idempotentes.md): adjudicación única de recompensas.
+- [ADR-005](adr/ADR-005-stack-mvp.md): stack del MVP.
 
-Todos los ADR están **Propuestos**, no aceptados. Véanse el modelo y contrato API antes de implementación. La documentación no declara cumplimiento de los 50 RF, solo diseño conceptual de su soporte.
+ADR-001 a ADR-004 están **Propuestos**; ADR-005 está aceptado. Véanse el modelo y contrato API antes de implementación. La documentación no declara cumplimiento de los 50 RF, solo diseño conceptual de su soporte.

@@ -1,0 +1,28 @@
+@import "tailwindcss";
+
+/* Paleta de marca. Única definición de colores del sitio. */
+@theme {
+  --color-*: initial;
+  --color-rojo: #E53935;
+  --color-azul: #3F51B5;
+  --color-purpura: #7B1FA2;
+  --color-naranja: #FB8C00;
+  --color-amarillo: #FBC02D;
+  --color-carbon: #212121;
+  --color-gris: #E0E0E0;
+  --color-blanco: #FFFFFF;
+  --font-sans: "Montserrat Variable", ui-sans-serif, system-ui, sans-serif;
+}
+
+@layer base {
+  body { @apply bg-blanco text-carbon font-sans antialiased; }
+  :focus-visible { outline: 3px solid var(--color-purpura); outline-offset: 3px; }
+  button { cursor: pointer; }
+  button:disabled { cursor: not-allowed; }
+}
+
+/* Categorías de Blockly con tamaño cómodo para tocar. Blockly inserta sus estilos después. */
+body .blocklyToolboxCategory { height: auto; min-height: 44px; display: flex; align-items: center; }
+body .blocklyToolboxCategoryLabel { font-family: var(--font-sans); font-weight: 600; }
+/* El panel de bloques se desplaza con rueda o dedo; su barra quedaba visible al cerrarse. */
+body .blocklyFlyoutScrollbar { display: none !important; }
