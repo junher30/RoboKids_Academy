@@ -1,0 +1,80 @@
+[
+  {
+    "id": "componentes-v1",
+    "title": "Reconocer los componentes del kit",
+    "published": true,
+    "required": [
+      "observar",
+      "explorar",
+      "explicar"
+    ],
+    "stages": [
+      {
+        "id": "observar",
+        "title": "Observar",
+        "order": 1,
+        "content": "Observa las piezas del kit y dibuja las que reconoces."
+      },
+      {
+        "id": "explorar",
+        "title": "Explorar",
+        "order": 2,
+        "content": "Agrupa las piezas según su función: estructura, conexión o movimiento."
+      },
+      {
+        "id": "explicar",
+        "title": "Explicar",
+        "order": 3,
+        "content": "Escoge dos piezas y explica qué ocurriría si faltara una de ellas."
+      }
+    ]
+  },
+  {
+    "id": "circuito-v1",
+    "title": "Construir un circuito",
+    "published": true,
+    "required": [
+      "observar",
+      "explorar",
+      "explicar"
+    ],
+    "stages": [
+      {
+        "id": "observar",
+        "title": "Observar",
+        "order": 1,
+        "content": "Dibuja un recorrido cerrado entre una pila y una lámpara."
+      },
+      {
+        "id": "explorar",
+        "title": "Explorar",
+        "order": 2,
+        "content": "Con el kit desconectado, compara tu dibujo con el esquema del manual. Localiza el interruptor."
+      },
+      {
+        "id": "explicar",
+        "title": "Explicar",
+        "order": 3,
+        "content": "Marca en tu dibujo dónde se interrumpe el recorrido al abrir el interruptor."
+      }
+    ]
+  },
+  {
+    "id": "sensor-v1",
+    "title": "Calibrar un sensor",
+    "published": false,
+    "required": [
+      "observar",
+      "explorar",
+      "explicar"
+    ],
+    "stages": [
+      {
+        "id": "observar",
+        "title": "Observar",
+        "order": 1,
+        "content": "Observa qué magnitud mide el sensor."
+      }
+    ]
+  }
+]
