@@ -41,7 +41,7 @@ export class KitsController {
     if (!version) throw new NotFoundException('Este kit no está disponible.')
     const { kit, armados, etapas, ...rest } = version
     return {
-      ...rest, titulo: kit.titulo, descripcion: kit.descripcion, categoria: kit.categoria, nivel: kit.nivel,
+      ...rest, titulo: kit.titulo, descripcion: kit.descripcion, categoria: kit.categoria, nivel: kit.nivel, imagen: kit.imagen, guiaDocente: kit.guiaDocente,
       etapas: etapas.map(({ progresos, ...etapa }) => ({ ...etapa, completada: progresos.length > 0 })),
       pasosArmados: armados[0]?.pasos ?? 0,
     }

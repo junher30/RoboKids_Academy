@@ -1,467 +1,1519 @@
 [
-  {
-    "codigo": "robot-explorador",
-    "titulo": "Robot explorador",
-    "descripcion": "Arma un robot con ruedas y descubre cómo evita obstáculos.",
-    "categoria": "Robótica",
-    "nivel": "Inicial",
-    "objetivos": "Reconocer las partes de un robot móvil y explicar cómo percibe y actúa.",
-    "armado": {
-      "pasos": [
-        {
-          "id": "chasis",
-          "nombre": "Chasis",
-          "instruccion": "Empieza por la base plana: sostiene todas las demás piezas.",
-          "partes": [
-            {
-              "forma": "caja",
-              "tamano": [
-                8,
-                0.4,
-                4.4
-              ],
-              "posicion": [
-                0,
-                2.2,
-                0
-              ],
-              "rotacion": [
-                0,
-                0,
-                0
-              ],
-              "color": "azul"
-            }
-          ]
-        },
-        {
-          "id": "motor-izq",
-          "nombre": "Motor izquierdo",
-          "instruccion": "Coloca el motor izquierdo debajo del chasis, en la parte trasera.",
-          "partes": [
-            {
-              "forma": "caja",
-              "tamano": [
-                1.8,
-                1.1,
-                1.1
-              ],
-              "posicion": [
-                -2,
-                1.45,
-                1.65
-              ],
-              "rotacion": [
-                0,
-                0,
-                0
-              ],
-              "color": "gris"
-            }
-          ]
-        },
-        {
-          "id": "motor-der",
-          "nombre": "Motor derecho",
-          "instruccion": "Coloca el motor derecho frente al primero.",
-          "partes": [
-            {
-              "forma": "caja",
-              "tamano": [
-                1.8,
-                1.1,
-                1.1
-              ],
-              "posicion": [
-                -2,
-                1.45,
-                -1.65
-              ],
-              "rotacion": [
-                0,
-                0,
-                0
-              ],
-              "color": "gris"
-            }
-          ]
-        },
-        {
-          "id": "rueda-izq",
-          "nombre": "Rueda izquierda",
-          "instruccion": "Encaja la rueda izquierda en el eje de su motor.",
-          "partes": [
-            {
-              "forma": "cilindro",
-              "tamano": [
-                1.4,
-                0.7
-              ],
-              "posicion": [
-                -2,
-                1.4,
-                2.7
-              ],
-              "rotacion": [
-                90,
-                0,
-                0
-              ],
-              "color": "carbon"
-            },
-            {
-              "forma": "cilindro",
-              "tamano": [
-                0.6,
-                0.76
-              ],
-              "posicion": [
-                -2,
-                1.4,
-                2.7
-              ],
-              "rotacion": [
-                90,
-                0,
-                0
-              ],
-              "color": "amarillo"
-            }
-          ]
-        },
-        {
-          "id": "rueda-der",
-          "nombre": "Rueda derecha",
-          "instruccion": "Encaja la otra rueda en el motor derecho.",
-          "partes": [
-            {
-              "forma": "cilindro",
-              "tamano": [
-                1.4,
-                0.7
-              ],
-              "posicion": [
-                -2,
-                1.4,
-                -2.7
-              ],
-              "rotacion": [
-                90,
-                0,
-                0
-              ],
-              "color": "carbon"
-            },
-            {
-              "forma": "cilindro",
-              "tamano": [
-                0.6,
-                0.76
-              ],
-              "posicion": [
-                -2,
-                1.4,
-                -2.7
-              ],
-              "rotacion": [
-                90,
-                0,
-                0
-              ],
-              "color": "amarillo"
-            }
-          ]
-        },
-        {
-          "id": "rueda-loca",
-          "nombre": "Rueda loca",
-          "instruccion": "Pon la bola de apoyo debajo de la parte delantera.",
-          "partes": [
-            {
-              "forma": "esfera",
-              "tamano": [
-                1
-              ],
-              "posicion": [
-                3,
-                1,
-                0
-              ],
-              "rotacion": [
-                0,
-                0,
-                0
-              ],
-              "color": "naranja"
-            }
-          ]
-        },
-        {
-          "id": "bateria",
-          "nombre": "Portabaterías",
-          "instruccion": "Fija el portabaterías vacío encima, sobre los motores.",
-          "partes": [
-            {
-              "forma": "caja",
-              "tamano": [
-                2.8,
-                1.2,
-                3
-              ],
-              "posicion": [
-                -2,
-                3,
-                0
-              ],
-              "rotacion": [
-                0,
-                0,
-                0
-              ],
-              "color": "carbon"
-            }
-          ]
-        },
-        {
-          "id": "placa",
-          "nombre": "Placa de control",
-          "instruccion": "Coloca la placa de control en el centro del chasis.",
-          "partes": [
-            {
-              "forma": "caja",
-              "tamano": [
-                2.6,
-                0.25,
-                2.8
-              ],
-              "posicion": [
-                1.1,
-                2.53,
-                0
-              ],
-              "rotacion": [
-                0,
-                0,
-                0
-              ],
-              "color": "purpura"
-            },
-            {
-              "forma": "caja",
-              "tamano": [
-                0.9,
-                0.25,
-                0.9
-              ],
-              "posicion": [
-                1.1,
-                2.78,
-                0
-              ],
-              "rotacion": [
-                0,
-                0,
-                0
-              ],
-              "color": "carbon"
-            }
-          ]
-        },
-        {
-          "id": "sensor",
-          "nombre": "Sensor de distancia",
-          "instruccion": "Termina con el sensor, mirando hacia delante.",
-          "partes": [
-            {
-              "forma": "caja",
-              "tamano": [
-                0.4,
-                1.6,
-                3.2
-              ],
-              "posicion": [
-                3.6,
-                3.2,
-                0
-              ],
-              "rotacion": [
-                0,
-                0,
-                0
-              ],
-              "color": "rojo"
-            },
-            {
-              "forma": "cilindro",
-              "tamano": [
-                0.55,
-                0.5
-              ],
-              "posicion": [
-                3.95,
-                3.3,
-                0.8
-              ],
-              "rotacion": [
-                0,
-                0,
-                90
-              ],
-              "color": "gris"
-            },
-            {
-              "forma": "cilindro",
-              "tamano": [
-                0.55,
-                0.5
-              ],
-              "posicion": [
-                3.95,
-                3.3,
-                -0.8
-              ],
-              "rotacion": [
-                0,
-                0,
-                90
-              ],
-              "color": "gris"
-            }
-          ]
-        }
-      ]
+ {
+  "codigo": "robot-race",
+  "titulo": "Robot Race",
+  "descripcion": "Construye un robot que se mueve sin ruedas, gracias a la vibración y a dos cepillos.",
+  "categoria": "Robótica",
+  "nivel": "Transición",
+  "imagen": "/kits/robot-race/portada.webp",
+  "objetivos": "Explorar el movimiento y las vibraciones; reconocer las piezas; comparar texturas; crear con distintos materiales y participar en la construcción.",
+  "guiaDocente": "Referentes curriculares (MEN): DBA 13 de transición, exploración y construcción; DBA 14 y 15, pensamiento métrico y clasificación. Los Estándares Básicos de 1.º a 3.º (circuitos sencillos con pilas; comparación de atributos medibles) son horizonte de continuidad, no exigencias de transición.\n\nQué observar: reconoce piezas y su función (señala motor, pilas y cepillos); distingue texturas (agrupa materiales); participa en el armado; reconoce el efecto de la vibración; compara recorridos.\n\nValoración: L (lo manifiesta de manera autónoma), EP (en proceso), CA (con acompañamiento). Si no se observó, deja sin marcar y anota una nueva oportunidad.\n\nSeguridad: la soldadura y la revisión eléctrica son responsabilidad del adulto. No se valora al niño por realizar tareas peligrosas ni únicamente por lograr que el robot funcione.",
+  "etapas": [
+   {
+    "tipo": "contextualizacion",
+    "titulo": "El robot bailarín",
+    "contenido": "Escucha el cuento y conversa con tu docente.\n\nLuna preparó una pista para su robot. No tenía ruedas, pero sí dos cepillos. Al encenderlo, comenzó a temblar y a desplazarse. Luna quiso descubrir qué suelo le ayudaría a avanzar.\n\n¿Cómo crees que se mueve? ¿Qué pasará si lo ponemos sobre una tela? Dibuja el lugar donde correrá tu robot.",
+    "imagen": "/kits/robot-race/portada.webp"
+   },
+   {
+    "tipo": "saberes-previos",
+    "titulo": "Mis manos descubren",
+    "contenido": "Toca los materiales que te entrega el docente.\n\nLiso: pega un trozo de cartulina lisa. Suave: pega un poco de algodón. Rugoso: pega papel corrugado."
+   },
+   {
+    "tipo": "video",
+    "titulo": "Mi primer cepillo robot",
+    "contenido": "Antes de ver: ¿puede moverse un robot sin ruedas?\n\nMientras observas: mira el cepillo y el movimiento.\n\nDespués de ver: dibuja cómo imaginas que se desplaza.",
+    "video": "https://www.youtube.com/watch?v=9671Q4OXis8"
+   },
+   {
+    "tipo": "video",
+    "titulo": "Robot con un cepillo viejo",
+    "contenido": "Antes de ver: ¿qué hace que el cepillo tiemble?\n\nMientras observas: mira la demostración del robot en movimiento.\n\nDespués de ver: imita el movimiento con tus manos.",
+    "video": "https://www.youtube.com/watch?v=oaZ8GdHX09s"
+   },
+   {
+    "tipo": "saberes",
+    "titulo": "¿Por qué se mueve?",
+    "contenido": "Las pilas entregan energía eléctrica. El motor gira y la bornera montada en el eje produce vibración. Las cerdas de los cepillos transmiten ese movimiento al suelo.\n\nAsí, Robot Race se desplaza sin ruedas y puede cambiar de dirección.",
+    "imagen": "/kits/robot-race/motor.webp"
+   },
+   {
+    "tipo": "componentes",
+    "titulo": "Conozco mi kit",
+    "contenido": "Señala las piezas en tu kit apagado. ¿Cuál tiene cerdas?",
+    "imagen": "/kits/robot-race/inventario.webp"
+   },
+   {
+    "tipo": "arte",
+    "titulo": "Arte y motricidad",
+    "contenido": "Mi robot brillante: decora la base del dibujo con escarcha en gel y papel de colores.\n\nEspirales divertidas: repasa las espirales con crayones y forma una con limpiapipas.\n\nPintamos con cepillos: usa un cepillo separado del kit, témpera lavable y papel. Prueba líneas, puntos y huellas."
+   },
+   {
+    "tipo": "juego",
+    "titulo": "El baile de las vibraciones",
+    "contenido": "Escucha las señales del docente y mueve tu cuerpo.\n\nVerde: ¡a bailar! Mueve tus manos y pies suavemente. Amarillo: ¡tiembla! Haz movimientos cortitos. Rojo: ¡quietos! Detén el movimiento y respira.\n\nDespués, decora las banderas de salida y meta de tu pista de carreras."
+   },
+   {
+    "tipo": "construccion",
+    "titulo": "Construyo Robot Race",
+    "contenido": "Sigue el manual con tu docente y practica en el armado 3D.\n\n1. Preparo las piezas: selecciona la base y los dos cepillos. 2. Armo la estructura: ubica los cepillos y decora con espirales. 3. Preparo el movimiento: el adulto fija la bornera y el motor, y suelda sin pilas. 4. Reviso mi robot: el adulto comprueba las uniones. 5. ¡A probar! El adulto coloca las pilas y te acompaña al encender.",
+    "imagen": "/kits/robot-race/base.webp"
+   },
+   {
+    "tipo": "experimentacion",
+    "titulo": "¿Dónde avanza mejor?",
+    "contenido": "Prueba en el suelo, con el adulto, durante el mismo tiempo.\n\nSobre cartulina lisa y sobre tela, marca si avanzó o avanzó poco o nada. ¿En cuál superficie avanzó más? Cuéntaselo al grupo."
+   },
+   {
+    "tipo": "evidencias",
+    "titulo": "La gran carrera",
+    "contenido": "Antes de comenzar: organicen una salida común en el suelo; el docente delimita el espacio y revisa los robots.\n\nDurante la carrera: observa cómo se desplaza tu robot. No toques el motor ni la pieza giratoria. Apaga al finalizar.\n\nDibuja lo que más te gustó de la carrera."
+   },
+   {
+    "tipo": "autoevaluacion",
+    "titulo": "Mi medalla de inventor",
+    "contenido": "Decora tu medalla con papel brillante y colores: «¡Lo intenté! Soy un pequeño inventor».\n\nCuéntale a tu docente: ¿qué construiste? ¿Qué descubriste? ¿Qué te gustaría probar otra vez?"
+   }
+  ],
+  "materiales": [
+   {
+    "nombre": "Base de madera",
+    "cantidad": 1,
+    "funcion": "Sostiene las piezas",
+    "imagen": "/kits/robot-race/base.webp"
+   },
+   {
+    "nombre": "Cepillos",
+    "cantidad": 2,
+    "funcion": "Apoyan el robot y transmiten la vibración al suelo"
+   },
+   {
+    "nombre": "Motor DC",
+    "cantidad": 1,
+    "funcion": "Produce giro",
+    "imagen": "/kits/robot-race/motor.webp",
+    "seguridad": "El adulto fija y suelda el motor, siempre sin pilas."
+   },
+   {
+    "nombre": "Bornera",
+    "cantidad": 1,
+    "funcion": "Montada en el eje, ayuda a producir vibración",
+    "seguridad": "No toques la pieza giratoria mientras el robot está encendido."
+   },
+   {
+    "nombre": "Portapilas",
+    "cantidad": 1,
+    "funcion": "Sostiene las pilas"
+   },
+   {
+    "nombre": "Pilas",
+    "cantidad": 2,
+    "funcion": "Entregan energía",
+    "imagen": "/kits/robot-race/pilas.webp",
+    "seguridad": "Solo el adulto coloca y retira las pilas."
+   },
+   {
+    "nombre": "Ojos móviles",
+    "cantidad": 2,
+    "funcion": "Decoran"
+   },
+   {
+    "nombre": "Limpiapipas",
+    "cantidad": 2,
+    "funcion": "Forman espirales decorativas"
+   }
+  ],
+  "armado": {
+   "pasos": [
+    {
+     "id": "base",
+     "nombre": "Base de madera",
+     "instruccion": "Empieza por la base de madera: sostiene todas las piezas.",
+     "partes": [
+      {
+       "forma": "caja",
+       "tamano": [
+        7,
+        0.5,
+        4
+       ],
+       "posicion": [
+        0,
+        1.55,
+        0
+       ],
+       "rotacion": [
+        0,
+        0,
+        0
+       ],
+       "color": "#E3C08F"
+      }
+     ]
     },
-    "materiales": [
+    {
+     "id": "cepillo-izq",
+     "nombre": "Cepillo izquierdo",
+     "instruccion": "Ubica un cepillo debajo de la base, con las cerdas hacia el suelo.",
+     "partes": [
       {
-        "nombre": "Chasis",
-        "cantidad": 1,
-        "funcion": "Sostiene las piezas"
+       "forma": "caja",
+       "tamano": [
+        7.4,
+        0.45,
+        1.1
+       ],
+       "posicion": [
+        0,
+        1.08,
+        1.55
+       ],
+       "rotacion": [
+        0,
+        0,
+        0
+       ],
+       "color": "#2BB3C9"
       },
       {
-        "nombre": "Motor",
-        "cantidad": 2,
-        "funcion": "Hace girar una rueda"
-      },
-      {
-        "nombre": "Rueda",
-        "cantidad": 2,
-        "funcion": "Mueve el robot"
-      },
-      {
-        "nombre": "Rueda loca",
-        "cantidad": 1,
-        "funcion": "Da el tercer punto de apoyo"
-      },
-      {
-        "nombre": "Portabaterías",
-        "cantidad": 1,
-        "funcion": "Guarda la energía",
-        "seguridad": "Mantenlo sin baterías durante el armado. Pide ayuda a una persona adulta para colocarlas."
-      },
-      {
-        "nombre": "Placa de control",
-        "cantidad": 1,
-        "funcion": "Ejecuta las instrucciones"
-      },
-      {
-        "nombre": "Sensor de distancia",
-        "cantidad": 1,
-        "funcion": "Detecta obstáculos"
+       "forma": "caja",
+       "tamano": [
+        6.8,
+        0.85,
+        0.9
+       ],
+       "posicion": [
+        0,
+        0.43,
+        1.55
+       ],
+       "rotacion": [
+        0,
+        0,
+        0
+       ],
+       "color": "#EDEDED"
       }
-    ],
-    "etapas": [
+     ]
+    },
+    {
+     "id": "cepillo-der",
+     "nombre": "Cepillo derecho",
+     "instruccion": "Ubica el otro cepillo en el lado opuesto.",
+     "partes": [
       {
-        "tipo": "explora",
-        "titulo": "Explora",
-        "contenido": "¿Has visto una aspiradora que esquiva los muebles? Es un robot móvil: percibe su entorno, decide y se mueve.\n\nPiensa en un lugar de tu comunidad donde un robot explorador podría ayudar."
+       "forma": "caja",
+       "tamano": [
+        7.4,
+        0.45,
+        1.1
+       ],
+       "posicion": [
+        0,
+        1.08,
+        -1.55
+       ],
+       "rotacion": [
+        0,
+        0,
+        0
+       ],
+       "color": "#2BB3C9"
       },
       {
-        "tipo": "descubre",
-        "titulo": "Descubre",
-        "contenido": "Un robot repite un ciclo: el sensor mide, el programa decide y los motores actúan.\n\nSi una rueda gira más rápido que la otra, el robot cambia de dirección."
-      },
-      {
-        "tipo": "conoce",
-        "titulo": "Conoce tu kit",
-        "contenido": "Revisa la lista de materiales y localiza cada pieza. Comprueba que no falte ninguna antes de empezar."
-      },
-      {
-        "tipo": "construye",
-        "titulo": "Construye",
-        "contenido": "Practica el montaje en el armado 3D. Después, monta tu kit físico con las baterías retiradas y sigue las indicaciones de tu profesor."
-      },
-      {
-        "tipo": "experimenta",
-        "titulo": "Experimenta",
-        "contenido": "Programa un recorrido con bloques. Cambia una sola instrucción y observa qué ocurre. Anota el resultado de tres intentos."
-      },
-      {
-        "tipo": "conecta",
-        "titulo": "Conecta",
-        "contenido": "Ciencia: observas y compruebas ideas. Tecnología: usas sensores. Ingeniería: montas una estructura estable. Matemáticas: mides distancias y giros."
-      },
-      {
-        "tipo": "demuestra",
-        "titulo": "Demuestra",
-        "contenido": "Prepara una explicación breve de tu robot: qué hace, qué pieza lo permite y qué problema podría resolver."
-      },
-      {
-        "tipo": "reflexiona",
-        "titulo": "Reflexiona",
-        "contenido": "¿Qué parte fue más difícil? ¿Qué cambiarías? Escribe una mejora y explica por qué ayudaría."
+       "forma": "caja",
+       "tamano": [
+        6.8,
+        0.85,
+        0.9
+       ],
+       "posicion": [
+        0,
+        0.43,
+        -1.55
+       ],
+       "rotacion": [
+        0,
+        0,
+        0
+       ],
+       "color": "#EDEDED"
       }
-    ]
-  },
-  {
-    "codigo": "componentes",
-    "titulo": "Reconocer los componentes del kit",
-    "descripcion": "Aprende paso a paso con tu kit.",
-    "categoria": "Robótica",
-    "nivel": "Inicial",
-    "objetivos": "",
-    "materiales": [],
-    "etapas": [
+     ]
+    },
+    {
+     "id": "portapilas",
+     "nombre": "Portapilas",
+     "instruccion": "Fija el portapilas sobre la base, todavía sin pilas.",
+     "partes": [
       {
-        "tipo": "observar",
-        "titulo": "Observar",
-        "contenido": "Observa las piezas del kit y dibuja las que reconoces."
-      },
-      {
-        "tipo": "explorar",
-        "titulo": "Explorar",
-        "contenido": "Agrupa las piezas según su función: estructura, conexión o movimiento."
-      },
-      {
-        "tipo": "explicar",
-        "titulo": "Explicar",
-        "contenido": "Escoge dos piezas y explica qué ocurriría si faltara una de ellas."
+       "forma": "caja",
+       "tamano": [
+        3.2,
+        0.5,
+        1.9
+       ],
+       "posicion": [
+        -0.8,
+        2.05,
+        0
+       ],
+       "rotacion": [
+        0,
+        0,
+        0
+       ],
+       "color": "#2A2A2A"
       }
-    ]
-  },
-  {
-    "codigo": "circuito",
-    "titulo": "Construir un circuito",
-    "descripcion": "Aprende paso a paso con tu kit.",
-    "categoria": "Electrónica",
-    "nivel": "Inicial",
-    "objetivos": "",
-    "materiales": [],
-    "etapas": [
+     ]
+    },
+    {
+     "id": "motor",
+     "nombre": "Motor DC",
+     "instruccion": "El adulto fija el motor en la parte delantera.",
+     "partes": [
       {
-        "tipo": "observar",
-        "titulo": "Observar",
-        "contenido": "Dibuja un recorrido cerrado entre una pila y una lámpara."
+       "forma": "cilindro",
+       "tamano": [
+        0.55,
+        1.6
+       ],
+       "posicion": [
+        2.2,
+        2.35,
+        0
+       ],
+       "rotacion": [
+        0,
+        0,
+        90
+       ],
+       "color": "#B8BCC2"
       },
       {
-        "tipo": "explorar",
-        "titulo": "Explorar",
-        "contenido": "Con el kit desconectado, compara tu dibujo con el esquema del manual. Localiza el interruptor."
-      },
-      {
-        "tipo": "explicar",
-        "titulo": "Explicar",
-        "contenido": "Marca en tu dibujo dónde se interrumpe el recorrido al abrir el interruptor."
+       "forma": "caja",
+       "tamano": [
+        0.3,
+        0.5,
+        0.6
+       ],
+       "posicion": [
+        1.35,
+        2.35,
+        0
+       ],
+       "rotacion": [
+        0,
+        0,
+        0
+       ],
+       "color": "#8A8F96"
       }
-    ]
+     ]
+    },
+    {
+     "id": "bornera",
+     "nombre": "Bornera",
+     "instruccion": "La bornera va en el eje del motor: al girar, hace vibrar el robot.",
+     "partes": [
+      {
+       "forma": "cilindro",
+       "tamano": [
+        0.06,
+        0.5
+       ],
+       "posicion": [
+        3.15,
+        2.35,
+        0
+       ],
+       "rotacion": [
+        0,
+        0,
+        90
+       ],
+       "color": "#B8BCC2"
+      },
+      {
+       "forma": "caja",
+       "tamano": [
+        0.6,
+        0.5,
+        0.9
+       ],
+       "posicion": [
+        3.55,
+        2.35,
+        0.25
+       ],
+       "rotacion": [
+        0,
+        0,
+        0
+       ],
+       "color": "#2F6FD6"
+      }
+     ]
+    },
+    {
+     "id": "ojos",
+     "nombre": "Ojos móviles",
+     "instruccion": "Pega los ojos en la parte delantera.",
+     "partes": [
+      {
+       "forma": "esfera",
+       "tamano": [
+        0.42
+       ],
+       "posicion": [
+        2.9,
+        2.15,
+        1.35
+       ],
+       "rotacion": [
+        0,
+        0,
+        0
+       ],
+       "color": "#FFFFFF"
+      },
+      {
+       "forma": "esfera",
+       "tamano": [
+        0.42
+       ],
+       "posicion": [
+        2.9,
+        2.15,
+        -1.35
+       ],
+       "rotacion": [
+        0,
+        0,
+        0
+       ],
+       "color": "#FFFFFF"
+      },
+      {
+       "forma": "esfera",
+       "tamano": [
+        0.18
+       ],
+       "posicion": [
+        3.25,
+        2.2,
+        1.35
+       ],
+       "rotacion": [
+        0,
+        0,
+        0
+       ],
+       "color": "#2A2A2A"
+      },
+      {
+       "forma": "esfera",
+       "tamano": [
+        0.18
+       ],
+       "posicion": [
+        3.25,
+        2.2,
+        -1.35
+       ],
+       "rotacion": [
+        0,
+        0,
+        0
+       ],
+       "color": "#2A2A2A"
+      }
+     ]
+    },
+    {
+     "id": "limpiapipas",
+     "nombre": "Espirales",
+     "instruccion": "Forma espirales con los limpiapipas y decora la parte trasera.",
+     "partes": [
+      {
+       "forma": "toro",
+       "tamano": [
+        0.55,
+        0.16
+       ],
+       "posicion": [
+        -3,
+        2.35,
+        1.3
+       ],
+       "rotacion": [
+        90,
+        0,
+        0
+       ],
+       "color": "#F06292"
+      },
+      {
+       "forma": "toro",
+       "tamano": [
+        0.55,
+        0.16
+       ],
+       "posicion": [
+        -3,
+        2.35,
+        -1.3
+       ],
+       "rotacion": [
+        90,
+        0,
+        0
+       ],
+       "color": "#F06292"
+      }
+     ]
+    },
+    {
+     "id": "pilas",
+     "nombre": "Pilas",
+     "instruccion": "Al final, con el adulto, se colocan las pilas para probar.",
+     "partes": [
+      {
+       "forma": "cilindro",
+       "tamano": [
+        0.36,
+        2.6
+       ],
+       "posicion": [
+        -0.8,
+        2.62,
+        -0.42
+       ],
+       "rotacion": [
+        0,
+        0,
+        90
+       ],
+       "color": "#3DAA45"
+      },
+      {
+       "forma": "cilindro",
+       "tamano": [
+        0.36,
+        2.6
+       ],
+       "posicion": [
+        -0.8,
+        2.62,
+        0.42
+       ],
+       "rotacion": [
+        0,
+        0,
+        90
+       ],
+       "color": "#3DAA45"
+      }
+     ]
+    }
+   ]
   }
+ },
+ {
+  "codigo": "compactor",
+  "titulo": "Compactor",
+  "descripcion": "Construye una compactadora que avanza gracias a un circuito eléctrico y un motorreductor.",
+  "categoria": "Robótica",
+  "nivel": "Primaria (1.º a 3.º)",
+  "imagen": "/kits/compactor/portada.webp",
+  "objetivos": "Reconocer la utilidad de las máquinas simples y complejas; identificar los componentes eléctricos y mecánicos; diferenciar un motor de un motorreductor; construir y probar el modelo; medir distancias y explicar los resultados.",
+  "guiaDocente": "Referentes curriculares (MEN, Estándares Básicos de Competencias, 2006): Ciencias Naturales, «Construyo circuitos eléctricos simples con pilas» (p. 133); Matemáticas, «Realizo y describo procesos de medición con patrones arbitrarios y algunos estandarizados» (p. 81).\n\nQué observar: nombra pilas, cables, interruptor y motorreductor; distingue motor y motorreductor; participa en el armado y cuida las piezas; predice, prueba y mide desde la misma salida en centímetros; presenta el modelo y explica lo ocurrido, incluso si no se desplaza.\n\nValoración: L (logrado con autonomía), EP (en proceso), CA (con apoyo frecuente).\n\nSeguridad: el estudiante hace el montaje mecánico; el adulto hace las soldaduras y maneja la silicona caliente. No tocar ejes ni ruedas en movimiento; desconectar la alimentación antes de ajustar el circuito.",
+  "etapas": [
+   {
+    "tipo": "contextualizacion",
+    "titulo": "La misión del camino",
+    "contenido": "Alma y Leo dibujaron un camino para su obra de juguete. La profe puso el Compactor detrás de una línea de cinta. Alma señaló el rodillo delantero y preguntó: ¿qué piezas harán avanzar al robot?\n\nLeo encendió el Compactor y vio girar las ruedas verdes. Alma descubrió que las pilas suministran energía al motorreductor y los ejes transmiten el giro a las ruedas.\n\nAhora es tu turno: dibuja cómo imaginas tu Compactor en el camino.",
+    "imagen": "/kits/compactor/portada.webp"
+   },
+   {
+    "tipo": "saberes-previos",
+    "titulo": "Saberes previos",
+    "contenido": "Energía y conexiones: ¿qué juguetes de tu casa funcionan con pilas? ¿Qué pasa si un cable se desconecta?\n\nRuedas y ejes: ¿dónde se apoyan las ruedas de un carrito? ¿Qué pieza gira con ellas?\n\nForma y función: compara las ruedas verdes y el rodillo delantero. ¿En qué se parecen y qué tarea cumple cada uno?"
+   },
+   {
+    "tipo": "video",
+    "titulo": "Un rodillo para el camino",
+    "contenido": "Antes de ver: ¿qué podríamos usar para alisar un camino de juguete?\n\nMientras observas: identifica el rodillo de la compactadora.\n\nDespués de ver: compara el rodillo de la máquina con el de tu modelo.",
+    "video": "https://www.youtube.com/watch?v=tEiW734HevU"
+   },
+   {
+    "tipo": "video",
+    "titulo": "Máquinas simples y complejas",
+    "contenido": "Antes de ver: ¿qué juguete conoces que tenga ruedas?\n\nMientras observas: imita con la mano el giro de la rueda o la bicicleta.\n\nDespués de ver: explica la diferencia entre una máquina simple y una compleja.",
+    "video": "https://www.youtube.com/watch?v=Ak3M5tFro_I"
+   },
+   {
+    "tipo": "video",
+    "titulo": "Motor y motorreductor",
+    "contenido": "Antes de ver: ¿qué diferencia esperas entre un motor solo y uno con engranajes?\n\nMientras observas: mira la caja reductora (desde el minuto 1:12).\n\nDespués de ver: explica por qué al Compactor le conviene girar más despacio y con más fuerza.",
+    "video": "https://www.youtube.com/watch?v=sFv9Su5vvm8"
+   },
+   {
+    "tipo": "saberes",
+    "titulo": "¿Cómo funciona mi robot?",
+    "contenido": "Energía y circuito: dos pilas AA suministran energía; el interruptor cierra o abre el circuito.\n\nMotor y motorreductor: el motor convierte energía eléctrica en giro; el motorreductor reduce la velocidad y aumenta la fuerza.\n\nRuedas, rodillo y estructura: los ejes transmiten el giro a las ruedas verdes; un tarro plástico representa el rodillo.\n\nEl recorrido de la energía: pilas, circuito, motorreductor, ejes, ruedas y movimiento. ¿Qué pasaría si el circuito queda abierto?"
+   },
+   {
+    "tipo": "componentes",
+    "titulo": "Repaso de los componentes",
+    "contenido": "Identifica cada pieza en tu kit antes de iniciar el montaje. Revisa la lista de materiales y para qué sirve cada una."
+   },
+   {
+    "tipo": "construccion",
+    "titulo": "¡Manos a la obra!",
+    "contenido": "Organiza e identifica las piezas. Arma la estructura, los soportes, ejes, ruedas y rodillo siguiendo el manual. Fija el motorreductor y el portapilas; con las pilas retiradas, identifica las conexiones. Revisa el montaje con el docente e instala las pilas según la polaridad. Enciende, observa y apaga antes de ajustar.\n\nPractica primero en el armado 3D."
+   },
+   {
+    "tipo": "experimentacion",
+    "titulo": "Mi prueba de movimiento",
+    "contenido": "Marca la salida en una superficie plana. Enciende tu modelo durante tres segundos y apágalo. Mide en centímetros desde la salida. Repite desde la misma posición, con las mismas pilas.\n\n¿Recorrió la misma distancia en los dos intentos? Si no avanzó, registra 0 cm y explica si las ruedas giraron."
+   },
+   {
+    "tipo": "evidencias",
+    "titulo": "Guía del estudiante",
+    "contenido": "Dibuja el Compactor y señala las pilas, el interruptor, el motorreductor y las ruedas verdes; usa flechas para las conexiones y el movimiento.\n\nResponde: ¿qué diferencia hay entre un motor y un motorreductor? ¿Qué pieza representa el rodillo de una compactadora real?"
+   },
+   {
+    "tipo": "autoevaluacion",
+    "titulo": "¿Qué aprendí con mi Compactor?",
+    "contenido": "Marca lo logrado, en proceso o con ayuda: identificar componentes, explicar el circuito, diferenciar motor y motorreductor, construir y probar, medir y registrar, cuidar el material.\n\n¿Qué te gustó más? ¿Dónde podría usarse una máquina parecida?"
+   }
+  ],
+  "materiales": [
+   {
+    "nombre": "Tarro plástico",
+    "cantidad": 1,
+    "funcion": "Representa el rodillo; se fija con cinta a los soportes"
+   },
+   {
+    "nombre": "Barra amarilla grande",
+    "cantidad": 1,
+    "funcion": "Sostiene el conjunto delantero"
+   },
+   {
+    "nombre": "Piezas amarillas pequeñas",
+    "cantidad": 2,
+    "funcion": "Sostienen los ejes delanteros"
+   },
+   {
+    "nombre": "Placas azules",
+    "cantidad": 2,
+    "funcion": "Unen la estructura; una sostiene el portapilas"
+   },
+   {
+    "nombre": "Ruedas verdes",
+    "cantidad": 2,
+    "funcion": "Impulsan el modelo"
+   },
+   {
+    "nombre": "Motorreductor",
+    "cantidad": 1,
+    "funcion": "Produce un giro más lento y con mayor fuerza",
+    "seguridad": "No toques ejes ni ruedas en movimiento."
+   },
+   {
+    "nombre": "Portapilas con cables",
+    "cantidad": 1,
+    "funcion": "Sostiene y conecta las pilas"
+   },
+   {
+    "nombre": "Pilas AA",
+    "cantidad": 2,
+    "funcion": "Suministran energía; se instalan según + y −"
+   },
+   {
+    "nombre": "Interruptor",
+    "cantidad": 1,
+    "funcion": "Abre y cierra el circuito",
+    "seguridad": "Desconecta la alimentación antes de ajustar el circuito."
+   },
+   {
+    "nombre": "Tornillería, ejes, uniones en L y cinta doble cara",
+    "cantidad": 1,
+    "funcion": "Fijan piezas y transmiten el giro",
+    "seguridad": "El adulto hace las soldaduras y maneja la silicona caliente."
+   }
+  ],
+  "armado": {
+   "pasos": [
+    {
+     "id": "placa",
+     "nombre": "Placa azul",
+     "instruccion": "Empieza por la placa azul: une la estructura.",
+     "partes": [
+      {
+       "forma": "caja",
+       "tamano": [
+        5,
+        0.35,
+        3.2
+       ],
+       "posicion": [
+        -0.6,
+        1.75,
+        0
+       ],
+       "rotacion": [
+        0,
+        0,
+        0
+       ],
+       "color": "#1E6FD9"
+      }
+     ]
+    },
+    {
+     "id": "motorreductor",
+     "nombre": "Motorreductor",
+     "instruccion": "Fija el motorreductor debajo de la placa, en la parte trasera.",
+     "partes": [
+      {
+       "forma": "caja",
+       "tamano": [
+        2,
+        1,
+        1.2
+       ],
+       "posicion": [
+        -1.6,
+        1.05,
+        0
+       ],
+       "rotacion": [
+        0,
+        0,
+        0
+       ],
+       "color": "#F5D33B"
+      },
+      {
+       "forma": "cilindro",
+       "tamano": [
+        0.42,
+        1.1
+       ],
+       "posicion": [
+        -0.3,
+        1.05,
+        0
+       ],
+       "rotacion": [
+        0,
+        0,
+        90
+       ],
+       "color": "#B8BCC2"
+      }
+     ]
+    },
+    {
+     "id": "rueda-izq",
+     "nombre": "Rueda verde izquierda",
+     "instruccion": "Monta una rueda verde en el eje de salida del motorreductor.",
+     "partes": [
+      {
+       "forma": "cilindro",
+       "tamano": [
+        1.05,
+        0.55
+       ],
+       "posicion": [
+        -1.6,
+        1.05,
+        1.95
+       ],
+       "rotacion": [
+        90,
+        0,
+        0
+       ],
+       "color": "#3BB54A"
+      },
+      {
+       "forma": "cilindro",
+       "tamano": [
+        0.35,
+        0.6
+       ],
+       "posicion": [
+        -1.6,
+        1.05,
+        1.95
+       ],
+       "rotacion": [
+        90,
+        0,
+        0
+       ],
+       "color": "#F5F5F5"
+      }
+     ]
+    },
+    {
+     "id": "rueda-der",
+     "nombre": "Rueda verde derecha",
+     "instruccion": "Monta la otra rueda verde en el lado opuesto.",
+     "partes": [
+      {
+       "forma": "cilindro",
+       "tamano": [
+        1.05,
+        0.55
+       ],
+       "posicion": [
+        -1.6,
+        1.05,
+        -1.95
+       ],
+       "rotacion": [
+        90,
+        0,
+        0
+       ],
+       "color": "#3BB54A"
+      },
+      {
+       "forma": "cilindro",
+       "tamano": [
+        0.35,
+        0.6
+       ],
+       "posicion": [
+        -1.6,
+        1.05,
+        -1.95
+       ],
+       "rotacion": [
+        90,
+        0,
+        0
+       ],
+       "color": "#F5F5F5"
+      }
+     ]
+    },
+    {
+     "id": "barra",
+     "nombre": "Barra amarilla",
+     "instruccion": "Une la barra amarilla al frente con las uniones en L.",
+     "partes": [
+      {
+       "forma": "caja",
+       "tamano": [
+        0.5,
+        0.5,
+        5
+       ],
+       "posicion": [
+        2.2,
+        1.75,
+        0
+       ],
+       "rotacion": [
+        0,
+        0,
+        0
+       ],
+       "color": "#F6C21C"
+      },
+      {
+       "forma": "caja",
+       "tamano": [
+        0.9,
+        0.3,
+        0.5
+       ],
+       "posicion": [
+        1.85,
+        1.75,
+        1.6
+       ],
+       "rotacion": [
+        0,
+        0,
+        0
+       ],
+       "color": "#F6C21C"
+      },
+      {
+       "forma": "caja",
+       "tamano": [
+        0.9,
+        0.3,
+        0.5
+       ],
+       "posicion": [
+        1.85,
+        1.75,
+        -1.6
+       ],
+       "rotacion": [
+        0,
+        0,
+        0
+       ],
+       "color": "#F6C21C"
+      }
+     ]
+    },
+    {
+     "id": "soportes",
+     "nombre": "Soportes del rodillo",
+     "instruccion": "Coloca las piezas amarillas pequeñas que sostienen los ejes delanteros.",
+     "partes": [
+      {
+       "forma": "caja",
+       "tamano": [
+        0.5,
+        1.3,
+        0.35
+       ],
+       "posicion": [
+        2.9,
+        1.2,
+        2.25
+       ],
+       "rotacion": [
+        0,
+        0,
+        0
+       ],
+       "color": "#F6C21C"
+      },
+      {
+       "forma": "caja",
+       "tamano": [
+        0.5,
+        1.3,
+        0.35
+       ],
+       "posicion": [
+        2.9,
+        1.2,
+        -2.25
+       ],
+       "rotacion": [
+        0,
+        0,
+        0
+       ],
+       "color": "#F6C21C"
+      }
+     ]
+    },
+    {
+     "id": "rodillo",
+     "nombre": "Rodillo",
+     "instruccion": "El tarro plástico es el rodillo: fíjalo entre los soportes.",
+     "partes": [
+      {
+       "forma": "cilindro",
+       "tamano": [
+        1.1,
+        3.9
+       ],
+       "posicion": [
+        3.4,
+        1.12,
+        0
+       ],
+       "rotacion": [
+        90,
+        0,
+        0
+       ],
+       "color": "#D7262E"
+      }
+     ]
+    },
+    {
+     "id": "portapilas",
+     "nombre": "Portapilas",
+     "instruccion": "Fija el portapilas sobre la placa azul, sin pilas.",
+     "partes": [
+      {
+       "forma": "caja",
+       "tamano": [
+        2.6,
+        0.5,
+        1.6
+       ],
+       "posicion": [
+        -1.1,
+        2.18,
+        0
+       ],
+       "rotacion": [
+        0,
+        0,
+        0
+       ],
+       "color": "#2A2A2A"
+      }
+     ]
+    },
+    {
+     "id": "interruptor",
+     "nombre": "Interruptor",
+     "instruccion": "Coloca el interruptor del circuito, al alcance de la mano.",
+     "partes": [
+      {
+       "forma": "caja",
+       "tamano": [
+        0.7,
+        0.35,
+        0.6
+       ],
+       "posicion": [
+        0.8,
+        2.1,
+        0.9
+       ],
+       "rotacion": [
+        0,
+        0,
+        0
+       ],
+       "color": "#E53935"
+      }
+     ]
+    },
+    {
+     "id": "pilas",
+     "nombre": "Pilas AA",
+     "instruccion": "Con el docente, instala las pilas según + y −.",
+     "partes": [
+      {
+       "forma": "cilindro",
+       "tamano": [
+        0.36,
+        2.6
+       ],
+       "posicion": [
+        -1.1,
+        2.66,
+        -0.42
+       ],
+       "rotacion": [
+        0,
+        0,
+        90
+       ],
+       "color": "#3DAA45"
+      },
+      {
+       "forma": "cilindro",
+       "tamano": [
+        0.36,
+        2.6
+       ],
+       "posicion": [
+        -1.1,
+        2.66,
+        0.42
+       ],
+       "rotacion": [
+        0,
+        0,
+        90
+       ],
+       "color": "#3DAA45"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "codigo": "crocodrile-bot",
+  "titulo": "Crocodrile Bot",
+  "descripcion": "Construye un cocodrilo de madera que se mueve al girar una manivela, sin pilas ni motor.",
+  "categoria": "Mecanismos",
+  "nivel": "Transición",
+  "imagen": "/kits/crocodrile-bot/portada.webp",
+  "objetivos": "Reconocer características del cocodrilo; descubrir causa y efecto; clasificar formas y tamaños; continuar patrones y contar elementos; participar en la construcción con cuidado.",
+  "guiaDocente": "Referentes curriculares (MEN, DBA Transición V.1, 2016): DBA 11, solución de situaciones; DBA 12, causa y consecuencia (relaciona el giro de la manivela con el movimiento); DBA 15, comparación y patrones; DBA 16, cantidad y correspondencia. Los Estándares Básicos de Competencias son continuidad hacia primaria, no exigencias de transición.\n\nQué observar: distingue el ser vivo del modelo mecánico; relaciona acción y movimiento; participa en el ensamblaje; clasifica por tamaño y continúa patrones; cuenta uno a uno.\n\nValoración: lo manifiesta, en proceso, con acompañamiento. Si el robot no funciona, valora la predicción, la observación y las propuestas.\n\nSeguridad: el adulto lija, manipula herramientas y controla piezas pequeñas; verifica que las uniones estén firmes pero móviles y evita puntos de atrapamiento.",
+  "etapas": [
+   {
+    "tipo": "contextualizacion",
+    "titulo": "El cocodrilo del río",
+    "contenido": "Coco vive cerca del río y mueve sus patas y su cola. Un día los niños imaginaron un cocodrilo de madera que pudiera moverse al girar una manivela.\n\n¿Qué partes del cuerpo tiene Coco? ¿Qué necesita un animal para vivir? ¿Y nuestro modelo para moverse? Dibuja el hogar de Coco.",
+    "imagen": "/kits/crocodrile-bot/portada.webp"
+   },
+   {
+    "tipo": "saberes-previos",
+    "titulo": "¿Qué sabemos?",
+    "contenido": "¿Cómo se mueve? Imita con tus brazos el movimiento de un cocodrilo. ¿Tiene patas o ruedas?\n\n¿Qué puede girar? Busca un objeto redondo en el aula y describe cómo gira.\n\n¿Qué ocurrirá? Mira el modelo: ¿qué crees que sucede cuando giramos la manivela?"
+   },
+   {
+    "tipo": "video",
+    "titulo": "Los cocodrilos",
+    "contenido": "Antes de ver: ¿dónde vive un cocodrilo?\n\nMientras observas: señala las patas, la cola y el hocico.\n\nDespués de ver: dibuja agua o tierra cerca del animal.",
+    "video": "https://www.youtube.com/watch?v=k_nZn4VIo_Q"
+   },
+   {
+    "tipo": "video",
+    "titulo": "Engranajes que giran",
+    "contenido": "Antes de ver: ¿qué pasa si giro una rueda dentada?\n\nMientras observas: mira cómo una pieza transmite el giro a otra.\n\nDespués de ver: mueve dos engranajes grandes con el docente.",
+    "video": "https://www.youtube.com/watch?v=jmf8IOtAuvM"
+   },
+   {
+    "tipo": "video",
+    "titulo": "Patrones de colores",
+    "contenido": "Antes de ver: ¿qué color viene después?\n\nMientras observas: mira la repetición de dos colores.\n\nDespués de ver: continúa el patrón amarillo, verde, amarillo, verde.",
+    "video": "https://www.youtube.com/watch?v=wcIkDPuMATw"
+   },
+   {
+    "tipo": "saberes",
+    "titulo": "Así se mueve mi robot",
+    "contenido": "Manivela: tu mano hace girar la palanca. Eje: la barra transmite el giro. Engranajes: sus dientes se acoplan y transmiten el movimiento. Poleas y uniones: el giro mueve las piezas articuladas del cuerpo.",
+    "imagen": "/kits/crocodrile-bot/mecanismo.webp"
+   },
+   {
+    "tipo": "componentes",
+    "titulo": "Conozco las piezas",
+    "contenido": "Observa las piezas del kit y cuéntalas. ¿Cuáles son engranajes grandes y cuáles pequeños?",
+    "imagen": "/kits/crocodrile-bot/piezas.webp"
+   },
+   {
+    "tipo": "arte",
+    "titulo": "Escamas, dientes y patrones",
+    "contenido": "Escamas de colores: decora el cocodrilo con bolitas de papel seda (verde, amarillo, morado).\n\nDientes de triángulo: recorta y pega los dientes en la boca; cuéntalos.\n\nEl collar de patrones: verde-amarillo, naranja-morado, verde-verde-amarillo.\n\nHuellas y tamaños: estampa cuatro huellas de Coco y une cada engranaje con su pareja del mismo tamaño."
+   },
+   {
+    "tipo": "construccion",
+    "titulo": "Construyo mi cocodrilo",
+    "contenido": "Sigue el manual ilustrado con ayuda del docente y practica en el armado 3D.\n\n1. Base y engranajes (pasos 1 a 11). 2. Cuerpo y articulaciones (pasos 12 a 27). 3. Une los mecanismos: el adulto asegura ejes, pernos y ajustadores (pasos 28 a 36). 4. Decora y prueba girando la manivela despacio (pasos 37 a 41).",
+    "imagen": "/kits/crocodrile-bot/base.webp"
+   },
+   {
+    "tipo": "experimentacion",
+    "titulo": "Giro y observo",
+    "contenido": "El modelo permanece sobre una mesa estable. Gira solo la manivela.\n\nSin girar la manivela, ¿el cuerpo se mueve? Girando despacio, ¿se mueve? Cuando dejo de girar, ¿se detiene?\n\nExplica oralmente qué hace que el cocodrilo se mueva."
+   },
+   {
+    "tipo": "evidencias",
+    "titulo": "Mi descubrimiento",
+    "contenido": "Dibuja el robot y muestra con una flecha la parte que giras.\n\nCuéntale al docente: ¿qué pieza giraste? ¿Qué pasó con el cuerpo? ¿Qué diferencia hay entre un cocodrilo real y este modelo?"
+   },
+   {
+    "tipo": "autoevaluacion",
+    "titulo": "Así aprendí",
+    "contenido": "Marca la carita que representa cómo te sentiste: reconozco las partes del cocodrilo, sé qué hace mover al modelo, completo patrones de colores, cuento y comparo piezas, cuido los materiales y participo."
+   }
+  ],
+  "materiales": [
+   {
+    "nombre": "Madera y lija",
+    "cantidad": 1,
+    "funcion": "Forman el cuerpo y la base; la lija suaviza bordes",
+    "imagen": "/kits/crocodrile-bot/cuerpo.webp",
+    "seguridad": "El adulto lija y revisa bordes y astillas."
+   },
+   {
+    "nombre": "Engranajes grandes y pequeños",
+    "cantidad": 4,
+    "funcion": "Transmiten el giro",
+    "imagen": "/kits/crocodrile-bot/base.webp"
+   },
+   {
+    "nombre": "Ejes metálicos y poleas",
+    "cantidad": 1,
+    "funcion": "Permiten y transmiten movimientos"
+   },
+   {
+    "nombre": "Piezas en T, pernos, tornillos y sujetadores",
+    "cantidad": 1,
+    "funcion": "Unen las piezas y permiten articulaciones",
+    "seguridad": "Mantén tornillos y ejes fuera del alcance sin supervisión."
+   },
+   {
+    "nombre": "Soporte en L",
+    "cantidad": 1,
+    "funcion": "Forma parte de la manivela"
+   }
+  ],
+  "armado": {
+   "pasos": [
+    {
+     "id": "base",
+     "nombre": "Base de madera",
+     "instruccion": "Empieza por la base: sostiene todo el mecanismo.",
+     "partes": [
+      {
+       "forma": "caja",
+       "tamano": [
+        8,
+        0.4,
+        2.6
+       ],
+       "posicion": [
+        0,
+        0.2,
+        0
+       ],
+       "rotacion": [
+        0,
+        0,
+        0
+       ],
+       "color": "#E3C08F"
+      }
+     ]
+    },
+    {
+     "id": "soportes",
+     "nombre": "Soportes",
+     "instruccion": "Encaja los dos soportes verticales en la base.",
+     "partes": [
+      {
+       "forma": "caja",
+       "tamano": [
+        0.3,
+        2.4,
+        2.4
+       ],
+       "posicion": [
+        -2.3,
+        1.6,
+        0
+       ],
+       "rotacion": [
+        0,
+        0,
+        0
+       ],
+       "color": "#E3C08F"
+      },
+      {
+       "forma": "caja",
+       "tamano": [
+        0.3,
+        2.4,
+        2.4
+       ],
+       "posicion": [
+        2.3,
+        1.6,
+        0
+       ],
+       "rotacion": [
+        0,
+        0,
+        0
+       ],
+       "color": "#E3C08F"
+      }
+     ]
+    },
+    {
+     "id": "eje",
+     "nombre": "Eje metálico",
+     "instruccion": "Pasa el eje metálico entre los soportes: transmitirá el giro.",
+     "partes": [
+      {
+       "forma": "cilindro",
+       "tamano": [
+        0.1,
+        3.6
+       ],
+       "posicion": [
+        -0.4,
+        1.4,
+        0
+       ],
+       "rotacion": [
+        90,
+        0,
+        0
+       ],
+       "color": "#B8BCC2"
+      }
+     ]
+    },
+    {
+     "id": "engranaje-grande",
+     "nombre": "Engranaje grande",
+     "instruccion": "Monta el engranaje grande en el eje.",
+     "partes": [
+      {
+       "forma": "engranaje",
+       "tamano": [
+        0.95,
+        0.22,
+        22
+       ],
+       "posicion": [
+        -0.4,
+        1.4,
+        1.05
+       ],
+       "rotacion": [
+        90,
+        0,
+        0
+       ],
+       "color": "#F57C1F"
+      }
+     ]
+    },
+    {
+     "id": "engranaje-pequeno",
+     "nombre": "Engranaje pequeño",
+     "instruccion": "Acopla el engranaje pequeño: sus dientes encajan con los del grande.",
+     "partes": [
+      {
+       "forma": "engranaje",
+       "tamano": [
+        0.55,
+        0.22,
+        13
+       ],
+       "posicion": [
+        1.12,
+        1.4,
+        1.05
+       ],
+       "rotacion": [
+        90,
+        0,
+        0
+       ],
+       "color": "#F57C1F"
+      },
+      {
+       "forma": "cilindro",
+       "tamano": [
+        0.08,
+        2.6
+       ],
+       "posicion": [
+        1.12,
+        1.4,
+        0
+       ],
+       "rotacion": [
+        90,
+        0,
+        0
+       ],
+       "color": "#B8BCC2"
+      }
+     ]
+    },
+    {
+     "id": "manivela",
+     "nombre": "Manivela",
+     "instruccion": "Coloca la manivela: tu mano hará girar todo el mecanismo.",
+     "partes": [
+      {
+       "forma": "caja",
+       "tamano": [
+        0.25,
+        1.1,
+        0.25
+       ],
+       "posicion": [
+        -0.4,
+        1.0,
+        1.9
+       ],
+       "rotacion": [
+        0,
+        0,
+        0
+       ],
+       "color": "#C9A36B"
+      },
+      {
+       "forma": "cilindro",
+       "tamano": [
+        0.14,
+        0.7
+       ],
+       "posicion": [
+        -0.4,
+        0.5,
+        2.2
+       ],
+       "rotacion": [
+        90,
+        0,
+        0
+       ],
+       "color": "#FFFFFF"
+      }
+     ]
+    },
+    {
+     "id": "bielas",
+     "nombre": "Uniones",
+     "instruccion": "Las uniones conectan el mecanismo con el cuerpo.",
+     "partes": [
+      {
+       "forma": "caja",
+       "tamano": [
+        0.18,
+        1.9,
+        0.18
+       ],
+       "posicion": [
+        -1.4,
+        2.75,
+        0
+       ],
+       "rotacion": [
+        0,
+        0,
+        0
+       ],
+       "color": "#B8BCC2"
+      },
+      {
+       "forma": "caja",
+       "tamano": [
+        0.18,
+        1.9,
+        0.18
+       ],
+       "posicion": [
+        1.4,
+        2.75,
+        0
+       ],
+       "rotacion": [
+        0,
+        0,
+        0
+       ],
+       "color": "#B8BCC2"
+      }
+     ]
+    },
+    {
+     "id": "cuerpo",
+     "nombre": "Cuerpo",
+     "instruccion": "Coloca el cuerpo del cocodrilo sobre las uniones.",
+     "partes": [
+      {
+       "forma": "caja",
+       "tamano": [
+        5.4,
+        0.3,
+        1.3
+       ],
+       "posicion": [
+        0,
+        3.8,
+        0
+       ],
+       "rotacion": [
+        0,
+        0,
+        0
+       ],
+       "color": "#E3C08F"
+      }
+     ]
+    },
+    {
+     "id": "cabeza",
+     "nombre": "Cabeza",
+     "instruccion": "Encaja la cabeza en el frente.",
+     "partes": [
+      {
+       "forma": "caja",
+       "tamano": [
+        2.2,
+        0.28,
+        0.95
+       ],
+       "posicion": [
+        3.6,
+        3.95,
+        0
+       ],
+       "rotacion": [
+        0,
+        0,
+        8
+       ],
+       "color": "#E3C08F"
+      },
+      {
+       "forma": "esfera",
+       "tamano": [
+        0.2
+       ],
+       "posicion": [
+        3.3,
+        4.25,
+        0.3
+       ],
+       "rotacion": [
+        0,
+        0,
+        0
+       ],
+       "color": "#FFFFFF"
+      },
+      {
+       "forma": "esfera",
+       "tamano": [
+        0.2
+       ],
+       "posicion": [
+        3.3,
+        4.25,
+        -0.3
+       ],
+       "rotacion": [
+        0,
+        0,
+        0
+       ],
+       "color": "#FFFFFF"
+      }
+     ]
+    },
+    {
+     "id": "cola",
+     "nombre": "Cola",
+     "instruccion": "Termina con la cola, en la parte trasera.",
+     "partes": [
+      {
+       "forma": "caja",
+       "tamano": [
+        2.6,
+        0.25,
+        0.6
+       ],
+       "posicion": [
+        -3.8,
+        3.65,
+        0
+       ],
+       "rotacion": [
+        0,
+        0,
+        -8
+       ],
+       "color": "#E3C08F"
+      }
+     ]
+    }
+   ]
+  }
+ }
 ]

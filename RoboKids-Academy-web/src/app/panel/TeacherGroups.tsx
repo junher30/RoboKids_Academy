@@ -32,13 +32,14 @@ export function TeacherGroups() {
         {groups.length === 0 && <p className="mt-3">Crea tu primer grupo para empezar.</p>}
         <ul className="mt-4 grid gap-2">{groups.map(group => <li key={group.id}>
           <button onClick={() => setSelected(group.id)} aria-pressed={group === open}
-            className={`min-h-12 w-full rounded-xl border-2 px-4 py-2 text-left font-semibold break-words hover:border-purpura ${group === open ? 'border-purpura bg-purpura text-blanco' : 'border-gris'}`}>{group.nombre}</button>
+            className={`press min-h-12 w-full rounded-xl px-4 py-2 text-left font-bold break-words ${group === open ? 'bg-azul text-blanco' : 'hover:text-purpura'}`}>{group.nombre}</button>
         </li>)}</ul>
-        <form onSubmit={create} className="mt-6 grid gap-3">
-          <label className="font-semibold">Nuevo grupo<input name="nombre" required maxLength={80} className={input} /></label>
+        <details className="mt-4 border-t-2 border-gris pt-2" open={groups.length === 0}><summary className={summary}>Crear un grupo</summary>
+        <form onSubmit={create} className="mt-2 grid gap-3">
+          <label className="font-semibold">Nombre del grupo<input name="nombre" required maxLength={80} className={input} /></label>
           <Button variant="principal" disabled={busy}>Crear grupo</Button>
           <p role="alert" className="font-semibold empty:hidden">{message}</p>
-        </form>
+        </form></details>
       </section>
       {open && <GroupPanel key={open.id} id={open.id} reloadGroups={load} />}
     </div>
@@ -48,25 +49,37 @@ export function TeacherGroups() {
 function GroupPanel({ id, reloadGroups }: { id: string; reloadGroups: () => Promise<void> }) {
   const { data: group, error, load } = useApi<GroupDetail>('/groups/' + id)
   const activities = useApi<Activity[]>(`/groups/${id}/activities`)
+  const [tab, setTab] = useState<Tab>('actividades')
   if (!group) return <Load error={error} retry={load} />
-  return <div className="grid min-w-0 gap-10">
-    <section>
-      <h2 className="text-2xl font-bold break-words">{group.nombre}</h2>
-      <Rename group={group} reload={async () => { await Promise.all([load(), reloadGroups()]) }} />
-    </section>
-    <Members group={group} reload={load} />
-    <Assignments group={group} reload={load} />
-    <section>
-      <h3 className="text-xl font-bold">Actividades</h3>
-      <NewActivity group={group} reload={activities.load} />
-      {!activities.data ? <Load error={activities.error} retry={activities.load} /> : activities.data.length === 0 && <p className="mt-3">Este grupo no tiene actividades.</p>}
-      <ul className="mt-4 grid gap-4">{activities.data?.map(activity =>
-        <li key={activity.id} className="rounded-2xl border-2 border-gris p-5 break-words"><ActivityReview activity={activity} reload={activities.load} /></li>)}
-      </ul>
-    </section>
+  const tabs: [Tab, string][] = [
+    ['actividades', `Actividades${activities.data ? ` (${activities.data.length})` : ''}`],
+    ['estudiantes', `Estudiantes (${group.miembros.length})`], ['kits', `Kits (${group.asignaciones.length})`],
+  ]
+  return <div className="min-w-0">
+    <h2 className="text-3xl font-extrabold break-words">{group.nombre}</h2>
+    <Rename group={group} reload={async () => { await Promise.all([load(), reloadGroups()]) }} />
+    <div role="group" aria-label="Secciones del grupo" className="mt-4 flex gap-1 overflow-x-auto border-b-2 border-gris">
+      {tabs.map(([id, label]) => <button key={id} aria-pressed={tab === id} onClick={() => setTab(id)}
+        className={`-mb-0.5 min-h-12 border-b-4 px-4 font-bold whitespace-nowrap ${tab === id ? 'border-purpura text-purpura' : 'border-transparent hover:text-purpura'}`}>{label}</button>)}
+    </div>
+    <div className="mt-6">
+      {tab === 'estudiantes' && <Members group={group} reload={load} />}
+      {tab === 'kits' && <Assignments group={group} reload={load} />}
+      {/* Se oculta en lugar de desmontarse para no perder una revisión a medio escribir. */}
+      <section hidden={tab !== 'actividades'}>
+        {group.asignaciones.length === 0
+          ? <p>Para crear actividades, primero <button className="min-h-11 font-bold text-azul underline underline-offset-4 hover:text-purpura" onClick={() => setTab('kits')}>asigna un kit</button>.</p>
+          : <NewActivity group={group} reload={activities.load} />}
+        {!activities.data ? <Load error={activities.error} retry={activities.load} /> : activities.data.length === 0 && <p className="mt-3">Este grupo no tiene actividades.</p>}
+        <ul className="mt-4 divide-y-2 divide-gris border-y-2 border-gris empty:hidden">{activities.data?.map(activity =>
+          <li key={activity.id} className="py-6 break-words"><ActivityReview activity={activity} reload={activities.load} /></li>)}
+        </ul>
+      </section>
+    </div>
   </div>
 }
 
+type Tab = 'actividades' | 'estudiantes' | 'kits'
 type Props = { group: GroupDetail; reload: () => Promise<void> }
 const summary = 'min-h-11 cursor-pointer py-2 font-bold text-azul hover:text-purpura'
 
@@ -98,9 +111,9 @@ function Members({ group, reload }: Props) {
     }
   }
   return <section>
-    <h3 className="text-xl font-bold">Estudiantes ({group.miembros.length})</h3>
+    <h3 className="sr-only">Estudiantes</h3>
     {group.miembros.length === 0 && <p className="mt-2">Aún no hay estudiantes en este grupo.</p>}
-    <ul className="mt-3 grid gap-2">{group.miembros.map(m => <li key={m.id} className="flex flex-wrap items-center justify-between gap-3 rounded-xl border-2 border-gris px-4 py-2">
+    <ul className="divide-y-2 divide-gris border-y-2 border-gris empty:hidden">{group.miembros.map(m => <li key={m.id} className="flex flex-wrap items-center justify-between gap-3 py-3">
       <span className="min-w-0 break-words"><strong>{m.nombre}</strong><br /><span className="text-sm break-all">{m.email}</span></span>
       <button disabled={busy} onClick={() => remove(m.id, m.nombre)} aria-label={`Retirar a ${m.nombre}`} className="min-h-11 font-semibold text-azul underline hover:text-purpura">Retirar</button>
     </li>)}</ul>
@@ -120,9 +133,9 @@ function Assignments({ group, reload }: Props) {
     void send(`/groups/${group.id}/assignments`, Object.fromEntries(new FormData(event.currentTarget)), 'Kit asignado.')
   }
   return <section>
-    <h3 className="text-xl font-bold">Kits asignados</h3>
+    <h3 className="sr-only">Kits asignados</h3>
     {group.asignaciones.length === 0 && <p className="mt-2">Aún no has asignado kits.</p>}
-    <ul className="mt-3 grid gap-1">{group.asignaciones.map(a => <li key={a.id} className="break-words"><strong>{a.kit}</strong>, para {a.estudiante ?? 'todo el grupo'}</li>)}</ul>
+    <ul className="divide-y-2 divide-gris border-y-2 border-gris empty:hidden">{group.asignaciones.map(a => <li key={a.id} className="py-3 break-words"><strong>{a.kit}</strong>, para {a.estudiante ?? 'todo el grupo'}</li>)}</ul>
     <details className="mt-2"><summary className={summary}>Asignar un kit</summary>
       {!kits.data ? <Load error={kits.error} retry={kits.load} /> : <form onSubmit={submit} className="mt-2 grid max-w-lg gap-4">
         <label className="font-semibold">Kit<select name="versionKitId" required defaultValue="" className={select}><option value="" disabled>Selecciona uno</option>{kits.data.map(k => <option key={k.id} value={k.versionId}>{k.titulo}</option>)}</select></label>
@@ -141,7 +154,6 @@ function NewActivity({ group, reload }: Props) {
     const form = event.currentTarget
     if (await send(`/groups/${group.id}/activities`, Object.fromEntries(new FormData(form)), 'Actividad creada.')) form.reset()
   }
-  if (group.asignaciones.length === 0) return <p className="mt-2">Asigna un kit para poder crear actividades.</p>
   return <details><summary className={summary}>Crear una actividad</summary>
     <form onSubmit={submit} className="mt-2 grid max-w-lg gap-4">
       <label className="font-semibold">Kit asignado<select name="asignacionId" required defaultValue="" className={select}><option value="" disabled>Selecciona uno</option>{group.asignaciones.map(a => <option key={a.id} value={a.id}>{a.kit}, para {a.estudiante ?? 'todo el grupo'}</option>)}</select></label>

@@ -11,7 +11,7 @@ export function Progress({ value, max, label }: { value: number; max: number; la
   return <div>
     <p className="text-sm font-semibold">{label}: {value} de {max}</p>
     <div role="progressbar" aria-label={label} aria-valuenow={value} aria-valuemin={0} aria-valuemax={max} className="mt-1.5 h-3 overflow-hidden rounded-full bg-gris">
-      <div className="h-full rounded-full bg-naranja transition-[width] motion-reduce:transition-none" style={{ width: (max ? value / max * 100 : 0) + '%' }} />
+      <div className="h-full origin-left rounded-full bg-naranja transition-transform duration-300 ease-out motion-reduce:transition-none" style={{ transform: `scaleX(${max ? value / max : 0})` }} />
     </div>
   </div>
 }

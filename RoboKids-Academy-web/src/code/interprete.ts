@@ -15,10 +15,16 @@ const limite = 2000
 const profundidadMaxima = 100
 const idDe = (campo: unknown) => typeof campo === 'object' && campo !== null ? String((campo as { id?: unknown }).id) : String(campo)
 
-export function* ejecutar(programa: Programa, escena: Escena): Generator<{ bloque?: string; estado: Estado }, boolean> {
+/** Un paso de la ejecución. `pausa` en milisegundos; `sonido` el nombre del sonido que suena. */
+export type Paso = { bloque?: string; estado: Estado; variables: [string, unknown][]; pausa?: number; sonido?: string }
+// «detener todo» termina el programa como si hubiera llegado al final.
+class Detener {}
+const sonidos = ['bip', 'pop', 'fanfarria']
+
+export function* ejecutar(programa: Programa, escena: Escena): Generator<Paso, boolean> {
   const raiz = programa.blocks?.blocks ?? []
   const inicio = raiz.find(b => b.type === 'rk_inicio')
-  if (!inicio?.next?.block) throw new ErrorPrograma('Conecta al menos un bloque debajo de «Al empezar».')
+  if (!inicio?.next?.block) throw new ErrorPrograma('Conecta al menos un bloque debajo de «Al pulsar ⚑».')
   const funciones = new Map(raiz.filter(b => b.type === 'procedures_defnoreturn').map(b => [String(b.fields?.NAME), b]))
   const variables = new Map<string, unknown>()
   const estado: Estado = { ...escena.inicio, estrellas: [...escena.inicio.estrellas] }
@@ -42,9 +48,25 @@ export function* ejecutar(programa: Programa, escena: Escena): Generator<{ bloqu
     const f = b.fields ?? {}
     switch (b.type) {
       case 'math_number': return Number(f.NUM)
+      case 'math_random_int': {
+        const [a, z] = [numero(entrada(b, 'FROM'), b), numero(entrada(b, 'TO'), b)].sort((x, y) => x - y)
+        return Math.floor(a + Math.random() * (Math.floor(z) - Math.ceil(a) + 1))
+      }
       case 'logic_boolean': return f.BOOL === 'TRUE'
       case 'variables_get': return variables.get(idDe(f.VAR)) ?? 0
       case 'rk_pared': return hayPared()
+      case 'rk_leer': {
+        if (f.DATO === 'columna') return estado.x + 1
+        if (f.DATO === 'fila') return estado.y + 1
+        if (f.DATO === 'pendientes') return estado.estrellas.length
+        if (f.DATO !== 'distancia_libre') throw new ErrorPrograma('Sensor desconocido.', b.id)
+        const [dx, dy] = pasos[estado.dir]
+        let distancia = 0
+        for (let x = estado.x + dx, y = estado.y + dy;
+             x >= 0 && x < escena.ancho && y >= 0 && y < escena.alto && !escena.paredes.has(x + ',' + y);
+             x += dx, y += dy) distancia++
+        return distancia
+      }
       case 'rk_meta': return aqui() === escena.meta
       case 'rk_estrella': return estado.estrellas.includes(aqui())
       case 'logic_negate': return !valor(entrada(b, 'BOOL'), b)
@@ -72,12 +94,56 @@ export function* ejecutar(programa: Programa, escena: Escena): Generator<{ bloqu
     return n
   }
 
-  function* cadena(primero: Bloque | undefined): Generator<{ bloque?: string; estado: Estado }> {
+  function* cadena(primero: Bloque | undefined): Generator<Paso> {
     for (let b = primero; b; b = b.next?.block) {
       contar(b)
       const f = b.fields ?? {}
-      const ver = () => ({ bloque: b.id, estado: { ...estado, estrellas: [...estado.estrellas] } })
+      const ver = (extra: Partial<Paso> = {}): Paso => ({ ...extra, bloque: b.id, variables: [...variables.entries()], estado: { ...estado, estrellas: [...estado.estrellas] } })
       switch (b.type) {
+        case 'rk_mostrar':
+          estado.mensaje = String(valor(entrada(b, 'VALOR'), b))
+          yield ver()
+          break
+        case 'rk_orientar': {
+          const dir = ['este', 'sur', 'oeste', 'norte'].indexOf(String(f.RUMBO))
+          if (dir < 0) throw new ErrorPrograma('Elige un rumbo válido.', b.id)
+          estado.dir = dir
+          yield ver()
+          break
+        }
+        case 'rk_decir':
+          estado.mensaje = String(f.TEXTO ?? '')
+          yield ver()
+          break
+        case 'rk_decir_por': {
+          const segundos = Math.min(10, Math.max(0, numero(entrada(b, 'SEGUNDOS'), b)))
+          estado.mensaje = String(f.TEXTO ?? '')
+          yield ver({ pausa: segundos * 1000 })
+          estado.mensaje = ''
+          yield ver()
+          break
+        }
+        case 'rk_esperar': {
+          const segundos = Math.min(10, Math.max(0, numero(entrada(b, 'SEGUNDOS'), b)))
+          yield ver({ pausa: segundos * 1000 })
+          break
+        }
+        case 'rk_sonido': {
+          const sonido = String(f.SONIDO)
+          if (!sonidos.includes(sonido)) throw new ErrorPrograma('Elige un sonido de la lista.', b.id)
+          yield ver({ sonido })
+          break
+        }
+        case 'rk_salida':
+          Object.assign(estado, { x: escena.inicio.x, y: escena.inicio.y, dir: escena.inicio.dir })
+          yield ver()
+          break
+        case 'rk_siempre':
+          // Se repite hasta «detener todo», un error o el límite de pasos.
+          for (;;) { contar(b); yield* cadena(entrada(b, 'DO')) }
+        case 'rk_detener':
+          yield ver()
+          throw new Detener()
         case 'rk_avanzar': {
           const n = Math.max(0, Math.floor(numero(entrada(b, 'PASOS'), b)))
           for (let i = 0; i < n; i++) {
@@ -117,10 +183,12 @@ export function* ejecutar(programa: Programa, escena: Escena): Generator<{ bloqu
         }
         case 'variables_set':
           variables.set(idDe(f.VAR), valor(entrada(b, 'VALUE'), b))
+          yield ver()
           break
         case 'math_change': {
           const id = idDe(f.VAR)
           variables.set(id, Number(variables.get(id) ?? 0) + numero(entrada(b, 'DELTA'), b))
+          yield ver()
           break
         }
         case 'procedures_callnoreturn': {
@@ -137,6 +205,10 @@ export function* ejecutar(programa: Programa, escena: Escena): Generator<{ bloqu
     }
   }
 
-  yield* cadena(inicio.next.block)
+  try {
+    yield* cadena(inicio.next.block)
+  } catch (error) {
+    if (!(error instanceof Detener)) throw error
+  }
   return aqui() === escena.meta && estado.estrellas.length === 0
 }

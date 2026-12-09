@@ -12,21 +12,22 @@ export type RewardsData = {
   insignias: { id: string; nombre: string; meta: string; otorgadaAt: string }[]
 }
 
-export type Project = { id: string; titulo: string; tipo: string; version: number; contenido: { reto?: string; bloques?: object } | null }
-export type ProjectSummary = { id: string; titulo: string; createdAt: string }
+export type Project = { id: string; titulo: string; tipo: string; version: number; contenido: { codigo?: string; reto?: string; bloques?: object } | null }
+export type ProjectSummary = { tipo: string; id: string; titulo: string; createdAt: string }
 export type KitSummary = {
-  id: string; titulo: string; descripcion: string; categoria: string; nivel: string
+  id: string; titulo: string; descripcion: string; categoria: string; nivel: string; imagen: string | null
   versionId: string; tieneArmado: boolean; etapas: number; completadas: number
 }
 export type Vector = [number, number, number]
 export type Piece = {
   id: string; nombre: string; instruccion: string
-  partes: { forma: 'caja' | 'cilindro' | 'esfera'; tamano: number[]; posicion: Vector; rotacion: Vector; color: string }[]
+  partes: { forma: 'caja' | 'cilindro' | 'esfera' | 'toro' | 'engranaje'; tamano: number[]; posicion: Vector; rotacion: Vector; color: string }[]
 }
 export type KitDetail = {
   id: string; numero: number; titulo: string; descripcion: string; categoria: string; nivel: string; objetivos: string
-  etapas: { id: string; orden: number; titulo: string; contenido: string; completada: boolean }[]
-  materiales: { id: string; nombre: string; cantidad: number; funcion: string; seguridad: string | null }[]
+  imagen: string | null; guiaDocente: string | null
+  etapas: { id: string; orden: number; tipo: string; titulo: string; contenido: string; video: string | null; imagen: string | null; completada: boolean }[]
+  materiales: { id: string; nombre: string; cantidad: number; funcion: string; seguridad: string | null; imagen: string | null }[]
   armado: { pasos: Piece[] } | null; pasosArmados: number
 }
 export type Assignment = {

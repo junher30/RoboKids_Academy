@@ -11,18 +11,93 @@
   --color-carbon: #212121;
   --color-gris: #E0E0E0;
   --color-blanco: #FFFFFF;
+  /* Curvas y tiempos: salida para lo que entra, entrada-salida para lo que se desplaza. */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
   --font-sans: "Montserrat Variable", ui-sans-serif, system-ui, sans-serif;
 }
 
 @layer base {
   body { @apply bg-blanco text-carbon font-sans antialiased; }
   :focus-visible { outline: 3px solid var(--color-purpura); outline-offset: 3px; }
-  button { cursor: pointer; }
+  /* Sobre azul, el contorno de foco es blanco para que se distinga. */
+  .bg-azul :focus-visible { outline-color: var(--color-blanco); }
+  button, summary { cursor: pointer; }
+  :target { scroll-margin-top: 1rem; }
   button:disabled { cursor: not-allowed; }
 }
 
 /* Categorías de Blockly con tamaño cómodo para tocar. Blockly inserta sus estilos después. */
 body .blocklyToolboxCategory { height: auto; min-height: 44px; display: flex; align-items: center; }
 body .blocklyToolboxCategoryLabel { font-family: var(--font-sans); font-weight: 600; }
+/* Columna de categorías al estilo Scratch: un círculo de color sobre cada nombre. */
+body .blocklyToolbox:has(.rk-cat) { width: 76px; padding: 0; }
+body .blocklyToolboxCategory.rk-cat { flex-direction: column; justify-content: center; gap: 3px; min-height: 62px; padding: 6px 2px; margin: 0; border-left: 0 !important; border-radius: 0; }
+body .blocklyToolboxCategory.rk-cat .blocklyTreeRowContentContainer { display: flex; flex-direction: column; align-items: center; gap: 4px; }
+body .rk-cat .blocklyToolboxCategoryLabel { font-size: 11px; line-height: 1.1; text-align: center; white-space: normal; color: #575E75; padding: 0; }
+body .rk-dot { display: block !important; visibility: visible !important; width: 22px !important; height: 22px !important; border-radius: 9999px; border: 1px solid rgb(0 0 0 / .15); background-image: none !important; }
+body .rk-cat-movimiento .rk-dot { background-color: #3D74D6; }
+body .rk-cat-apariencia .rk-dot { background-color: #7C55D6; }
+body .rk-cat-sonido .rk-dot { background-color: #B04CB0; }
+body .rk-cat-eventos .rk-dot { background-color: #B07F00; }
+body .rk-cat-control .rk-dot { background-color: #C26A00; }
+body .rk-cat-sensores .rk-dot { background-color: #2A86A8; }
+body .rk-cat-operadores .rk-dot { background-color: #3A8F45; }
+body .rk-cat-variables .rk-dot { background-color: #C45A00; }
+body .rk-cat-bloques .rk-dot { background-color: #C8385C; }
+body .rk-cat.blocklyToolboxSelected { background: #E9EEF8 !important; }
+body .rk-cat.blocklyToolboxSelected .blocklyToolboxCategoryLabel { color: #3D74D6; }
+
 /* El panel de bloques se desplaza con rueda o dedo; su barra quedaba visible al cerrarse. */
 body .blocklyFlyoutScrollbar { display: none !important; }
+
+@layer components {
+  /* Respuesta al presionar. El teclado no la activa: solo el puntero. */
+  .press { transition: transform 160ms var(--ease-out), background-color 150ms ease, border-color 150ms ease, color 150ms ease; }
+  .press:active:not(:disabled) { transform: scale(0.97); }
+  /* Superficie que se puede abrir: sube 2px solo con puntero fino. */
+  .lift { transition: transform 180ms var(--ease-out), border-color 150ms ease; }
+  .lift:active { transform: scale(0.985); }
+  @media (hover: hover) and (pointer: fine) { .lift:hover:not(:active) { transform: translateY(-2px); } }
+
+  /* Cambio de contenido: discreto, interrumpible y sin bloquear. */
+  .enter { transition: opacity 200ms var(--ease-out), transform 200ms var(--ease-out); }
+  @starting-style { .enter { opacity: 0; transform: translateY(6px); } }
+  /* Logros: ocurren pocas veces y sí se celebran. */
+  .celebrate { animation: celebrate 420ms var(--ease-out) backwards; }
+  @keyframes celebrate { from { opacity: 0; transform: scale(0.9) rotate(-6deg); } }
+  /* Entrada única del acceso: corta y escalonada, sin bloquear el formulario. */
+  .login-line { animation: login-line 420ms var(--ease-out) var(--d, 0ms) backwards; }
+  @keyframes login-line { from { opacity: 0; transform: translateY(12px); } }
+  .login-field { transition: border-color 140ms ease, box-shadow 140ms ease; }
+  .login-field:focus { border-color: var(--color-azul); box-shadow: 0 0 0 4px color-mix(in srgb, var(--color-azul) 28%, transparent); }
+  /* Ojos del logo: en reposo son los arcos originales. Cada ciclo se abren y vuelven a cerrarse. */
+  .logo-open { opacity: 0; transform-box: fill-box; transform-origin: center; }
+  .logo-open, .logo-closed, .logo-pulse { animation-duration: 4.8s; animation-timing-function: linear; animation-iteration-count: var(--logo-loops, 0); }
+  .logo-open { animation-name: logo-open; }
+  .logo-closed { animation-name: logo-closed; }
+  .logo-pulse { stroke-dasharray: 0.16 2; stroke-dashoffset: 0.17; opacity: 0; animation-name: logo-pulse; }
+  @keyframes logo-open {
+    0%, 12% { opacity: 0; transform: scaleY(0.12); }
+    13% { opacity: 1; transform: scaleY(0.12); }
+    17%, 50% { opacity: 1; transform: none; }
+    52% { opacity: 1; transform: scaleY(0.12); }
+    55%, 84% { opacity: 1; transform: none; }
+    87% { opacity: 1; transform: scaleY(0.12); }
+    88%, 100% { opacity: 0; transform: scaleY(0.12); }
+  }
+  @keyframes logo-closed { 0%, 12%, 88%, 100% { opacity: 1; } 13%, 87% { opacity: 0; } }
+  @keyframes logo-pulse { 0%, 17% { opacity: 1; stroke-dashoffset: 0.17; } 42% { opacity: 1; stroke-dashoffset: -1; } 43%, 100% { opacity: 0; stroke-dashoffset: -1; } }
+  @media (hover: hover) and (pointer: fine) { .logo-hover:hover { --logo-loops: infinite !important; } }
+  .draw { stroke-dasharray: 1; animation: draw 260ms var(--ease-out) backwards; }
+  @keyframes draw { from { stroke-dashoffset: 1; } }
+
+  @media (prefers-reduced-motion: reduce) {
+    .press, .lift { transition-property: background-color, border-color, color; }
+    .press:active:not(:disabled), .lift:active, .lift:hover { transform: none !important; }
+    @starting-style { .enter { opacity: 0; transform: none; } }
+    .celebrate, .login-line { animation: fade 200ms ease backwards; }
+    .draw, .logo-open, .logo-closed, .logo-pulse { animation: none; }
+  }
+  @keyframes fade { from { opacity: 0; } }
+}

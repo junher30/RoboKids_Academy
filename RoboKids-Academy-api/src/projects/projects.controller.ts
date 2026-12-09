@@ -22,7 +22,7 @@ export class ProjectsController {
   @Post()
   create(@Body() body: unknown, @CurrentAccount() account: Account) {
     const { titulo, tipo } = (body ?? {}) as Record<string, unknown>
-    if (tipo !== 'bloques') throw new BadRequestException('Tipo de proyecto no disponible.')
+    if (tipo !== 'bloques' && tipo !== 'python') throw new BadRequestException('Tipo de proyecto no disponible.')
     if (typeof titulo !== 'string' || !titulo.trim() || titulo.trim().length > 80) {
       throw new BadRequestException('Escribe un nombre de hasta 80 caracteres.')
     }
@@ -46,6 +46,9 @@ export class ProjectsController {
       throw new BadRequestException('El proyecto no es válido o es demasiado grande.')
     }
     const project = await this.own(id, account)
+    if (project.tipo === 'python' && (!('codigo' in contenido) || typeof contenido.codigo !== 'string')) {
+      throw new BadRequestException('El proyecto Python debe incluir su código fuente.')
+    }
     const conflict = new ConflictException('El proyecto cambió en otra ventana. Recarga para ver la última versión.')
     if ((project.versiones[0]?.version ?? 0) !== expectedVersion) throw conflict
     const version = (expectedVersion as number) + 1

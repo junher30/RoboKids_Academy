@@ -15,25 +15,26 @@ enum EstadoUsuario {
 }
 
 model Usuario {
-  id             String            @id @default(uuid()) @db.Uuid
-  nombre         String
-  email          String            @unique
-  passwordHash   String            @map("password_hash")
-  estado         EstadoUsuario     @default(habilitado)
-  createdAt      DateTime          @default(now()) @map("created_at") @db.Timestamptz
-  roles          UsuarioRol[]
-  sesiones       Sesion[]
-  grupos         Grupo[]
-  membresias     MembresiaGrupo[]
-  asignaciones   Asignacion[]
-  entregas       Entrega[]
-  progresos      ProgresoEtapa[]
-  armados        ProgresoArmado[]
-  proyectos      Proyecto[]
-  evaluaciones   Evaluacion[]
-  progresoMetas  ProgresoMeta[]
-  adjudicaciones Adjudicacion[]
-  eventos        EventoAuditoria[]
+  solicitudesHorario Grupo[]           @relation("SolicitudesHorario")
+  id                 String            @id @default(uuid()) @db.Uuid
+  nombre             String
+  email              String            @unique
+  passwordHash       String            @map("password_hash")
+  estado             EstadoUsuario     @default(habilitado)
+  createdAt          DateTime          @default(now()) @map("created_at") @db.Timestamptz
+  roles              UsuarioRol[]
+  sesiones           Sesion[]
+  grupos             Grupo[]
+  membresias         MembresiaGrupo[]
+  asignaciones       Asignacion[]
+  entregas           Entrega[]
+  progresos          ProgresoEtapa[]
+  armados            ProgresoArmado[]
+  proyectos          Proyecto[]
+  evaluaciones       Evaluacion[]
+  progresoMetas      ProgresoMeta[]
+  adjudicaciones     Adjudicacion[]
+  eventos            EventoAuditoria[]
 
   @@map("usuario")
 }
@@ -98,12 +99,17 @@ model IntentoAcceso {
 }
 
 model Grupo {
-  id           String           @id @default(uuid()) @db.Uuid
-  nombre       String
-  profesorId   String           @map("profesor_id") @db.Uuid
-  profesor     Usuario          @relation(fields: [profesorId], references: [id])
-  asignaciones Asignacion[]
-  miembros     MembresiaGrupo[]
+  horario        String?
+  propuesta      String?
+  solicitud      String?          @db.Uuid
+  solicitante    String?          @db.Uuid
+  autorSolicitud Usuario?         @relation("SolicitudesHorario", fields: [solicitante], references: [id], onDelete: NoAction)
+  id             String           @id @default(uuid()) @db.Uuid
+  nombre         String
+  profesorId     String           @map("profesor_id") @db.Uuid
+  profesor       Usuario          @relation(fields: [profesorId], references: [id])
+  asignaciones   Asignacion[]
+  miembros       MembresiaGrupo[]
 
   @@index([profesorId])
   @@map("grupo")
@@ -133,6 +139,9 @@ model Kit {
   descripcion String
   categoria   String
   nivel       String
+  /// Ruta de la portada dentro de la web.
+  imagen      String?
+  guiaDocente String?      @map("guia_docente")
   versiones   VersionKit[]
 
   @@map("kit")
@@ -164,6 +173,8 @@ model Etapa {
   tipo         String
   titulo       String
   contenido    String
+  video        String?
+  imagen       String?
   versionKit   VersionKit      @relation(fields: [versionKitId], references: [id])
   progresos    ProgresoEtapa[]
 
@@ -178,6 +189,7 @@ model Material {
   cantidad     Int
   funcion      String
   seguridad    String?
+  imagen       String?
   versionKit   VersionKit @relation(fields: [versionKitId], references: [id])
 
   @@index([versionKitId])

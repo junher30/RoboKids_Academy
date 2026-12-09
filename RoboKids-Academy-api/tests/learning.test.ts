@@ -33,7 +33,7 @@ before(async () => {
   }
   const kit = (codigo: string, estado: 'borrador' | 'publicado') => db.kit.create({
     data: {
-      codigo, titulo: codigo, descripcion: '-', categoria: '-', nivel: '-',
+      codigo, titulo: codigo, descripcion: '-', categoria: '-', nivel: '-', imagen: '/kits/' + codigo + '.webp', guiaDocente: 'Guía',
       versiones: { create: {
         numero: 1, estado, objetivos: '-', armado: { pasos: [{}, {}] },
         etapas: { create: [{ orden: 2, tipo: 'b', titulo: 'B', contenido: 'b' }, { orden: 1, tipo: 'a', titulo: 'A', contenido: 'a' }] },
@@ -64,6 +64,8 @@ test('CP-016, CP-017: las etapas llegan en orden e identificadas', async () => {
   const { data } = await call('ana', 'GET', '/kits/versions/' + ids.open)
   assert.deepEqual(data.etapas.map((e: { titulo: string }) => e.titulo), ['A', 'B'])
   assert.ok(data.etapas.every((e: { id: string; contenido: string }) => e.id && e.contenido))
+  assert.equal(data.imagen, '/kits/abierto.webp')
+  assert.equal(data.guiaDocente, 'Guía')
 })
 
 test('CP-048, CP-049: el avance de etapa es propio, repetible y reversible', async () => {
@@ -115,4 +117,14 @@ test('CP-041 a CP-043: proyectos propios y versionados', async () => {
   assert.equal((await call('beto', 'GET', path)).status, 404)
   assert.equal((await save({}, 2, 'beto')).status, 404)
   assert.deepEqual((await call('beto', 'GET', '/projects')).data, [])
+})
+
+test('Python conserva el texto y exige código fuente en cada versión', async () => {
+  const project = await call('ana', 'POST', '/projects', { titulo: 'Primer programa', tipo: 'python' })
+  assert.equal(project.status, 201)
+  const path = '/projects/' + project.data.id
+  const codigo = 'for paso in range(3):\n    print(paso)\n'
+  assert.equal((await call('ana', 'PUT', path + '/versions', { expectedVersion: 0, contenido: {} })).status, 400)
+  assert.equal((await call('ana', 'PUT', path + '/versions', { expectedVersion: 0, contenido: { codigo } })).status, 200)
+  assert.deepEqual((await call('ana', 'GET', path)).data.contenido, { codigo })
 })

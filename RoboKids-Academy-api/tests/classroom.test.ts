@@ -26,7 +26,7 @@ before(async () => {
   db = app.get(Database)
   await db.intentoAcceso.deleteMany()
   const passwordHash = await hashPassword(password)
-  for (const [who, codigo] of [['ana', 'estudiante'], ['beto', 'estudiante'], ['tutor', 'profesor'], ['ajeno', 'profesor']] as const) {
+  for (const [who, codigo] of [['ana', 'estudiante'], ['beto', 'estudiante'], ['tutor', 'profesor'], ['ajeno', 'profesor'], ['admin', 'administrador'], ['super', 'superadministrador']] as const) {
     const email = who + '@classroom.test'
     ids[who] = (await db.usuario.create({ data: { nombre: who, email, passwordHash, roles: { create: { rol: { connect: { codigo } } } } } })).id
     const response = await fetch(base + '/auth/login', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ email, password }) })
@@ -72,6 +72,45 @@ test('CP-050, CP-051: vincular solo estudiantes habilitados', async () => {
   assert.equal((await add('ana@classroom.test')).status, 201)
   for (const email of ['baja@classroom.test', 'ajeno@classroom.test', 'nadie@classroom.test']) assert.equal((await add(email)).status, 404)
   assert.deepEqual((await call('tutor', 'GET', '/groups/' + group)).data.miembros.map((m: { nombre: string }) => m.nombre), ['ana'])
+})
+
+test('Horarios por grupo y autorización de cada cambio', async () => {
+  const path = '/schedules/' + group
+  const propose = (who: string, horario: string) => call(who, 'POST', path + '/proposals', { horario })
+  const list = async (who: string) => (await call(who, 'GET', '/schedules')).data
+  assert.equal((await propose('tutor', 'Lunes')).status, 403)
+  assert.equal((await propose('admin', 'Lunes 10:00')).status, 201)
+  assert.equal((await propose('admin', 'Martes')).status, 409)
+  assert.deepEqual(await list('beto'), [])
+  assert.deepEqual(await list('ajeno'), [])
+  for (const who of ['ana', 'tutor']) {
+    const [row] = await list(who)
+    assert.equal(row.horario, null)
+    assert.equal(row.propuesta, undefined)
+  }
+  const decide = async (who: string, aprobar: boolean) => {
+    const [row] = await list('super')
+    return call(who, 'POST', path + '/decisions/' + row.solicitud, { aprobar })
+  }
+  assert.equal((await decide('admin', true)).status, 403)
+  assert.equal((await decide('super', true)).status, 201)
+  assert.equal((await propose('admin', 'Viernes')).status, 201)
+  assert.equal((await decide('super', false)).status, 201)
+  for (const who of ['ana', 'tutor']) assert.equal((await list(who))[0].horario, 'Lunes 10:00')
+})
+
+test('Horario por sesiones: valida horas y cruces', async () => {
+  const path = '/schedules/' + group
+  const send = (sesiones: unknown) => call('admin', 'POST', path + '/proposals', { sesiones })
+  for (const sesiones of [[], [{ dia: 'domingo', inicio: '08:00', fin: '09:00' }], [{ dia: 'lunes', inicio: '10:00', fin: '09:00' }],
+    [{ dia: 'lunes', inicio: '25:00', fin: '26:00' }], [{ dia: 'lunes', inicio: '08:00', fin: '10:00' }, { dia: 'lunes', inicio: '09:30', fin: '11:00' }]]) {
+    assert.equal((await send(sesiones)).status, 400, JSON.stringify(sesiones))
+  }
+  assert.equal((await send([{ dia: 'miércoles', inicio: '14:00', fin: '16:00', lugar: 'Aula 3' }, { dia: 'lunes', inicio: '08:00', fin: '09:30' }])).status, 201)
+  const [row] = (await call('super', 'GET', '/schedules')).data
+  assert.deepEqual(JSON.parse(row.propuesta).map((s: { dia: string }) => s.dia), ['lunes', 'miércoles'])
+  assert.equal((await call('super', 'POST', path + '/decisions/' + row.solicitud, { aprobar: true })).status, 201)
+  assert.equal(JSON.parse((await call('ana', 'GET', '/schedules')).data[0].horario)[1].lugar, 'Aula 3')
 })
 
 test('CP-010, CP-011: asignar kits publicados sin duplicar', async () => {

@@ -12,6 +12,13 @@
 
 ### Cambiado
 
+- Kits reales Robot Race, Compactor y Crocodrile Bot, con fotos, videos, piezas y guía docente; los kits de ejemplo pasan a borrador.
+- Programación por bloques al estilo Scratch: categorías por color, bandera verde, bocadillo, sonidos, esperar, por siempre, detener todo y número al azar.
+- Armado 3D al estilo Tinkercad: plano de trabajo, bandeja de piezas con miniaturas, arrastre, cubo de vistas e inspector.
+- Horario semanal por sesiones (día, hora y lugar), con validación de cruces y autorización.
+- Logo nuevo animado y sin fondo, iconos del sitio y encabezado azul.
+- Inicio de sesión: escena 3D con la mascota, que responde al formulario, errores por campo y aviso de mayúsculas.
+- Interfaz web: jerarquía, navegación móvil, pestañas del profesor y movimiento con opción reducida.
 - Matriz de trazabilidad, RF, modelo de datos, API y arquitectura para RF-001 y RF-002.
 
 ### Corregido

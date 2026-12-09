@@ -49,3 +49,64 @@ test('CP-045: choques, ciclos sin fin, recursión y bloques desconocidos se deti
   const llama = b('procedures_callnoreturn', {}, {}, { name: 'f' })
   falla([llama], /demasiadas veces/, [b('procedures_defnoreturn', { NAME: 'f' }, { STACK: { block: llama } })])
 })
+
+test('el robot dice el texto y puede borrarlo durante la misma secuencia', () => {
+  const decir = TEXTO => b('rk_decir', { TEXTO })
+  const pasos = ejecutar(prog([decir('¡Hola!'), av(1), decir('')]), crearEscena(retos[0]))
+  assert.deepEqual(Array.from(pasos, paso => paso.estado.mensaje), ['¡Hola!', '¡Hola!', ''])
+})
+
+test('radar usa sensores como argumentos, orienta el robot y muestra resultados', () => {
+  const leer = DATO => ({ block: b('rk_leer', { DATO }) })
+  const avanzarLibre = () => b('rk_avanzar', {}, { PASOS: leer('distancia_libre') })
+  const mostrar = dato => b('rk_mostrar', {}, { VALOR: leer(dato) })
+  const programa = prog([avanzarLibre(), b('rk_recoger'), mostrar('pendientes'), b('rk_orientar', { RUMBO: 'sur' }),
+    avanzarLibre(), mostrar('columna'), mostrar('fila')])
+  const escena = crearEscena(retos.find(r => r.id === 'radar'))
+  const mensajes = Array.from(ejecutar(programa, escena)).filter(p => p.bloque === 'rk_mostrar').map(p => p.estado.mensaje)
+  assert.deepEqual(mensajes, ['0', '6', '4'])
+  assert.equal(correr('radar', programa).exito, true)
+})
+
+test('barrido recoge muestras mediante un ciclo con decisiones', () => {
+  const revisar = () => si(b('rk_estrella'), b('rk_recoger'))
+  const fila = () => rep(5, av(1), revisar())
+  const orientar = RUMBO => b('rk_orientar', { RUMBO })
+  assert.ok(correr('barrido', prog([fila(), orientar('sur'), av(2), orientar('oeste'), fila(),
+    orientar('sur'), av(2), orientar('este'), fila()])).exito)
+})
+
+test('el monitor conserva el valor de cada variable en cada paso', () => {
+  const campo = { VAR: { id: 'puntos' } }
+  const programa = prog([b('variables_set', campo, { VALUE: num(4) }),
+    b('math_change', campo, { DELTA: num(2) })])
+  const estados = Array.from(ejecutar(programa, crearEscena(retos[0])))
+  assert.deepEqual(estados.map(paso => paso.variables), [[['puntos', 4]], [['puntos', 6]]])
+})
+
+test('bloques de Scratch: esperar, sonido, ir a la salida y detener todo', () => {
+  const pasos = Array.from(ejecutar(prog([
+    b('rk_sonido', { SONIDO: 'pop' }), b('rk_esperar', {}, { SEGUNDOS: num(1) }), av(2), b('rk_salida'),
+    b('rk_decir_por', { TEXTO: 'Listo' }, { SEGUNDOS: num(2) }),
+  ]), crearEscena(retos[0])))
+  assert.equal(pasos[0].sonido, 'pop')
+  assert.equal(pasos[1].pausa, 1000)
+  assert.equal(pasos[4].estado.x, crearEscena(retos[0]).inicio.x)
+  assert.deepEqual([pasos[5].estado.mensaje, pasos[5].pausa, pasos[6].estado.mensaje], ['Listo', 2000, ''])
+  assert.throws(() => Array.from(ejecutar(prog([b('rk_sonido', { SONIDO: 'trueno' })]), crearEscena(retos[0]))), /sonido/)
+})
+
+test('por siempre termina con detener todo al llegar a la meta', () => {
+  const siempre = b('rk_siempre', {}, { DO: { block: pila(si(b('rk_meta'), b('rk_detener')), av(1)) } })
+  assert.equal(correr('primeros-pasos', prog([siempre])).exito, true)
+  assert.throws(() => correr('primeros-pasos', prog([b('rk_siempre', {}, { DO: { block: gira('DER') } })])), /demasiado/)
+})
+
+test('número al azar queda dentro del rango', () => {
+  const v = { VAR: { id: 'n' } }
+  const azar = { block: b('math_random_int', {}, { FROM: num(3), TO: num(1) }) }
+  for (let i = 0; i < 30; i++) {
+    const [paso] = Array.from(ejecutar(prog([b('variables_set', v, { VALUE: azar })]), crearEscena(retos[0])))
+    assert.ok([1, 2, 3].includes(paso.variables[0][1]), String(paso.variables[0][1]))
+  }
+})

@@ -1,0 +1,12 @@
+export const lecciones = [
+  { titulo: 'Salida y comentarios', guia: 'print muestra un mensaje en la consola. Cambia el saludo y añade una segunda línea.', codigo: '# Mi primer programa\nprint("¡Hola, RoboKids!")' },
+  { titulo: 'Variables y tipos', guia: 'Una variable guarda un valor. Cambia los datos y observa qué tipo tiene cada uno.', codigo: 'nombre = "Luna"\nedad = 10\naltura = 1.45\nencendido = True\nfor dato in [nombre, edad, altura, encendido]:\n    print(dato, type(dato).__name__)' },
+  { titulo: 'Entrada y operaciones', guia: 'input lee una línea de la entrada. Cambia el número de ruedas y vuelve a ejecutar.', entrada: '4', codigo: 'ruedas = int(input("¿Cuántas ruedas tiene tu robot? "))\nprint("Para tres robots necesitas", ruedas * 3, "ruedas")' },
+  { titulo: 'Decisiones', guia: 'if elige qué instrucciones ejecutar. Prueba con una batería de 10, 40 y 90.', codigo: 'bateria = 40\nif bateria < 20:\n    print("Cargar")\nelif bateria < 60:\n    print("Ahorrar energía")\nelse:\n    print("Explorar")' },
+  { titulo: 'Repetir con for', guia: 'range marca el inicio y el límite del recorrido. Intenta contar de dos en dos.', codigo: 'for paso in range(1, 6):\n    print("Paso", paso)' },
+  { titulo: 'Repetir con while', guia: 'while repite mientras se cumpla una condición. Cambia cuánto disminuye la cuenta.', codigo: 'cuenta = 3\nwhile cuenta > 0:\n    print(cuenta)\n    cuenta -= 1\nprint("¡Despegue!")' },
+  { titulo: 'Listas', guia: 'Una lista reúne varios valores. Añade una pieza y muestra la primera usando el índice 0.', codigo: 'piezas = ["motor", "rueda"]\npiezas.append("sensor")\nfor pieza in piezas:\n    print(pieza)' },
+  { titulo: 'Diccionarios', guia: 'Un diccionario asocia claves con valores. Añade otra lectura del robot.', codigo: 'robot = {"nombre": "Luna", "energia": 75}\nrobot["energia"] += 10\nprint(robot["nombre"], robot["energia"])' },
+  { titulo: 'Funciones', guia: 'Una función recibe argumentos y devuelve un resultado. Prueba otra distancia y otro tiempo.', codigo: 'def velocidad(distancia, tiempo):\n    return distancia / tiempo\n\nprint(velocidad(12, 3), "m/s")' },
+  { titulo: 'Manejar errores', guia: 'try y except permiten responder a un error. Ejecuta con una palabra y luego con un número.', entrada: 'hola', codigo: 'try:\n    pasos = int(input("Número de pasos: "))\n    print("Avanzando", pasos)\nexcept ValueError:\n    print("Escribe un número entero")' },
+]

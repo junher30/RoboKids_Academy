@@ -7,7 +7,7 @@ import { field, useSubmit } from '@/useSubmit'
 
 export function ActivityReview({ activity, reload }: { activity: Activity; reload: () => Promise<void> }) {
   return <>
-    <h3 className="text-lg font-bold">{activity.titulo}</h3>
+    <h3 className="text-xl font-bold">{activity.titulo}</h3>
     {activity.kit && <p className="text-sm font-semibold">{activity.kit}, para {activity.destinatario ?? 'todo el grupo'}</p>}
     <p className="mt-1 whitespace-pre-line">{activity.instrucciones}</p>
     {activity.meta
@@ -15,7 +15,7 @@ export function ActivityReview({ activity, reload }: { activity: Activity; reloa
       : <GoalForm activity={activity} reload={reload} />}
     <h4 className="mt-5 font-bold">Entregas ({activity.entregas.length})</h4>
     {activity.entregas.length === 0 && <p className="mt-1">Todavía no hay entregas.</p>}
-    <ul className="mt-3 grid gap-3">{activity.entregas.map(s => <li key={s.id} className="rounded-xl border-2 border-gris p-4"><ReviewForm submission={s} locked={Boolean(activity.meta && s.evaluacion?.validada)} reload={reload} /></li>)}</ul>
+    <ul className="mt-3 grid gap-3">{activity.entregas.map(s => <li key={s.id} className="border-l-4 border-azul pl-5"><ReviewForm submission={s} locked={Boolean(activity.meta && s.evaluacion?.validada)} reload={reload} /></li>)}</ul>
   </>
 }
 

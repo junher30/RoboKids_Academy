@@ -6,7 +6,12 @@ const variants = {
   cta: 'bg-azul text-blanco hover:bg-purpura',
   contorno: 'border-2 border-azul text-azul hover:border-purpura hover:bg-purpura hover:text-blanco',
 }
+export type Variant = keyof typeof variants
 
-export function Button({ variant, className = '', ...props }: ButtonHTMLAttributes<HTMLButtonElement> & { variant: keyof typeof variants }) {
-  return <button className={`min-h-12 rounded-xl px-5 py-2.5 font-bold transition-colors disabled:opacity-60 ${variants[variant]} ${className}`} {...props} />
+// También da aspecto de botón a un enlace.
+export const buttonClass = (variant: Variant, extra = '') =>
+  `press inline-flex min-h-12 items-center justify-center gap-2 rounded-xl px-5 py-2.5 font-bold disabled:opacity-60 ${variants[variant]} ${extra}`
+
+export function Button({ variant, className = '', ...props }: ButtonHTMLAttributes<HTMLButtonElement> & { variant: Variant }) {
+  return <button className={buttonClass(variant, className)} {...props} />
 }

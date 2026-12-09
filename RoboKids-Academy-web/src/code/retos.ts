@@ -12,9 +12,13 @@ export const retos: Reto[] = [
     mapa: ['>.*.*..', '######.', '..*..*.', '.######', '.*..M..'] },
   { id: 'laberinto', titulo: 'Laberinto', pista: 'Usa «repetir hasta la meta» y «hay pared delante» para decidir el camino.',
     mapa: ['>....##', '####.##', '##...##', '##.####', '##....M'] },
+  { id: 'radar', titulo: 'Radar de pasillo', pista: 'Usa las casillas libres delante como número de pasos. Recoge la estrella, apunta al sur y vuelve a medir.',
+    mapa: ['>....*#', '#####.#', '#####.#', '#####M#'] },
+  { id: 'barrido', titulo: 'Barrido de muestras', pista: 'Recorre las filas en zigzag. Comprueba cada casilla antes de recoger y muestra cuántas estrellas quedan.',
+    mapa: ['>.*..*', '#####.', '*...*.', '.#####', '.*...M'] },
 ]
 
-export type Estado = { x: number; y: number; dir: number; estrellas: string[] }
+export type Estado = { x: number; y: number; dir: number; mensaje?: string; estrellas: string[] }
 export type Escena = { ancho: number; alto: number; paredes: Set<string>; meta: string; inicio: Estado }
 
 // Direcciones en sentido horario: este, sur, oeste, norte.
