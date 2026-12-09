@@ -2,20 +2,68 @@
 
 import Link from 'next/link'
 import { usePathname, useRouter } from 'next/navigation'
-import { useState, type ReactNode } from 'react'
+import { useEffect, useState, type ReactNode, useRef } from 'react'
 import { api, type Account } from '@/api'
 import { Icon, type IconName } from '@/components/Icon'
 import { Load } from '@/components/Load'
 import { Logo } from '@/components/Logo'
 import { useApi } from '@/useApi'
 import { AccountContext } from './account'
+import { isDemo } from './escolar/simulacion'
+import { iaItems, schoolGroups } from './menu'
 
-type Section = readonly [href: string, label: string, icon: IconName]
-const common: Section[] = [['/panel', 'Inicio', 'inicio'], ['/panel/kits', 'Kits', 'kits']]
-const studentOnly: Section[] = [['/panel/programar', 'Bloques', 'programar'], ['/panel/python', 'Python', 'python'], ['/panel/actividades', 'Actividades', 'actividades'], ['/panel/logros', 'Logros', 'logros']]
+const pill = 'press relative flex min-h-11 w-full items-center gap-3 rounded-xl px-3 py-2 text-left font-semibold'
+const idle = 'text-blanco/85 hover:bg-blanco/10 hover:text-blanco'
+const current = 'bg-amarillo text-azul shadow-[0_6px_18px_-8px_rgb(255_215_62/.9)]'
 
-// Nombres cortos para la barra inferior del teléfono, donde caben siete secciones.
-const short: Record<string, string> = { Actividades: 'Tareas', Horarios: 'Horario' }
+/** Grupo plegable del menú. El panel interior anima su alto con grid-rows. */
+function Group({ label, icon, badge, open, onToggle, children }: { label: string; icon: IconName; badge?: string; open: boolean; onToggle: () => void; children: ReactNode }) {
+  return <li>
+    <button aria-expanded={open} onClick={onToggle} className={`${pill} ${idle}`}>
+      <Icon name={icon} className="size-5" />
+      <span className="flex-1">{label}</span>
+      {badge && <span className="rounded-full bg-blanco/15 px-2 py-0.5 text-[0.65rem] font-bold tracking-wide uppercase">{badge}</span>}
+      <Icon name="flecha" className={`size-4 transition-transform duration-300 ease-(--ease-out) motion-reduce:transition-none ${open ? 'rotate-90' : ''}`} />
+    </button>
+    <div className={`grid transition-[grid-template-rows] duration-300 ease-(--ease-out) motion-reduce:transition-none ${open ? 'grid-rows-[1fr]' : 'grid-rows-[0fr]'}`}>
+      <ul className="ml-5 overflow-hidden border-l-2 border-blanco/15 pl-2" inert={!open}>{children}</ul>
+    </div>
+  </li>
+}
+
+/** Menú lateral con la identidad de ceaschool.edu.co: azul marino, activo en amarillo. */
+function Menu({ account, path, onNavigate }: { account: Account; path: string; onNavigate: () => void }) {
+  const ia = iaItems(account)
+  const inSchool = path.startsWith('/panel/escolar')
+  const [iaOpen, setIaOpen] = useState(true)
+  // En las cuentas de demostración la plataforma escolar tiene datos simulados: se muestra abierta.
+  const [schoolOpen, setSchoolOpen] = useState(inSchool || isDemo(account.email))
+  const active = (href: string) => href === '/panel' ? path === href : path.startsWith(href)
+  const nav = useRef<HTMLElement>(null)
+  // Al abrir un apartado, el menú se desplaza hasta mostrarlo.
+  useEffect(() => { nav.current?.querySelector('[aria-current="page"]')?.scrollIntoView({ block: 'nearest' }) }, [path])
+  const item = (href: string, label: string, icon?: IconName) => <li key={href}>
+    <Link href={href} onClick={onNavigate} aria-current={active(href) ? 'page' : undefined}
+      className={`${pill} my-0.5 text-[0.95rem] ${active(href) ? current : idle}`}>
+      {icon ? <Icon name={icon} className="size-5" /> : <span className={`size-1.5 rounded-full ${active(href) ? 'bg-azul' : 'bg-blanco/40'}`} />}
+      {label}
+    </Link>
+  </li>
+  return <nav ref={nav} aria-label="Menú principal" className="px-3 py-4">
+    <ul className="space-y-1">
+      {item('/panel', 'Inicio', 'inicio')}
+      <Group label="IA y Mecatrónica" icon="ia" open={iaOpen} onToggle={() => setIaOpen(!iaOpen)}>
+        {ia.map(i => item(i.href, i.label, i.icon))}
+      </Group>
+      <Group label="Plataforma escolar" icon="escuela" open={schoolOpen} onToggle={() => setSchoolOpen(!schoolOpen)}>
+        {schoolGroups.map(g => <li key={g.title}>
+          <p className="mt-3 mb-1 px-3 text-[0.7rem] font-bold tracking-wider text-amarillo/80 uppercase">{g.title}</p>
+          <ul>{g.items.map(i => item('/panel/escolar/' + i.slug, i.label, i.icon))}</ul>
+        </li>)}
+      </Group>
+    </ul>
+  </nav>
+}
 
 export function Shell({ children }: { children: ReactNode }) {
   const router = useRouter()
@@ -23,9 +71,13 @@ export function Shell({ children }: { children: ReactNode }) {
   const { data: account, error, load } = useApi<Account>('/me')
   const [busy, setBusy] = useState(false)
   const [problem, setProblem] = useState('')
-  const schedules: Section[] = account?.permisos.includes('horarios.ver') ? [['/panel/horarios', 'Horarios', 'horario']] : []
-  const links = [...common, ...schedules, ...(account?.permisos.includes('aprendizaje.participar') ? studentOnly : [])]
-  const isActive = (href: string) => href === '/panel' ? path === href : path.startsWith(href)
+  const [drawer, setDrawer] = useState(false)
+  useEffect(() => {
+    if (!drawer) return
+    const close = (e: KeyboardEvent) => { if (e.key === 'Escape') setDrawer(false) }
+    addEventListener('keydown', close)
+    return () => removeEventListener('keydown', close)
+  }, [drawer])
 
   async function logout() {
     setBusy(true)
@@ -35,34 +87,47 @@ export function Shell({ children }: { children: ReactNode }) {
     } catch { setProblem('No se pudo cerrar la sesión. Intenta de nuevo.'); setBusy(false) }
   }
 
+  const initials = account?.nombre.split(/\s+/).slice(0, 2).map(w => w[0]).join('').toUpperCase()
+  const side = <div className="flex h-full flex-col">
+    <div className="mx-3 mt-4 flex items-center gap-3 rounded-2xl bg-blanco/8 p-3">
+      <span className="grid size-10 shrink-0 place-items-center rounded-full bg-amarillo font-extrabold text-azul">{initials}</span>
+      <span className="min-w-0 leading-tight"><span className="block truncate font-bold text-blanco">{account?.nombre}</span><span className="block truncate text-sm text-blanco/75 capitalize">{account?.roles.join(', ')}</span></span>
+    </div>
+    {account && <Menu account={account} path={path} onNavigate={() => setDrawer(false)} />}
+    <p className="mt-auto px-6 pb-6 text-xs text-blanco/60">CEA School · Empresarial de los Andes</p>
+  </div>
+
   return (
-    <>
-      <a href="#contenido" className="sr-only rounded-xl bg-azul px-4 py-3 font-bold text-blanco focus:outline-blanco focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:z-20 focus:px-4 focus:py-3">Saltar al contenido</a>
-      <header className="bg-azul text-blanco">
-        <div className="mx-auto flex max-w-6xl items-center gap-6 px-5 py-3">
-          <Link href="/panel" aria-label="RoboKids Academy, inicio" className="press flex items-center gap-3 rounded-xl">
-            <Logo loops={2} className="h-12 sm:h-14" />
-            <span className="text-lg leading-none font-extrabold">RoboKids<span className="mt-1 block text-sm font-semibold">Academy</span></span>
+    <div className="min-h-dvh bg-cielo">
+      <a href="#contenido" className="sr-only rounded-xl bg-amarillo px-4 py-3 font-bold text-azul focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:z-50 focus:px-4 focus:py-3">Saltar al contenido</a>
+      <header className="sticky top-0 z-30 print:hidden border-b-4 border-amarillo bg-blanco/95 backdrop-blur">
+        <div className="flex h-[4.5rem] items-center gap-3 px-4 lg:px-6">
+          {account && <button className="press grid size-11 place-items-center rounded-xl bg-cielo text-azul lg:hidden" aria-label="Abrir menú" aria-expanded={drawer} onClick={() => setDrawer(true)}><Icon name="menu" /></button>}
+          <Link href="/panel" aria-label="CEA School, inicio" className="press flex min-w-0 items-center gap-3 rounded-xl">
+            <Logo className="h-12" />
+            <span className="min-w-0 leading-tight"><span className="block truncate text-lg font-extrabold tracking-wide text-azul uppercase">CEA School</span><span className="block truncate text-xs font-bold text-purpura sm:text-sm">IA y Mecatrónica</span></span>
           </Link>
-          {account && <>
-            <nav aria-label="Secciones" className="hidden flex-1 flex-wrap gap-1 lg:flex">
-              {links.map(([href, label]) => <Link key={href} href={href} aria-current={isActive(href) ? 'page' : undefined}
-                className={`press flex min-h-11 items-center rounded-xl px-4 font-bold whitespace-nowrap ${isActive(href) ? 'bg-blanco text-azul' : 'hover:bg-purpura'}`}>{label}</Link>)}
-            </nav>
-            <button className="press ml-auto min-h-11 font-bold underline underline-offset-4 hover:text-amarillo disabled:opacity-60" disabled={busy} onClick={logout}>Cerrar sesión</button>
-          </>}
+          {account && <button className="press ml-auto min-h-11 rounded-full bg-azul px-5 font-bold text-blanco hover:bg-marino disabled:opacity-60" disabled={busy} onClick={logout}>Salir</button>}
         </div>
       </header>
-      <main id="contenido" tabIndex={-1} className="mx-auto max-w-6xl px-5 pt-8 pb-28 outline-none lg:pb-16">
-        {problem && <p role="alert" className="mb-4 font-semibold">{problem}</p>}
-        {account ? <AccountContext value={account}>{children}</AccountContext> : <Load error={error} retry={load} />}
-      </main>
-      {account && <nav aria-label="Secciones" className="fixed inset-x-0 bottom-0 z-10 flex border-t-2 border-gris bg-blanco pb-[env(safe-area-inset-bottom)] overflow-x-auto lg:hidden">
-        {links.map(([href, label, icon]) => <Link key={href} href={href} aria-current={isActive(href) ? 'page' : undefined}
-          className={`press flex min-h-16 min-w-0 flex-1 flex-col items-center justify-center gap-0.5 text-[0.6875rem] font-bold tracking-tight ${isActive(href) ? 'text-purpura' : ''}`}>
-          <span className={`rounded-full px-3 py-0.5 ${isActive(href) ? 'bg-purpura text-blanco' : ''}`}><Icon name={icon} /></span><span className="max-w-full truncate">{short[label] ?? label}</span>
-        </Link>)}
-      </nav>}
-    </>
+      <div className="lg:grid lg:grid-cols-[17rem_1fr] print:block">
+        {account && <aside className="hidden bg-azul lg:block print:hidden"><div className="sticky top-[4.75rem] h-[calc(100dvh-4.75rem)] overflow-y-auto">{side}</div></aside>}
+        <main id="contenido" tabIndex={-1} className="mx-auto w-full max-w-6xl min-w-0 px-5 pt-8 pb-16 outline-none">
+          {problem && <p role="alert" className="mb-4 font-semibold">{problem}</p>}
+          {account ? <AccountContext value={account}>{children}</AccountContext> : <Load error={error} retry={load} />}
+        </main>
+      </div>
+      {account && <div className={`fixed inset-0 z-40 lg:hidden print:hidden ${drawer ? '' : 'pointer-events-none'}`} aria-hidden={!drawer}>
+        <button tabIndex={-1} aria-label="Cerrar menú" className={`absolute inset-0 bg-marino/55 transition-opacity duration-300 ${drawer ? 'opacity-100' : 'opacity-0'}`} onClick={() => setDrawer(false)} />
+        <div role="dialog" aria-modal="true" aria-label="Menú" inert={!drawer}
+          className={`absolute inset-y-0 left-0 w-[min(19rem,86vw)] overflow-y-auto bg-azul shadow-2xl transition-transform duration-300 ease-(--ease-out) motion-reduce:transition-none ${drawer ? 'translate-x-0' : '-translate-x-full'}`}>
+          <div className="flex items-center justify-between px-4 pt-4">
+            <span className="font-extrabold text-amarillo">Menú</span>
+            <button className="press grid size-11 place-items-center rounded-xl bg-blanco/10 text-blanco" aria-label="Cerrar menú" onClick={() => setDrawer(false)}><Icon name="cerrar" /></button>
+          </div>
+          {side}
+        </div>
+      </div>}
+    </div>
   )
 }

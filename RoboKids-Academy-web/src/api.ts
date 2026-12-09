@@ -1,7 +1,7 @@
 export type Account = { id: string; nombre: string; email: string; roles: string[]; permisos: string[] }
 export type Group = { id: string; nombre: string }
 export type Goal = { nombre: string; insignia: string | null }
-export type Submission = { id: string; enlace: string; enviadaAt: string; estudiante: string; evaluacion: { retroalimentacion: string; validada: boolean } | null }
+export type Submission = { id: string; enlace: string; enviadaAt: string; estudiante: string; evaluacion: { retroalimentacion: string; validada: boolean; nota: number | null } | null }
 export type Activity = { id: string; titulo: string; instrucciones: string; kit: string | null; destinatario: string | null; meta: Goal | null; entregas: Submission[] }
 export type GroupDetail = Group & {
   miembros: { id: string; nombre: string; email: string }[]
@@ -33,7 +33,7 @@ export type KitDetail = {
 export type Assignment = {
   id: string; grupo: string; kit: string | null; versionKitId: string | null
   actividades: { id: string; titulo: string; instrucciones: string; meta: Goal | null
-    entrega: { enlace: string; enviadaAt: string; evaluacion: { retroalimentacion: string; validada: boolean; profesor: { nombre: string } } | null } | null
+    entrega: { enlace: string; enviadaAt: string; evaluacion: { retroalimentacion: string; validada: boolean; nota: number | null; profesor: { nombre: string } } | null } | null
   }[]
 }
 

@@ -4,6 +4,7 @@ import Link from 'next/link'
 import { useState, type FormEvent } from 'react'
 import { ApiError, api, type Assignment } from '@/api'
 import { Button } from '@/components/Button'
+import { GradeChip } from '@/components/Grade'
 import { Load } from '@/components/Load'
 import { useApi } from '@/useApi'
 
@@ -53,7 +54,10 @@ function TaskCard({ task, reload }: { task: Task; reload: () => Promise<void> })
       </form>}
     {task.entrega && (task.entrega.evaluacion
       ? <div className="enter mt-4 rounded-2xl bg-azul p-5 break-words text-blanco">
-        <p className="font-bold">{task.entrega.evaluacion.validada ? 'Aprendizaje validado' : 'Tu profesor dejó un comentario'}</p>
+        <div className="flex items-center justify-between gap-3">
+          <p className="font-bold">{task.entrega.evaluacion.validada ? 'Aprendizaje validado' : 'Tu profesor dejó un comentario'}</p>
+          {task.entrega.evaluacion.nota != null && <GradeChip nota={task.entrega.evaluacion.nota} />}
+        </div>
         <p className="mt-1 whitespace-pre-line">{task.entrega.evaluacion.retroalimentacion}</p>
         <p className="mt-1 text-sm">{task.entrega.evaluacion.profesor.nombre}</p>
       </div>

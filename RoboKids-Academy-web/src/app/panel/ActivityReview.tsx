@@ -3,6 +3,7 @@
 import type { FormEvent } from 'react'
 import { type Activity, type Submission } from '@/api'
 import { Button } from '@/components/Button'
+import { GradeChip } from '@/components/Grade'
 import { field, useSubmit } from '@/useSubmit'
 
 export function ActivityReview({ activity, reload }: { activity: Activity; reload: () => Promise<void> }) {
@@ -45,14 +46,18 @@ function ReviewForm({ submission, locked, reload }: { submission: Submission; lo
   function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
     const form = new FormData(event.currentTarget)
-    void send(`/submissions/${submission.id}/reviews`, { retroalimentacion: form.get('retroalimentacion'), validada: locked || form.has('validada') }, 'Revisión guardada.')
+    const nota = String(form.get('nota') ?? '').replace(',', '.')
+    void send(`/submissions/${submission.id}/reviews`, { retroalimentacion: form.get('retroalimentacion'), validada: locked || form.has('validada'), nota: nota ? Number(nota) : null }, 'Revisión guardada.')
   }
   return <>
     <p className="font-bold">{submission.estudiante}</p>
-    <p className="text-sm">{submission.evaluacion ? submission.evaluacion.validada ? 'Validada' : 'Revisada, sin validar' : 'Sin revisar'}, entregada el {new Date(submission.enviadaAt).toLocaleDateString('es-CO')}</p>
+    <p className="text-sm">{submission.evaluacion?.nota != null && <GradeChip nota={submission.evaluacion.nota} />}{submission.evaluacion ? submission.evaluacion.validada ? 'Validada' : 'Revisada, sin validar' : 'Sin revisar'}, entregada el {new Date(submission.enviadaAt).toLocaleDateString('es-CO')}</p>
     <a className="mt-1 inline-block font-semibold break-all text-azul underline hover:text-purpura" href={submission.enlace} target="_blank" rel="noreferrer">Abrir evidencia: {submission.enlace}</a>
     <form onSubmit={submit} className="mt-3 grid gap-3">
       <label className="font-semibold">Retroalimentación<textarea name="retroalimentacion" required maxLength={2000} rows={3} defaultValue={submission.evaluacion?.retroalimentacion} className={field + ' py-2'} /></label>
+      <label className="font-semibold">Nota <span className="font-normal">(de 1,0 a 5,0, opcional)</span>
+        <input name="nota" inputMode="decimal" pattern="[1-4]([.,][0-9])?|5([.,]0)?" title="Un número de 1,0 a 5,0, con un decimal" placeholder="4,5" defaultValue={submission.evaluacion?.nota?.toLocaleString('es-CO') ?? ''} className={field + ' block min-h-12 max-w-32'} />
+      </label>
       <label className="flex min-h-11 items-center gap-3"><input type="checkbox" name="validada" defaultChecked={submission.evaluacion?.validada} disabled={locked} className="size-5 accent-purpura" /> Validar aprendizaje{locked && ' (la insignia ya fue otorgada)'}</label>
       <Button variant="cta" className="justify-self-start" disabled={busy}>Guardar revisión</Button>
       <p role="status" className="font-semibold empty:hidden">{message}</p>

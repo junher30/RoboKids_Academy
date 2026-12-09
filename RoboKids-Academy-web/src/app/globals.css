@@ -1,13 +1,17 @@
 @import "tailwindcss";
 
-/* Paleta de marca. Única definición de colores del sitio. */
+/* Paleta de CEA School, tomada de ceaschool.edu.co. Única definición de colores del sitio.
+   Los nombres se conservan de la versión base: azul es el azul marino del colegio, púrpura el azul rey
+   de acento, rojo se reserva para errores y naranja sigue siendo el color de juego de la plataforma. */
 @theme {
   --color-*: initial;
-  --color-rojo: #E53935;
-  --color-azul: #3F51B5;
-  --color-purpura: #7B1FA2;
+  --color-rojo: #C62828;
+  --color-azul: #012768;
+  --color-purpura: #1F4FB4;
   --color-naranja: #FB8C00;
-  --color-amarillo: #FBC02D;
+  --color-amarillo: #FFD73E;
+  --color-cielo: #F2F7FF;
+  --color-marino: #001842;
   --color-carbon: #212121;
   --color-gris: #E0E0E0;
   --color-blanco: #FFFFFF;
@@ -21,7 +25,7 @@
   body { @apply bg-blanco text-carbon font-sans antialiased; }
   :focus-visible { outline: 3px solid var(--color-purpura); outline-offset: 3px; }
   /* Sobre azul, el contorno de foco es blanco para que se distinga. */
-  .bg-azul :focus-visible { outline-color: var(--color-blanco); }
+  .bg-azul :focus-visible { outline-color: var(--color-amarillo); }
   button, summary { cursor: pointer; }
   :target { scroll-margin-top: 1rem; }
   button:disabled { cursor: not-allowed; }

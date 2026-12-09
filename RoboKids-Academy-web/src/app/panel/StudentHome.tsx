@@ -4,6 +4,7 @@ import Link from 'next/link'
 import { useMemo } from 'react'
 import type { Assignment, KitSummary, RewardsData } from '@/api'
 import { Badge } from '@/components/Badge'
+import { GradeChip, formatGrade, performance } from '@/components/Grade'
 import { buttonClass } from '@/components/Button'
 import { KitArt } from '@/components/KitArt'
 import { Load, Progress } from '@/components/Load'
@@ -20,7 +21,31 @@ export function StudentHome() {
   const started = kits.data?.filter(k => k.completadas > 0 && k.completadas < k.etapas)
   const next = started?.[0] ?? kits.data?.find(k => k.tieneArmado && k.completadas === 0) ?? kits.data?.find(k => k.completadas === 0)
 
+  const notas = learning.data?.flatMap(a => a.actividades.flatMap(t => t.entrega?.evaluacion?.nota != null ? [t.entrega.evaluacion.nota] : []))
+  const avg = notas?.length ? Math.round(notas.reduce((x, y) => x + y, 0) / notas.length * 10) / 10 : null
+  const recent = learning.data?.flatMap(a => a.actividades.map(t => ({ ...t, kit: a.kit ?? a.grupo })))
+    .filter(t => t.entrega?.evaluacion?.nota != null).sort((x, y) => y.entrega!.enviadaAt.localeCompare(x.entrega!.enviadaAt)).slice(0, 3)
+  const reviewing = learning.data?.flatMap(a => a.actividades).filter(t => t.entrega && !t.entrega.evaluacion).length
+
   return <>
+    {avg !== null && <section aria-labelledby="mis-notas" className="enter mt-6 grid gap-5 rounded-3xl bg-blanco p-6 shadow-[0_18px_40px_-24px_rgb(1_39_104/.5)] md:grid-cols-[14rem_1fr]">
+      <div className="flex items-center gap-4 md:flex-col md:items-start">
+        <span className="grid size-20 place-items-center rounded-3xl bg-amarillo text-3xl font-extrabold text-azul tabular-nums">{formatGrade(avg)}</span>
+        <div>
+          <h2 id="mis-notas" className="text-xl font-extrabold text-azul">Mi promedio</h2>
+          <p className="font-semibold text-purpura">Desempeño {performance(avg).toLowerCase()}</p>
+          <p className="text-sm">{notas!.length} con nota{reviewing ? `, ${reviewing} en revisión` : ''}{pending?.length ? `, ${pending.length} por entregar` : ''}</p>
+        </div>
+      </div>
+      <div>
+        <h3 className="font-bold">Últimas notas</h3>
+        <ul className="mt-2 divide-y-2 divide-cielo">{recent!.map(t => <li key={t.id} className="flex items-center justify-between gap-3 py-2.5">
+          <span className="min-w-0"><span className="block font-semibold break-words">{t.titulo}</span><span className="text-sm text-carbon/75">{t.kit}</span></span>
+          <GradeChip nota={t.entrega!.evaluacion!.nota!} className="mr-0" />
+        </li>)}</ul>
+        <Link href="/panel/notas" className="mt-2 inline-flex min-h-11 items-center font-bold text-azul underline underline-offset-4 hover:text-purpura">Ver todas mis notas</Link>
+      </div>
+    </section>}
     {!kits.data ? <div className="mt-6"><Load error={kits.error} retry={kits.load} /></div> : next && <section className="enter mt-6 grid overflow-hidden rounded-3xl bg-azul text-blanco md:grid-cols-[1fr_20rem]">
       <div className="p-7 sm:p-10">
         <p className="font-semibold">{next.completadas ? `${next.completadas} de ${next.etapas} etapas completadas` : `${next.etapas} etapas`}</p>

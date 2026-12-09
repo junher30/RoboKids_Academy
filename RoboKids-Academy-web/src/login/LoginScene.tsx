@@ -6,7 +6,7 @@ import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.j
 import { DemoStage } from '@/code/DemoStage'
 import { createMascot } from './mascot'
 
-/** Qué hace el robot según el formulario. `errors` cuenta los intentos fallidos. */
+/** Qué hace el águila según el formulario. `errors` cuenta los intentos fallidos. */
 export type Mood = 'idle' | 'email' | 'hidden' | 'visible' | 'success'
 
 // Muelle con velocidad propia: se puede redirigir a mitad de camino sin saltos.
@@ -62,7 +62,7 @@ export function LoginScene({ mood, errors }: { mood: Mood; errors: number }) {
     const textures: THREE.Texture[] = []
     const scene = new THREE.Scene()
     const camera = new THREE.PerspectiveCamera(30, 1, 0.1, 100)
-    scene.add(new THREE.HemisphereLight('#ffffff', brand('azul'), 2.1))
+    scene.add(new THREE.HemisphereLight('#ffffff', brand('purpura'), 2.1))
     const sun = new THREE.DirectionalLight('#ffffff', 2.4)
     sun.position.set(-5, 10, 8)
     sun.castShadow = true
@@ -78,12 +78,12 @@ export function LoginScene({ mood, errors }: { mood: Mood; errors: number }) {
     const material = (color: string, roughness = 0.45) => new THREE.MeshStandardMaterial({ color, roughness })
     const box = (w: number, h: number, d: number, r: number) => new RoundedBoxGeometry(w, h, d, 5, r)
 
-    const { root: robot, head, eyes, thrust, dispose } = createMascot(brand)
+    const { root: robot, head, eyes, animate, dispose } = createMascot()
     robot.scale.setScalar(1.06)
     scene.add(robot)
 
     // Cubos del logo.
-    const cubes = ([['K', '#ffffff', brand('azul')], ['I', brand('rojo'), '#ffffff'], ['D', brand('naranja'), '#ffffff'], ['S', brand('purpura'), '#ffffff']] as const)
+    const cubes = ([['C', '#ffffff', brand('azul')], ['E', brand('amarillo'), brand('azul')], ['A', brand('purpura'), '#ffffff'], ['IA', '#ffffff', brand('purpura')]] as const)
       .map(([letter, color, ink], i) => {
         const canvas = document.createElement('canvas')
         canvas.width = canvas.height = 256
@@ -96,7 +96,7 @@ export function LoginScene({ mood, errors }: { mood: Mood; errors: number }) {
           g.fillStyle = color
           g.fillRect(0, 0, 256, 256)
           g.fillStyle = ink
-          g.font = '800 176px "Montserrat Variable", sans-serif'
+          g.font = `800 ${letter.length > 1 ? 130 : 176}px "Montserrat Variable", sans-serif`
           g.textAlign = 'center'
           g.textBaseline = 'middle'
           g.fillText(letter, 128, 140)
@@ -105,7 +105,7 @@ export function LoginScene({ mood, errors }: { mood: Mood; errors: number }) {
         const side = material(color)
         const face = new THREE.MeshStandardMaterial({ map: texture, roughness: 0.45 })
         const mesh = new THREE.Mesh(box(1.5, 1.5, 1.5, 0.2), [side, side, side, side, face, side])
-        // Dos a cada lado: el propulsor queda a la vista.
+        // Dos a cada lado: el águila queda a la vista.
         mesh.position.set([-4.05, -2.2, 2.2, 4.05][i], 0.75, i === 1 || i === 2 ? 2.3 : 1.7)
         mesh.rotation.y = [0.28, -0.14, 0.16, -0.3][i]
         mesh.castShadow = mesh.receiveShadow = true
@@ -175,13 +175,14 @@ export function LoginScene({ mood, errors }: { mood: Mood; errors: number }) {
         })
       }
       if (reduced) { springs.forEach(v => v.snap()); cubes.forEach(c => c.height.snap()) }
-      // Flota en el sitio; con movimiento reducido se queda quieta.
+      // Se mueve en reposo; con movimiento reducido se queda quieta.
       const floating = !reduced
       if (floating) flight += dt
-      thrust(flight)
-      robot.position.set(s.x.value, 0.25 + Math.sin(flight * 1.9) * 0.12, 0)
+      animate(flight)
+      // De pie en el suelo; al salir da saltitos.
+      robot.position.set(s.x.value, Math.abs(Math.sin(s.x.value * 1.4)) * Math.min(1, Math.abs(s.x.velocity) * 0.1) * 0.6, 0)
       robot.rotation.y = s.body.value
-      // Se inclina un poco según la velocidad a la que vuela.
+      // Se inclina un poco según la velocidad a la que camina.
       robot.rotation.z = reduced ? 0 : THREE.MathUtils.clamp(-s.x.velocity * 0.012, -0.12, 0.12)
       head.rotation.set(s.pitch.value, s.yaw.value, 0)
       ;[s.left, s.right].forEach((v, i) => { eyes[i].eye.scale.y = Math.max(0.08, v.value) })
@@ -202,7 +203,7 @@ export function LoginScene({ mood, errors }: { mood: Mood; errors: number }) {
       renderer.setSize(w, h)
       wide = matchMedia('(min-width: 1024px)').matches
       camera.aspect = w / h
-      // Encuadra el ancho de los cubos y el alto del robot.
+      // Encuadra el ancho de los cubos y el alto del águila.
       const half = Math.tan(THREE.MathUtils.degToRad(camera.fov / 2))
       const distance = Math.max(4 / half, 5.05 / (half * camera.aspect))
       camera.position.set(0, 2.9 + distance * 0.1, distance + 2)
@@ -241,7 +242,7 @@ export function LoginScene({ mood, errors }: { mood: Mood; errors: number }) {
 
     let active = true
     cubes.forEach(c => c.paint())
-    document.fonts.load('800 176px "Montserrat Variable"', 'KIDS').then(() => {
+    document.fonts.load('800 176px "Montserrat Variable"', 'CEA').then(() => {
       if (!active) return
       cubes.forEach(c => c.paint())
       request()

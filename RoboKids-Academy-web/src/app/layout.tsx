@@ -4,8 +4,8 @@ import type { Metadata } from 'next'
 import type { ReactNode } from 'react'
 
 export const metadata: Metadata = {
-  title: { default: 'RoboKids Academy', template: '%s · RoboKids Academy' },
-  description: 'Plataforma educativa STEM con programación, robótica y kits.',
+  title: { default: 'Tecnischool CEA', template: '%s · Tecnischool CEA' },
+  description: 'CEA School: plataforma escolar con IA y Mecatrónica, kits de robótica y programación.',
 }
 
 export default function RootLayout({ children }: { children: ReactNode }) {

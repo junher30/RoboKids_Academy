@@ -3,6 +3,7 @@ import { Database } from '../database.js'
 import { isDuplicate } from '../errors.js'
 import { CurrentAccount, RequirePermission } from '../identity/access.guard.js'
 import type { Account } from '../identity/auth.service.js'
+import { withGrade } from './grade.js'
 
 // Asignaciones de los grupos del estudiante: para todo el grupo o para él.
 export const visibleTo = (id: string) => ({
@@ -27,7 +28,7 @@ export class LearningController {
           orderBy: { titulo: 'asc' },
           select: {
             id: true, titulo: true, instrucciones: true,
-            entregas: { where: { estudianteId: account.id }, select: { enlace: true, enviadaAt: true, evaluacion: { select: { retroalimentacion: true, validada: true, profesor: { select: { nombre: true } } } } } },
+            entregas: { where: { estudianteId: account.id }, select: { enlace: true, enviadaAt: true, evaluacion: { select: { retroalimentacion: true, validada: true, nota: true, profesor: { select: { nombre: true } } } } } },
             meta: { select: { nombre: true, reglas: { select: { recompensa: { select: { nombre: true } } } } } },
           },
         },
@@ -36,7 +37,7 @@ export class LearningController {
     return rows.map(({ grupo, versionKit, actividades, ...row }) => ({
       ...row, grupo: grupo.nombre, kit: versionKit?.kit.titulo ?? null,
       actividades: actividades.map(({ entregas, meta, ...activity }) => ({
-        ...activity, entrega: entregas[0] ?? null,
+        ...activity, entrega: entregas[0] ? { ...entregas[0], evaluacion: withGrade(entregas[0].evaluacion) } : null,
         meta: meta && { nombre: meta.nombre, insignia: meta.reglas[0]?.recompensa.nombre ?? null },
       })),
     }))

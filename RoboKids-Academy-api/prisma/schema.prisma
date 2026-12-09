@@ -297,6 +297,8 @@ model Evaluacion {
   entregaId         String   @unique @map("entrega_id") @db.Uuid
   profesorId        String   @map("profesor_id") @db.Uuid
   retroalimentacion String
+  /// De 1,0 a 5,0; nula si la revisión no lleva nota.
+  nota              Decimal? @db.Decimal(2, 1)
   validada          Boolean
   fecha             DateTime @updatedAt @db.Timestamptz
   entrega           Entrega  @relation(fields: [entregaId], references: [id])

@@ -65,6 +65,19 @@ test('CP-026 a CP-028: revisar solo entregas propias', async () => {
   assert.equal((await mine('beto')).entrega, null)
 })
 
+test('La revisión lleva una nota opcional de 1,0 a 5,0', async () => {
+  const activity = await newActivity()
+  const submission = await deliver('ana', activity)
+  const send = (nota: unknown) => call('tutor', 'POST', `/submissions/${submission}/reviews`, { retroalimentacion: 'Bien', validada: false, nota })
+  for (const nota of [0.9, 5.1, 4.25, '4', true]) assert.equal((await send(nota)).status, 400)
+  assert.equal((await send(4.5)).data.nota, 4.5)
+  const mine = (await call('ana', 'GET', '/learning')).data.flatMap((a: { actividades: { id: string }[] }) => a.actividades).find((a: { id: string }) => a.id === activity)
+  assert.equal(mine.entrega.evaluacion.nota, 4.5)
+  const seen = (await call('tutor', 'GET', `/groups/${ids.group}/activities`)).data.find((a: { id: string }) => a.id === activity)
+  assert.equal(seen.entregas[0].evaluacion.nota, 4.5)
+  assert.equal((await send(null)).data.nota, null)
+})
+
 test('CP-029 a CP-031: metas con condición, solo de actividades propias', async () => {
   const activity = await newActivity()
   const path = `/activities/${activity}/goals`

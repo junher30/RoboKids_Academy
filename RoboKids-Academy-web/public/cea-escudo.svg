@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 300" role="img" aria-label="Escudo de CEA School">
+  <defs>
+    <clipPath id="campo"><path d="M48 27H192Q197 37 209 39V150C209 206 168 247 120 273C72 247 31 206 31 150V39Q43 37 48 27Z"/></clipPath>
+    <linearGradient id="brillo" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".22"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/></linearGradient>
+    <filter id="sombra" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="3" dy="4" stdDeviation="2" flood-color="#000" flood-opacity=".35"/></filter>
+  </defs>
+  <path d="M40 13H200Q204 26 223 28V150C223 216 176 262 120 290C64 262 17 216 17 150V28Q36 26 40 13Z" fill="#fff" stroke="#D5D9E2" stroke-width="2" filter="url(#sombra)"/>
+  <g clip-path="url(#campo)">
+    <rect x="0" y="0" width="120" height="118" fill="#A3241A"/>
+    <rect x="0" y="118" width="120" height="82" fill="#F2C94C"/>
+    <rect x="0" y="200" width="120" height="120" fill="#fff"/>
+    <rect x="120" y="0" width="120" height="108" fill="#6E6E72"/>
+    <rect x="120" y="108" width="120" height="92" fill="#fff"/>
+    <rect x="120" y="200" width="120" height="120" fill="#A3241A"/>
+    <rect width="240" height="300" fill="url(#brillo)"/>
+  </g>
+  <g font-family="Rockwell, 'Roboto Slab', 'Arvo', Georgia, serif" font-weight="700" text-anchor="middle" fill="#14203A" stroke="#fff" stroke-linejoin="round" paint-order="stroke" filter="url(#sombra)">
+    <text x="120" y="156" font-size="72" stroke-width="8" textLength="158" lengthAdjust="spacingAndGlyphs">CEA</text>
+    <text x="120" y="192" font-size="32" stroke-width="6" textLength="150" lengthAdjust="spacingAndGlyphs">SCHOOL</text>
+  </g>
+</svg>

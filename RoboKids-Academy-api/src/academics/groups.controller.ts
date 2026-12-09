@@ -6,6 +6,7 @@ import { Database } from '../database.js'
 import { isDuplicate } from '../errors.js'
 import { CurrentAccount, RequirePermission } from '../identity/access.guard.js'
 import type { Account } from '../identity/auth.service.js'
+import { withGrade } from '../assessments/grade.js'
 import { fields, requiredId, requiredText } from '../validation.js'
 
 const nameMessage = 'Escribe un nombre de hasta 80 caracteres.'
@@ -124,7 +125,7 @@ export class GroupsController {
           orderBy: { enviadaAt: 'asc' },
           select: {
             id: true, enlace: true, enviadaAt: true, estudiante: { select: { nombre: true } },
-            evaluacion: { select: { retroalimentacion: true, validada: true } },
+            evaluacion: { select: { retroalimentacion: true, validada: true, nota: true } },
           },
         },
       },
@@ -132,7 +133,7 @@ export class GroupsController {
     return activities.map(({ meta, entregas, asignacion, ...activity }) => ({
       ...activity, kit: asignacion.versionKit?.kit.titulo ?? null, destinatario: asignacion.estudiante?.nombre ?? null,
       meta: meta && { nombre: meta.nombre, insignia: meta.reglas[0]?.recompensa.nombre ?? null },
-      entregas: entregas.map(({ estudiante, ...e }) => ({ ...e, estudiante: estudiante.nombre })),
+      entregas: entregas.map(({ estudiante, evaluacion, ...e }) => ({ ...e, estudiante: estudiante.nombre, evaluacion: withGrade(evaluacion) })),
     }))
   }
 
