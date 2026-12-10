@@ -1,0 +1,71 @@
+import { BadRequestException, Body, ConflictException, Controller, Get, Inject, NotFoundException, Param, ParseUUIDPipe, Post, Put } from '@nestjs/common'
+import { Database } from '../database.js'
+import { isDuplicate } from '../errors.js'
+import { CurrentAccount, RequirePermission } from '../identity/access.guard.js'
+import type { Account } from '../identity/auth.service.js'
+
+const maxContent = 90_000
+
+@Controller('projects')
+@RequirePermission('aprendizaje.participar')
+export class ProjectsController {
+  constructor(@Inject(Database) private readonly db: Database) {}
+
+  @Get()
+  list(@CurrentAccount() account: Account) {
+    return this.db.proyecto.findMany({
+      where: { estudianteId: account.id }, orderBy: { createdAt: 'desc' },
+      select: { id: true, titulo: true, tipo: true, createdAt: true },
+    })
+  }
+
+  @Post()
+  create(@Body() body: unknown, @CurrentAccount() account: Account) {
+    const { titulo, tipo } = (body ?? {}) as Record<string, unknown>
+    if (tipo !== 'bloques' && tipo !== 'python') throw new BadRequestException('Tipo de proyecto no disponible.')
+    if (typeof titulo !== 'string' || !titulo.trim() || titulo.trim().length > 80) {
+      throw new BadRequestException('Escribe un nombre de hasta 80 caracteres.')
+    }
+    return this.db.proyecto.create({
+      data: { titulo: titulo.trim(), tipo, estudianteId: account.id }, select: { id: true, titulo: true, tipo: true },
+    })
+  }
+
+  @Get(':id')
+  async detail(@Param('id', ParseUUIDPipe) id: string, @CurrentAccount() account: Account) {
+    const project = await this.own(id, account)
+    const [latest] = project.versiones
+    return { id, titulo: project.titulo, tipo: project.tipo, version: latest?.version ?? 0, contenido: latest?.contenido ?? null }
+  }
+
+  @Put(':id/versions')
+  async save(@Param('id', ParseUUIDPipe) id: string, @Body() body: unknown, @CurrentAccount() account: Account) {
+    const { contenido, expectedVersion } = (body ?? {}) as Record<string, unknown>
+    if (typeof contenido !== 'object' || contenido === null || Array.isArray(contenido)
+      || JSON.stringify(contenido).length > maxContent || !Number.isInteger(expectedVersion)) {
+      throw new BadRequestException('El proyecto no es válido o es demasiado grande.')
+    }
+    const project = await this.own(id, account)
+    if (project.tipo === 'python' && (!('codigo' in contenido) || typeof contenido.codigo !== 'string')) {
+      throw new BadRequestException('El proyecto Python debe incluir su código fuente.')
+    }
+    const conflict = new ConflictException('El proyecto cambió en otra ventana. Recarga para ver la última versión.')
+    if ((project.versiones[0]?.version ?? 0) !== expectedVersion) throw conflict
+    const version = (expectedVersion as number) + 1
+    try {
+      await this.db.versionProyecto.create({ data: { proyectoId: id, version, contenido } })
+    } catch (error) {
+      // Dos guardados simultáneos: la clave única solo admite uno.
+      throw isDuplicate(error) ? conflict : error
+    }
+    return { version }
+  }
+
+  private async own(id: string, account: Account) {
+    const project = await this.db.proyecto.findFirst({
+      where: { id, estudianteId: account.id }, include: { versiones: { orderBy: { version: 'desc' }, take: 1 } },
+    })
+    if (!project) throw new NotFoundException('Proyecto no encontrado.')
+    return project
+  }
+}

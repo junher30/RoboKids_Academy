@@ -8,7 +8,7 @@
 | Estimación | PENDIENTE |
 | Responsable | PENDIENTE |
 | Sprint/semana | PENDIENTE |
-| Estado | Propuesto |
+| Estado | Implementado, pendiente de PR |
 
 ## Historia
 Como **profesor**, quiero **asignar una experiencia a un grupo o estudiante**, para **orientar las actividades que deben desarrollar**.

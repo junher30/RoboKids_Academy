@@ -1,0 +1,386 @@
+generator client {
+  provider            = "prisma-client"
+  output              = "../src/generated/prisma"
+  moduleFormat        = "esm"
+  importFileExtension = "js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum EstadoUsuario {
+  habilitado
+  deshabilitado
+}
+
+model Usuario {
+  solicitudesHorario Grupo[]           @relation("SolicitudesHorario")
+  id                 String            @id @default(uuid()) @db.Uuid
+  nombre             String
+  email              String            @unique
+  passwordHash       String            @map("password_hash")
+  estado             EstadoUsuario     @default(habilitado)
+  createdAt          DateTime          @default(now()) @map("created_at") @db.Timestamptz
+  roles              UsuarioRol[]
+  sesiones           Sesion[]
+  grupos             Grupo[]
+  membresias         MembresiaGrupo[]
+  asignaciones       Asignacion[]
+  entregas           Entrega[]
+  progresos          ProgresoEtapa[]
+  armados            ProgresoArmado[]
+  proyectos          Proyecto[]
+  evaluaciones       Evaluacion[]
+  progresoMetas      ProgresoMeta[]
+  adjudicaciones     Adjudicacion[]
+  eventos            EventoAuditoria[]
+
+  @@map("usuario")
+}
+
+model Rol {
+  id       String       @id @default(uuid()) @db.Uuid
+  codigo   String       @unique
+  usuarios UsuarioRol[]
+  permisos RolPermiso[]
+
+  @@map("rol")
+}
+
+model Permiso {
+  id     String       @id @default(uuid()) @db.Uuid
+  codigo String       @unique
+  roles  RolPermiso[]
+
+  @@map("permiso")
+}
+
+model UsuarioRol {
+  usuarioId String  @map("usuario_id") @db.Uuid
+  rolId     String  @map("rol_id") @db.Uuid
+  usuario   Usuario @relation(fields: [usuarioId], references: [id], onDelete: Cascade)
+  rol       Rol     @relation(fields: [rolId], references: [id])
+
+  @@id([usuarioId, rolId])
+  @@map("usuario_rol")
+}
+
+model RolPermiso {
+  rolId     String  @map("rol_id") @db.Uuid
+  permisoId String  @map("permiso_id") @db.Uuid
+  rol       Rol     @relation(fields: [rolId], references: [id], onDelete: Cascade)
+  permiso   Permiso @relation(fields: [permisoId], references: [id])
+
+  @@id([rolId, permisoId])
+  @@map("rol_permiso")
+}
+
+/// Solo se guarda el hash del token; el valor vive en la cookie.
+model Sesion {
+  tokenHash String   @id @map("token_hash")
+  usuarioId String   @map("usuario_id") @db.Uuid
+  expiraAt  DateTime @map("expira_at") @db.Timestamptz
+  usuario   Usuario  @relation(fields: [usuarioId], references: [id], onDelete: Cascade)
+
+  @@index([usuarioId])
+  @@map("sesion")
+}
+
+model IntentoAcceso {
+  id        String   @id @default(uuid()) @db.Uuid
+  email     String
+  ip        String
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz
+
+  @@index([email, createdAt])
+  @@index([ip, createdAt])
+  @@map("intento_acceso")
+}
+
+model Grupo {
+  horario        String?
+  propuesta      String?
+  solicitud      String?          @db.Uuid
+  solicitante    String?          @db.Uuid
+  autorSolicitud Usuario?         @relation("SolicitudesHorario", fields: [solicitante], references: [id], onDelete: NoAction)
+  id             String           @id @default(uuid()) @db.Uuid
+  nombre         String
+  profesorId     String           @map("profesor_id") @db.Uuid
+  profesor       Usuario          @relation(fields: [profesorId], references: [id])
+  asignaciones   Asignacion[]
+  miembros       MembresiaGrupo[]
+
+  @@index([profesorId])
+  @@map("grupo")
+}
+
+model MembresiaGrupo {
+  id           String  @id @default(uuid()) @db.Uuid
+  grupoId      String  @map("grupo_id") @db.Uuid
+  estudianteId String  @map("estudiante_id") @db.Uuid
+  grupo        Grupo   @relation(fields: [grupoId], references: [id], onDelete: Cascade)
+  estudiante   Usuario @relation(fields: [estudianteId], references: [id], onDelete: Cascade)
+
+  @@unique([grupoId, estudianteId])
+  @@index([estudianteId])
+  @@map("membresia_grupo")
+}
+
+enum EstadoPublicacion {
+  borrador
+  publicado
+}
+
+model Kit {
+  id          String       @id @default(uuid()) @db.Uuid
+  codigo      String       @unique
+  titulo      String
+  descripcion String
+  categoria   String
+  nivel       String
+  /// Ruta de la portada dentro de la web.
+  imagen      String?
+  guiaDocente String?      @map("guia_docente")
+  versiones   VersionKit[]
+
+  @@map("kit")
+}
+
+/// Una versión publicada no se modifica: los cambios requieren otro número.
+model VersionKit {
+  id           String            @id @default(uuid()) @db.Uuid
+  kitId        String            @map("kit_id") @db.Uuid
+  numero       Int
+  estado       EstadoPublicacion @default(borrador) @map("estado_publicacion")
+  objetivos    String
+  /// Pasos del armado 3D. Nulo si el kit no lo ofrece.
+  armado       Json?
+  kit          Kit               @relation(fields: [kitId], references: [id])
+  etapas       Etapa[]
+  materiales   Material[]
+  asignaciones Asignacion[]
+  armados      ProgresoArmado[]
+
+  @@unique([kitId, numero])
+  @@map("version_kit")
+}
+
+model Etapa {
+  id           String          @id @default(uuid()) @db.Uuid
+  versionKitId String          @map("version_kit_id") @db.Uuid
+  orden        Int
+  tipo         String
+  titulo       String
+  contenido    String
+  video        String?
+  imagen       String?
+  versionKit   VersionKit      @relation(fields: [versionKitId], references: [id])
+  progresos    ProgresoEtapa[]
+
+  @@unique([versionKitId, orden])
+  @@map("etapa")
+}
+
+model Material {
+  id           String     @id @default(uuid()) @db.Uuid
+  versionKitId String     @map("version_kit_id") @db.Uuid
+  nombre       String
+  cantidad     Int
+  funcion      String
+  seguridad    String?
+  imagen       String?
+  versionKit   VersionKit @relation(fields: [versionKitId], references: [id])
+
+  @@index([versionKitId])
+  @@map("material")
+}
+
+/// La versión del kit es nula solo en las asignaciones anteriores a esta migración.
+model Asignacion {
+  id           String      @id @default(uuid()) @db.Uuid
+  grupoId      String      @map("grupo_id") @db.Uuid
+  versionKitId String?     @map("version_kit_id") @db.Uuid
+  estudianteId String?     @map("estudiante_id") @db.Uuid
+  grupo        Grupo       @relation(fields: [grupoId], references: [id], onDelete: Cascade)
+  versionKit   VersionKit? @relation(fields: [versionKitId], references: [id])
+  estudiante   Usuario?    @relation(fields: [estudianteId], references: [id])
+  actividades  Actividad[]
+
+  @@index([grupoId])
+  @@map("asignacion")
+}
+
+/// La entrega de archivos se añadirá con el almacenamiento privado.
+enum ModalidadActividad {
+  enlace
+}
+
+model Actividad {
+  id            String             @id @default(uuid()) @db.Uuid
+  asignacionId  String             @map("asignacion_id") @db.Uuid
+  titulo        String
+  instrucciones String
+  modalidad     ModalidadActividad @default(enlace)
+  asignacion    Asignacion         @relation(fields: [asignacionId], references: [id], onDelete: Cascade)
+  entregas      Entrega[]
+  meta          Meta?
+
+  @@index([asignacionId])
+  @@map("actividad")
+}
+
+model Entrega {
+  id           String      @id @default(uuid()) @db.Uuid
+  actividadId  String      @map("actividad_id") @db.Uuid
+  estudianteId String      @map("estudiante_id") @db.Uuid
+  enlace       String
+  enviadaAt    DateTime    @default(now()) @map("enviada_at") @db.Timestamptz
+  actividad    Actividad   @relation(fields: [actividadId], references: [id])
+  estudiante   Usuario     @relation(fields: [estudianteId], references: [id])
+  evaluacion   Evaluacion?
+
+  @@unique([actividadId, estudianteId])
+  @@map("entrega")
+}
+
+model ProgresoEtapa {
+  estudianteId  String   @map("estudiante_id") @db.Uuid
+  etapaId       String   @map("etapa_id") @db.Uuid
+  actualizadoAt DateTime @default(now()) @map("actualizado_at") @db.Timestamptz
+  estudiante    Usuario  @relation(fields: [estudianteId], references: [id], onDelete: Cascade)
+  etapa         Etapa    @relation(fields: [etapaId], references: [id])
+
+  @@id([estudianteId, etapaId])
+  @@map("progreso_etapa")
+}
+
+model ProgresoArmado {
+  estudianteId  String     @map("estudiante_id") @db.Uuid
+  versionKitId  String     @map("version_kit_id") @db.Uuid
+  pasos         Int
+  actualizadoAt DateTime   @updatedAt @map("actualizado_at") @db.Timestamptz
+  estudiante    Usuario    @relation(fields: [estudianteId], references: [id], onDelete: Cascade)
+  versionKit    VersionKit @relation(fields: [versionKitId], references: [id])
+
+  @@id([estudianteId, versionKitId])
+  @@map("progreso_armado")
+}
+
+model Proyecto {
+  id           String            @id @default(uuid()) @db.Uuid
+  estudianteId String            @map("estudiante_id") @db.Uuid
+  tipo         String
+  titulo       String
+  createdAt    DateTime          @default(now()) @map("created_at") @db.Timestamptz
+  estudiante   Usuario           @relation(fields: [estudianteId], references: [id], onDelete: Cascade)
+  versiones    VersionProyecto[]
+
+  @@index([estudianteId])
+  @@map("proyecto")
+}
+
+model VersionProyecto {
+  id         String   @id @default(uuid()) @db.Uuid
+  proyectoId String   @map("proyecto_id") @db.Uuid
+  version    Int
+  contenido  Json
+  createdAt  DateTime @default(now()) @map("created_at") @db.Timestamptz
+  proyecto   Proyecto @relation(fields: [proyectoId], references: [id], onDelete: Cascade)
+
+  @@unique([proyectoId, version])
+  @@map("version_proyecto")
+}
+
+model Evaluacion {
+  id                String   @id @default(uuid()) @db.Uuid
+  entregaId         String   @unique @map("entrega_id") @db.Uuid
+  profesorId        String   @map("profesor_id") @db.Uuid
+  retroalimentacion String
+  /// De 1,0 a 5,0; nula si la revisión no lleva nota.
+  nota              Decimal? @db.Decimal(2, 1)
+  validada          Boolean
+  fecha             DateTime @updatedAt @db.Timestamptz
+  entrega           Entrega  @relation(fields: [entregaId], references: [id])
+  profesor          Usuario  @relation(fields: [profesorId], references: [id])
+
+  @@map("evaluacion")
+}
+
+enum CondicionMeta {
+  validacion_docente
+}
+
+model Meta {
+  id          String            @id @default(uuid()) @db.Uuid
+  actividadId String            @unique @map("actividad_id") @db.Uuid
+  nombre      String
+  condicion   CondicionMeta
+  actividad   Actividad         @relation(fields: [actividadId], references: [id])
+  reglas      ReglaRecompensa[]
+  progresos   ProgresoMeta[]
+
+  @@map("meta")
+}
+
+model ProgresoMeta {
+  estudianteId String   @map("estudiante_id") @db.Uuid
+  metaId       String   @map("meta_id") @db.Uuid
+  validadaAt   DateTime @default(now()) @map("validada_at") @db.Timestamptz
+  estudiante   Usuario  @relation(fields: [estudianteId], references: [id])
+  meta         Meta     @relation(fields: [metaId], references: [id])
+
+  @@id([estudianteId, metaId])
+  @@map("progreso_meta")
+}
+
+enum TipoRecompensa {
+  insignia
+}
+
+model Recompensa {
+  id     String            @id @default(uuid()) @db.Uuid
+  tipo   TipoRecompensa
+  nombre String
+  reglas ReglaRecompensa[]
+
+  @@map("recompensa")
+}
+
+model ReglaRecompensa {
+  id             String         @id @default(uuid()) @db.Uuid
+  metaId         String         @map("meta_id") @db.Uuid
+  recompensaId   String         @map("recompensa_id") @db.Uuid
+  meta           Meta           @relation(fields: [metaId], references: [id])
+  recompensa     Recompensa     @relation(fields: [recompensaId], references: [id])
+  adjudicaciones Adjudicacion[]
+
+  @@map("regla_recompensa")
+}
+
+/// La clave única impide otorgar dos veces la misma recompensa.
+model Adjudicacion {
+  id           String          @id @default(uuid()) @db.Uuid
+  reglaId      String          @map("regla_id") @db.Uuid
+  estudianteId String          @map("estudiante_id") @db.Uuid
+  otorgadaAt   DateTime        @default(now()) @map("otorgada_at") @db.Timestamptz
+  regla        ReglaRecompensa @relation(fields: [reglaId], references: [id])
+  estudiante   Usuario         @relation(fields: [estudianteId], references: [id])
+
+  @@unique([reglaId, estudianteId])
+  @@map("adjudicacion")
+}
+
+/// Sin texto de retroalimentación ni evidencias: solo quién, qué y cuándo.
+model EventoAuditoria {
+  id        String   @id @default(uuid()) @db.Uuid
+  actorId   String   @map("actor_id") @db.Uuid
+  accion    String
+  entidad   String
+  entidadId String   @map("entidad_id") @db.Uuid
+  fecha     DateTime @default(now()) @db.Timestamptz
+  actor     Usuario  @relation(fields: [actorId], references: [id])
+
+  @@index([entidad, entidadId])
+  @@map("evento_auditoria")
+}

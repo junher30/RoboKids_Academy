@@ -1,9 +1,9 @@
 # Contrato de API — RoboKids Academy
 
 **Estado:** Propuesto · **Versión documental:** 0.3.0  
-**Base propuesta:** `/v1` · **Formato:** JSON HTTPS · **Fuente futura:** OpenAPI (`openapi.yaml`, PENDIENTE).
+**Base propuesta:** `/v1` · **Formato:** JSON HTTPS · **Fuente futura:** OpenAPI ([openapi.yaml](openapi.yaml), parcial).
 
-> PENDIENTE: aprobar mecanismo de autenticación, estructura de errores, límites de tamaño, paginación, contratos de cada campo y HTTP status aplicables. Las rutas son propuestas de diseño, **no endpoints implementados**.
+> PENDIENTE: aprobar mecanismo de autenticación, estructura de errores, límites de tamaño, paginación, contratos de cada campo y HTTP status aplicables. Las rutas son propuestas de diseño; las implementadas están en [openapi.yaml](openapi.yaml).
 
 ## 1. Convenciones
 

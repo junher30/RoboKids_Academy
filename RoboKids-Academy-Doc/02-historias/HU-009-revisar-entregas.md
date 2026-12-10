@@ -8,7 +8,7 @@
 | Estimación | PENDIENTE |
 | Responsable | PENDIENTE |
 | Sprint/semana | PENDIENTE |
-| Estado | Propuesto |
+| Estado | Implementado, pendiente de PR |
 
 ## Historia
 Como **profesor**, quiero **revisar entregas y registrar observaciones**, para **orientar la mejora del aprendizaje**.

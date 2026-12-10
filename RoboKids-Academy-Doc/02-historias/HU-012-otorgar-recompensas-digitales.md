@@ -8,7 +8,7 @@
 | Estimación | PENDIENTE |
 | Responsable | PENDIENTE |
 | Sprint/semana | PENDIENTE |
-| Estado | Propuesto |
+| Estado | Implementado, pendiente de PR |
 
 ## Historia
 Como **estudiante**, quiero **recibir una recompensa por una meta validada**, para **reconocer el esfuerzo y mis logros de aprendizaje**.

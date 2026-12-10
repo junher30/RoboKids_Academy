@@ -8,7 +8,7 @@
 | Estimación | PENDIENTE |
 | Responsable | PENDIENTE |
 | Sprint/semana | PENDIENTE |
-| Estado | Propuesto |
+| Estado | Implementado, pendiente de PR |
 
 ## Historia
 Como **profesor**, quiero **definir metas ligadas a actividades o resultados de aprendizaje**, para **orientar el progreso de mis estudiantes**.

@@ -1,0 +1,34 @@
+import { SchedulesController } from './academics/schedules.controller.js'
+import 'reflect-metadata'
+import { Module } from '@nestjs/common'
+import { APP_GUARD, NestFactory } from '@nestjs/core'
+import type { NestExpressApplication } from '@nestjs/platform-express'
+import { GroupsController } from './academics/groups.controller.js'
+import { LearningController } from './assessments/learning.controller.js'
+import { ReviewsController } from './assessments/reviews.controller.js'
+import { Database } from './database.js'
+import { KitsController } from './discovery/kits.controller.js'
+import { AccessGuard } from './identity/access.guard.js'
+import { AuthController } from './identity/auth.controller.js'
+import { AuthService } from './identity/auth.service.js'
+import { ProjectsController } from './projects/projects.controller.js'
+import { RewardsController } from './rewards/rewards.controller.js'
+
+@Module({
+  controllers: [SchedulesController, AuthController, GroupsController, KitsController, LearningController, ProjectsController, ReviewsController, RewardsController],
+  providers: [Database, AuthService, { provide: APP_GUARD, useClass: AccessGuard }],
+})
+class AppModule {}
+
+export async function createApp() {
+  const app = await NestFactory.create<NestExpressApplication>(AppModule, { logger: ['error', 'warn'] })
+  app.setGlobalPrefix('v1')
+  app.disable('x-powered-by')
+  if (process.env.TRUST_PROXY) app.set('trust proxy', process.env.TRUST_PROXY)
+  app.use((_: unknown, response: { setHeader(name: string, value: string): void }, next: () => void) => {
+    response.setHeader('Cache-Control', 'no-store')
+    next()
+  })
+  app.enableShutdownHooks()
+  return app
+}

@@ -1,0 +1,4 @@
+[
+  {"id":"robotica","name":"Robótica","teacher":"docente@example.test","activities":["Identificar los componentes del kit"]},
+  {"id":"electronica","name":"Electrónica","teacher":"otro@example.test","activities":["Reconocer un circuito"]}
+]

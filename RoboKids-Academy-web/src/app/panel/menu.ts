@@ -1,0 +1,63 @@
+import type { IconName } from '@/components/Icon'
+import type { Account } from '@/api'
+
+export type MenuItem = { href: string; label: string; icon?: IconName }
+
+/** Apartados de IA y Mecatrónica según los permisos de la cuenta. */
+export function iaItems(account: Account): MenuItem[] {
+  const student = account.permisos.includes('aprendizaje.participar')
+  return [
+    { href: '/panel/kits', label: 'Kits', icon: 'kits' },
+    ...(account.permisos.includes('horarios.ver') ? [{ href: '/panel/horarios', label: 'Horarios', icon: 'horario' as const }] : []),
+    ...(student ? [
+      { href: '/panel/programar', label: 'Bloques', icon: 'programar' as const }, { href: '/panel/python', label: 'Python', icon: 'python' as const },
+      { href: '/panel/actividades', label: 'Actividades', icon: 'actividades' as const },
+    ] : []),
+    // Notas: el estudiante ve las suyas; el profesor, la planilla de sus grupos.
+    ...(student || account.permisos.includes('grupos.administrar') ? [{ href: '/panel/notas', label: 'Notas', icon: 'nota' as const }] : []),
+    ...(student ? [{ href: '/panel/logros', label: 'Logros', icon: 'logros' as const }] : []),
+  ]
+}
+
+export type SchoolItem = { slug: string; label: string; icon: IconName; text: string }
+
+// Apartados de la plataforma escolar de CEA, por categoría. Aún no están conectados en esta versión.
+export const schoolGroups: { title: string; items: SchoolItem[] }[] = [
+  { title: 'Académico', items: [
+    { slug: 'logros', label: 'Logros', icon: 'logros', text: 'Los logros de cada asignatura en el periodo.' },
+    { slug: 'notas', label: 'Notas', icon: 'nota', text: 'Las calificaciones definitivas de cada periodo.' },
+    { slug: 'notas-parciales', label: 'Notas parciales', icon: 'parcial', text: 'Cómo van las notas antes de cerrar el periodo.' },
+    { slug: 'recomendaciones-boletin', label: 'Recomendaciones Bol.', icon: 'comentario', text: 'Las recomendaciones que acompañan el boletín.' },
+    { slug: 'recomendaciones-parciales', label: 'Recomendaciones Parciales', icon: 'comentario', text: 'Las recomendaciones del corte parcial.' },
+    { slug: 'plan-actividad-academica', label: 'Plan de actividad Acad.', icon: 'plan', text: 'El plan de actividades académicas del periodo.' },
+  ] },
+  { title: 'Comunicación', items: [
+    { slug: 'panel-de-control', label: 'Panel de Control', icon: 'tablero', text: 'Un resumen de todo lo pendiente en un solo lugar.' },
+    { slug: 'agenda-virtual', label: 'Agenda virtual', icon: 'agenda', text: 'Las tareas y compromisos anotados día a día.' },
+    { slug: 'bandeja-de-entrada', label: 'Bandeja de Entrada', icon: 'bandeja', text: 'Los mensajes de docentes y del colegio.' },
+    { slug: 'enviar-tareas', label: 'Enviar Tareas', icon: 'enviar', text: 'Para entregar las tareas sin salir de la plataforma.' },
+    { slug: 'control-lectura-tareas', label: 'Control lectura tareas', icon: 'lectura', text: 'Quién ya leyó cada tarea enviada.' },
+    { slug: 'circulares', label: 'Circulares', icon: 'circular', text: 'Los comunicados oficiales del colegio.' },
+  ] },
+  { title: 'Asistencia y horarios', items: [
+    { slug: 'fallas', label: 'Fallas', icon: 'alerta', text: 'Las fallas registradas por asignatura.' },
+    { slug: 'inasistencias', label: 'Inasistencias', icon: 'ausente', text: 'Los días de inasistencia y sus excusas.' },
+    { slug: 'horario-estudiante', label: 'Horario est.', icon: 'horario', text: 'El horario de clases de la semana.' },
+    { slug: 'horario-atencion', label: 'Horario Atención', icon: 'reloj', text: 'Cuándo atiende cada docente a las familias.' },
+  ] },
+  { title: 'Gobierno escolar', items: [
+    { slug: 'personero', label: 'Personero', icon: 'persona', text: 'La personería estudiantil y sus propuestas.' },
+    { slug: 'procurador', label: 'Procurador', icon: 'balanza', text: 'La procuraduría estudiantil.' },
+    { slug: 'contralor', label: 'Contralor', icon: 'lupa', text: 'La contraloría estudiantil.' },
+  ] },
+  { title: 'Boletines y reportes', items: [
+    { slug: 'imprimir-boletines', label: 'Imprimir boletines', icon: 'imprimir', text: 'El boletín del periodo, listo para imprimir.' },
+    { slug: 'imprimir-parciales', label: 'Imprimir parciales', icon: 'imprimir', text: 'El informe parcial, listo para imprimir.' },
+    { slug: 'reportes', label: 'Reportes', icon: 'reporte', text: 'Los reportes del periodo.' },
+    { slug: 'reportes-parciales', label: 'Reportes parciales', icon: 'reporte', text: 'Los reportes del corte parcial.' },
+  ] },
+  { title: 'Cuenta', items: [
+    { slug: 'cambiar-clave', label: 'Cambiar Clave', icon: 'clave', text: 'Para cambiar la clave de la plataforma escolar.' },
+  ] },
+]
+export const schoolItems = schoolGroups.flatMap(g => g.items)

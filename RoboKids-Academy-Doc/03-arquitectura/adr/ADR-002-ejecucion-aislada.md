@@ -4,7 +4,7 @@
 |---|---|
 | Estado | Propuesto |
 | Fecha | 2026-11-23 |
-| Relacionado | [Arquitectura](../arquitectura.md), [RNF](../../../01-requerimientos/RNF.md), [RF](../../../01-requerimientos/RF.md) |
+| Relacionado | [Arquitectura](../arquitectura.md), [RNF](../../01-requerimientos/RNF.md), [RF](../../01-requerimientos/RF.md) |
 
 ## Contexto
 
