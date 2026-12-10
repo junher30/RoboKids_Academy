@@ -28,9 +28,9 @@ export function StudentHome() {
   const reviewing = learning.data?.flatMap(a => a.actividades).filter(t => t.entrega && !t.entrega.evaluacion).length
 
   return <>
-    {avg !== null && <section aria-labelledby="mis-notas" className="enter mt-6 grid gap-5 rounded-3xl bg-blanco p-6 shadow-[0_18px_40px_-24px_rgb(1_39_104/.5)] md:grid-cols-[14rem_1fr]">
+    {avg !== null && <section aria-labelledby="mis-notas" className="enter mt-6 grid gap-5 rounded-3xl bg-blanco p-6 shadow-[0_18px_40px_-24px_rgb(63_81_181/.5)] md:grid-cols-[14rem_1fr]">
       <div className="flex items-center gap-4 md:flex-col md:items-start">
-        <span className="grid size-20 place-items-center rounded-3xl bg-amarillo text-3xl font-extrabold text-azul tabular-nums">{formatGrade(avg)}</span>
+        <span className="grid size-20 place-items-center rounded-3xl bg-amarillo text-3xl font-extrabold text-carbon tabular-nums">{formatGrade(avg)}</span>
         <div>
           <h2 id="mis-notas" className="text-xl font-extrabold text-azul">Mi promedio</h2>
           <p className="font-semibold text-purpura">Desempeño {performance(avg).toLowerCase()}</p>

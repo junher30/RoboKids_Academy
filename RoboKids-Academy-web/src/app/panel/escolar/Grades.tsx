@@ -9,7 +9,7 @@ import { useAccount } from '../account'
 
 const average = (notas: number[]) => notas.length ? Math.round(notas.reduce((a, b) => a + b, 0) / notas.length * 10) / 10 : null
 const date = (iso: string) => new Date(iso).toLocaleDateString('es-CO', { day: 'numeric', month: 'short' })
-const card = 'rounded-3xl bg-blanco p-6 shadow-[0_18px_40px_-24px_rgb(1_39_104/.5)]'
+const card = 'rounded-3xl bg-blanco p-6 shadow-[0_18px_40px_-24px_rgb(63_81_181/.5)]'
 
 /** Notas de IA y Mecatrónica: la estudiante ve las suyas; el profesor, la planilla de cada grupo. */
 export function Grades() {
@@ -18,7 +18,7 @@ export function Grades() {
 }
 
 function Stat({ label, value, children }: { label: string; value: string; children?: ReactNode }) {
-  return <div className="rounded-2xl bg-blanco p-5 shadow-[0_10px_24px_-18px_rgb(1_39_104/.6)]">
+  return <div className="rounded-2xl bg-blanco p-5 shadow-[0_10px_24px_-18px_rgb(63_81_181/.6)]">
     <p className="text-sm font-semibold text-carbon/75">{label}</p>
     <p className="mt-1 text-3xl font-extrabold text-azul tabular-nums">{value}</p>
     {children}
@@ -73,7 +73,7 @@ function TeacherGrades() {
   if (!open) return <p className="mt-6">Aún no tienes grupos.</p>
   return <>
     <div role="tablist" aria-label="Grupos" className="mt-6 flex flex-wrap gap-2">{groups.data.map(g => <button key={g.id} role="tab" aria-selected={g === open} onClick={() => setSelected(g.id)}
-      className={`press min-h-11 rounded-full px-5 font-bold ${g === open ? 'bg-azul text-blanco' : 'bg-blanco text-azul hover:bg-amarillo'}`}>{g.nombre}</button>)}</div>
+      className={`press min-h-11 rounded-full px-5 font-bold ${g === open ? 'bg-azul text-blanco' : 'bg-blanco text-carbon hover:bg-amarillo'}`}>{g.nombre}</button>)}</div>
     <Sheet key={open.id} id={open.id} />
     <Scale />
   </>

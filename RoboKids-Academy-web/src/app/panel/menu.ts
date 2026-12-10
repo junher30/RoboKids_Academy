@@ -8,7 +8,8 @@ export function iaItems(account: Account): MenuItem[] {
   const student = account.permisos.includes('aprendizaje.participar')
   return [
     { href: '/panel/kits', label: 'Kits', icon: 'kits' },
-    ...(account.permisos.includes('horarios.ver') ? [{ href: '/panel/horarios', label: 'Horarios', icon: 'horario' as const }] : []),
+    // La administración tiene Horarios en su propio grupo del menú.
+    ...(account.permisos.includes('horarios.ver') && !account.permisos.includes('usuarios.ver') ? [{ href: '/panel/horarios', label: 'Horarios', icon: 'horario' as const }] : []),
     ...(student ? [
       { href: '/panel/programar', label: 'Bloques', icon: 'programar' as const }, { href: '/panel/python', label: 'Python', icon: 'python' as const },
       { href: '/panel/actividades', label: 'Actividades', icon: 'actividades' as const },
@@ -19,9 +20,19 @@ export function iaItems(account: Account): MenuItem[] {
   ]
 }
 
+/** Apartados de administración: cuentas, horarios e historial, según los permisos. */
+export function adminItems(account: Account): MenuItem[] {
+  const has = (p: string) => account.permisos.includes(p)
+  return [
+    ...(has('usuarios.ver') ? [{ href: '/panel/admin/cuentas', label: 'Cuentas y permisos', icon: 'usuarios' as const }] : []),
+    ...(has('usuarios.ver') && (has('horarios.proponer') || has('horarios.autorizar')) ? [{ href: '/panel/horarios', label: 'Horarios', icon: 'horario' as const }] : []),
+    ...(has('historial.ver') ? [{ href: '/panel/admin/historial', label: 'Historial', icon: 'historial' as const }] : []),
+  ]
+}
+
 export type SchoolItem = { slug: string; label: string; icon: IconName; text: string }
 
-// Apartados de la plataforma escolar de CEA, por categoría. Aún no están conectados en esta versión.
+// Apartados de la plataforma escolar, por categoría. Aún no están conectados en esta versión.
 export const schoolGroups: { title: string; items: SchoolItem[] }[] = [
   { title: 'Académico', items: [
     { slug: 'logros', label: 'Logros', icon: 'logros', text: 'Los logros de cada asignatura en el periodo.' },

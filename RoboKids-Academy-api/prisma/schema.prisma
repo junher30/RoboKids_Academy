@@ -21,6 +21,11 @@ model Usuario {
   email              String            @unique
   passwordHash       String            @map("password_hash")
   estado             EstadoUsuario     @default(habilitado)
+  /// Silenciada: entra, pero no puede enviar mensajes.
+  silenciado         Boolean           @default(false)
+  permisos           UsuarioPermiso[]  @relation("PermisosDirectos")
+  permisosOtorgados  UsuarioPermiso[]  @relation("PermisosOtorgados")
+  cambiosNota        HistorialNota[]
   createdAt          DateTime          @default(now()) @map("created_at") @db.Timestamptz
   roles              UsuarioRol[]
   sesiones           Sesion[]
@@ -49,9 +54,10 @@ model Rol {
 }
 
 model Permiso {
-  id     String       @id @default(uuid()) @db.Uuid
-  codigo String       @unique
-  roles  RolPermiso[]
+  id       String           @id @default(uuid()) @db.Uuid
+  codigo   String           @unique
+  roles    RolPermiso[]
+  usuarios UsuarioPermiso[]
 
   @@map("permiso")
 }
@@ -74,6 +80,20 @@ model RolPermiso {
 
   @@id([rolId, permisoId])
   @@map("rol_permiso")
+}
+
+/// Permiso dado a una persona además de los de su rol.
+model UsuarioPermiso {
+  usuarioId   String   @map("usuario_id") @db.Uuid
+  permisoId   String   @map("permiso_id") @db.Uuid
+  otorgadoPor String   @map("otorgado_por") @db.Uuid
+  createdAt   DateTime @default(now()) @map("created_at") @db.Timestamptz
+  usuario     Usuario  @relation("PermisosDirectos", fields: [usuarioId], references: [id], onDelete: Cascade)
+  permiso     Permiso  @relation(fields: [permisoId], references: [id])
+  autor       Usuario  @relation("PermisosOtorgados", fields: [otorgadoPor], references: [id], onDelete: NoAction)
+
+  @@id([usuarioId, permisoId])
+  @@map("usuario_permiso")
 }
 
 /// Solo se guarda el hash del token; el valor vive en la cookie.
@@ -293,18 +313,35 @@ model VersionProyecto {
 }
 
 model Evaluacion {
-  id                String   @id @default(uuid()) @db.Uuid
-  entregaId         String   @unique @map("entrega_id") @db.Uuid
-  profesorId        String   @map("profesor_id") @db.Uuid
+  id                String          @id @default(uuid()) @db.Uuid
+  entregaId         String          @unique @map("entrega_id") @db.Uuid
+  profesorId        String          @map("profesor_id") @db.Uuid
   retroalimentacion String
   /// De 1,0 a 5,0; nula si la revisión no lleva nota.
-  nota              Decimal? @db.Decimal(2, 1)
+  nota              Decimal?        @db.Decimal(2, 1)
   validada          Boolean
-  fecha             DateTime @updatedAt @db.Timestamptz
-  entrega           Entrega  @relation(fields: [entregaId], references: [id])
-  profesor          Usuario  @relation(fields: [profesorId], references: [id])
+  fecha             DateTime        @updatedAt @db.Timestamptz
+  entrega           Entrega         @relation(fields: [entregaId], references: [id])
+  profesor          Usuario         @relation(fields: [profesorId], references: [id])
+  historial         HistorialNota[]
 
   @@map("evaluacion")
+}
+
+/// Lo llena un trigger de la base de datos cada vez que cambia una nota.
+model HistorialNota {
+  id           String     @id @default(uuid()) @db.Uuid
+  evaluacionId String     @map("evaluacion_id") @db.Uuid
+  profesorId   String     @map("profesor_id") @db.Uuid
+  notaAnterior Decimal?   @map("nota_anterior") @db.Decimal(2, 1)
+  nota         Decimal?   @db.Decimal(2, 1)
+  fecha        DateTime   @default(now()) @db.Timestamptz
+  evaluacion   Evaluacion @relation(fields: [evaluacionId], references: [id], onDelete: Cascade)
+  profesor     Usuario    @relation(fields: [profesorId], references: [id])
+
+  @@index([evaluacionId])
+  @@index([fecha])
+  @@map("historial_nota")
 }
 
 enum CondicionMeta {
@@ -378,6 +415,7 @@ model EventoAuditoria {
   accion    String
   entidad   String
   entidadId String   @map("entidad_id") @db.Uuid
+  detalle   String?  @db.VarChar(120)
   fecha     DateTime @default(now()) @db.Timestamptz
   actor     Usuario  @relation(fields: [actorId], references: [id])
 

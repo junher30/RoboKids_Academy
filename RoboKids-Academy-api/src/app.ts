@@ -1,6 +1,8 @@
-import { SchedulesController } from './academics/schedules.controller.js'
 import 'reflect-metadata'
 import { Module } from '@nestjs/common'
+import { HistoryController } from './administration/history.controller.js'
+import { UsersController } from './administration/users.controller.js'
+import { SchedulesController } from './academics/schedules.controller.js'
 import { APP_GUARD, NestFactory } from '@nestjs/core'
 import type { NestExpressApplication } from '@nestjs/platform-express'
 import { GroupsController } from './academics/groups.controller.js'
@@ -15,7 +17,7 @@ import { ProjectsController } from './projects/projects.controller.js'
 import { RewardsController } from './rewards/rewards.controller.js'
 
 @Module({
-  controllers: [SchedulesController, AuthController, GroupsController, KitsController, LearningController, ProjectsController, ReviewsController, RewardsController],
+  controllers: [UsersController, HistoryController, SchedulesController, AuthController, GroupsController, KitsController, LearningController, ProjectsController, ReviewsController, RewardsController],
   providers: [Database, AuthService, { provide: APP_GUARD, useClass: AccessGuard }],
 })
 class AppModule {}
