@@ -18,8 +18,8 @@ type Catalog = {
 }
 
 const roleLabels: Record<string, string> = { estudiante: 'Estudiante', profesor: 'Docente', administrador: 'Administrativo', superadministrador: 'Superadministrador' }
-const roleTone: Record<string, string> = { estudiante: 'bg-cielo text-azul', profesor: 'bg-amarillo text-azul', administrador: 'bg-purpura text-blanco', superadministrador: 'bg-azul text-blanco' }
-const box = 'rounded-3xl bg-blanco shadow-[0_18px_40px_-24px_rgb(1_39_104/.5)]'
+const roleTone: Record<string, string> = { estudiante: 'bg-cielo text-azul', profesor: 'bg-amarillo text-carbon', administrador: 'bg-purpura text-blanco', superadministrador: 'bg-azul text-blanco' }
+const box = 'rounded-3xl bg-blanco shadow-[0_18px_40px_-24px_rgb(63_81_181/.5)]'
 const input = 'mt-1.5 block min-h-12 w-full rounded-xl border-2 border-carbon/40 bg-blanco px-4 font-normal'
 const message = (e: unknown) => e instanceof ApiError ? e.message : 'No se pudo guardar el cambio.'
 
@@ -60,8 +60,8 @@ export function Cuentas() {
     <ul className="mt-6 flex flex-wrap gap-2" aria-label="Filtros rápidos">{filters.map(([r, e, label, n]) => {
       const on = rol === r && estado === e
       return <li key={label}><button aria-pressed={on} onClick={() => { setRol(r); setEstado(e) }}
-        className={`press inline-flex min-h-11 items-center gap-2 rounded-full px-4 font-bold ${on ? 'bg-azul text-blanco' : 'bg-blanco text-azul shadow-[0_6px_16px_-12px_rgb(1_39_104/.8)] hover:bg-cielo'}`}>
-        {label}<span className={`rounded-full px-2 text-sm tabular-nums ${on ? 'bg-amarillo text-azul' : 'bg-cielo'}`}>{n}</span>
+        className={`press inline-flex min-h-11 items-center gap-2 rounded-full px-4 font-bold ${on ? 'bg-azul text-blanco' : 'bg-blanco text-azul shadow-[0_6px_16px_-12px_rgb(63_81_181/.8)] hover:bg-cielo'}`}>
+        {label}<span className={`rounded-full px-2 text-sm tabular-nums ${on ? 'bg-amarillo text-carbon' : 'bg-cielo'}`}>{n}</span>
       </button></li>
     })}</ul>
 
@@ -114,7 +114,7 @@ function Chip({ children, className = '' }: { children: ReactNode; className?: s
 
 function Avatar({ name, muted }: { name: string; muted?: boolean }) {
   const initials = name.split(/\s+/).slice(0, 2).map(w => w[0]).join('').toUpperCase()
-  return <span aria-hidden="true" className={`grid size-11 shrink-0 place-items-center rounded-full font-extrabold ${muted ? 'bg-gris text-carbon/60' : 'bg-amarillo text-azul'}`}>{initials}</span>
+  return <span aria-hidden="true" className={`grid size-11 shrink-0 place-items-center rounded-full font-extrabold ${muted ? 'bg-gris text-carbon/60' : 'bg-amarillo text-carbon'}`}>{initials}</span>
 }
 
 /** Panel lateral modal. <dialog> da el foco atrapado y el cierre con Escape. */

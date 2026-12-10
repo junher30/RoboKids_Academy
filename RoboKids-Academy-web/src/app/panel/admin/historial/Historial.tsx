@@ -8,7 +8,7 @@ import { useApi } from '@/useApi'
 type GradeChange = { id: string; fecha: string; nota: number | null; notaAnterior: number | null; profesor: string; estudiante: string; actividad: string; grupo: string }
 type Event = { id: string; fecha: string; accion: string; entidad: string; detalle: string | null; actor: string; afectado: string | null }
 
-const box = 'rounded-3xl bg-blanco shadow-[0_18px_40px_-24px_rgb(1_39_104/.5)]'
+const box = 'rounded-3xl bg-blanco shadow-[0_18px_40px_-24px_rgb(63_81_181/.5)]'
 const input = 'mt-1.5 block min-h-12 w-full rounded-xl border-2 border-carbon/40 bg-blanco px-4 font-normal'
 const when = (date: string) => new Date(date).toLocaleString('es-CO', { day: 'numeric', month: 'short', year: 'numeric', hour: 'numeric', minute: '2-digit' })
 
@@ -55,7 +55,7 @@ export function Historial() {
   return <>
     <h1 className="text-3xl font-extrabold text-azul md:text-4xl">Historial</h1>
     <p className="mt-2 max-w-prose text-lg">Cada cambio de nota y cada acción de administración queda registrado con quién y cuándo. Solo lo ve la superadministración.</p>
-    <div role="tablist" aria-label="Tipo de historial" className="mt-6 inline-flex flex-wrap gap-1 rounded-full bg-blanco p-1 shadow-[0_6px_16px_-12px_rgb(1_39_104/.8)]">
+    <div role="tablist" aria-label="Tipo de historial" className="mt-6 inline-flex flex-wrap gap-1 rounded-full bg-blanco p-1 shadow-[0_6px_16px_-12px_rgb(63_81_181/.8)]">
       {tabs.map(([id, label]) => <button key={id} role="tab" aria-selected={tab === id} onClick={() => setTab(id)}
         className={`press min-h-11 rounded-full px-5 font-bold ${tab === id ? 'bg-azul text-blanco' : 'text-azul hover:bg-cielo'}`}>{label}</button>)}
     </div>

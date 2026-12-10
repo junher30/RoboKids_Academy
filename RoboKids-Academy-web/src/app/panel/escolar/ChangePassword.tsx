@@ -26,7 +26,7 @@ export function ChangePassword() {
     } finally { setBusy(false) }
   }
 
-  return <form onSubmit={submit} className="mt-6 grid max-w-lg gap-4 rounded-3xl bg-blanco p-6 shadow-[0_18px_40px_-24px_rgb(1_39_104/.5)]">
+  return <form onSubmit={submit} className="mt-6 grid max-w-lg gap-4 rounded-3xl bg-blanco p-6 shadow-[0_18px_40px_-24px_rgb(63_81_181/.5)]">
     <label className="font-semibold">Clave actual<input name="actual" type="password" required autoComplete="current-password" className={input} /></label>
     <label className="font-semibold">Clave nueva<input name="nueva" type="password" required minLength={10} maxLength={128} autoComplete="new-password" aria-describedby="clave-ayuda" className={input} /></label>
     <p id="clave-ayuda" className="-mt-2 text-sm">Mínimo 10 caracteres. Una frase corta es más fácil de recordar.</p>

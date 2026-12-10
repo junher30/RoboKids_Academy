@@ -35,9 +35,9 @@ export default async function SchoolModule({ params }: Props) {
       <p className="mt-2 text-lg">Notas de IA y Mecatrónica en este año escolar.</p>
       <Grades />
     </> : <>
-      <div className="mt-6 overflow-hidden rounded-3xl bg-blanco shadow-[0_18px_40px_-24px_rgb(1_39_104/.5)]">
+      <div className="mt-6 overflow-hidden rounded-3xl bg-blanco shadow-[0_18px_40px_-24px_rgb(63_81_181/.5)]">
         <div className="flex items-center gap-4 bg-azul p-6 text-blanco">
-          <span className="grid size-14 shrink-0 place-items-center rounded-2xl bg-amarillo text-azul"><Icon name={item.icon} className="size-8" /></span>
+          <span className="grid size-14 shrink-0 place-items-center rounded-2xl bg-amarillo text-carbon"><Icon name={item.icon} className="size-8" /></span>
           <div>
             <p className="text-lg font-bold">{item.text}</p>
             <p className="mt-1 text-blanco/75">Este apartado llega en una próxima entrega.</p>
@@ -45,7 +45,7 @@ export default async function SchoolModule({ params }: Props) {
         </div>
         <div className="p-6">
           <p className="text-lg">Mientras tanto, puedes seguir aprendiendo en IA y Mecatrónica.</p>
-          <Link href="/panel/kits" className="press mt-5 inline-flex min-h-12 items-center gap-2 rounded-full bg-amarillo px-6 font-bold text-azul">Ir a IA y Mecatrónica <Icon name="flecha" className="size-5" /></Link>
+          <Link href="/panel/kits" className="press mt-5 inline-flex min-h-12 items-center gap-2 rounded-full bg-amarillo px-6 font-bold text-carbon">Ir a IA y Mecatrónica <Icon name="flecha" className="size-5" /></Link>
         </div>
       </div>
     </>} />}
@@ -53,7 +53,7 @@ export default async function SchoolModule({ params }: Props) {
       <h2 className="mt-10 text-xl font-extrabold text-azul">También en {group.title.toLowerCase()}</h2>
       <ul className="mt-4 grid gap-3 sm:grid-cols-2">
         {others.map(o => <li key={o.slug}>
-          <Link href={'/panel/escolar/' + o.slug} className="press flex h-full items-center gap-3 rounded-2xl bg-blanco p-4 shadow-[0_10px_24px_-18px_rgb(1_39_104/.6)] hover:-translate-y-0.5 hover:shadow-[0_14px_28px_-16px_rgb(1_39_104/.6)] transition">
+          <Link href={'/panel/escolar/' + o.slug} className="press flex h-full items-center gap-3 rounded-2xl bg-blanco p-4 shadow-[0_10px_24px_-18px_rgb(63_81_181/.6)] hover:-translate-y-0.5 hover:shadow-[0_14px_28px_-16px_rgb(63_81_181/.6)] transition">
             <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-cielo text-purpura"><Icon name={o.icon} className="size-6" /></span>
             <span><span className="block font-bold text-azul">{o.label}</span><span className="text-sm text-carbon/75">{o.text}</span></span>
           </Link>

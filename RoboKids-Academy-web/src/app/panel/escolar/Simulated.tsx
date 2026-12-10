@@ -11,12 +11,12 @@ import {
   type Message,
 } from './simulacion'
 
-const box = 'rounded-3xl bg-blanco p-6 shadow-[0_18px_40px_-24px_rgb(1_39_104/.5)]'
+const box = 'rounded-3xl bg-blanco p-6 shadow-[0_18px_40px_-24px_rgb(63_81_181/.5)]'
 const th = 'px-3 py-3 text-left text-sm font-bold'
 const td = 'px-3 py-3'
 const input = 'mt-1.5 block min-h-12 w-full rounded-xl border-2 border-carbon/40 bg-blanco px-4 font-normal'
 const btn = 'press inline-flex min-h-12 items-center gap-2 rounded-full bg-azul px-6 font-bold text-blanco hover:bg-marino'
-const pill = (tone: 'ok' | 'warn' | 'info') => `inline-block rounded-full px-3 py-0.5 text-sm font-bold ${tone === 'ok' ? 'bg-amarillo text-azul' : tone === 'warn' ? 'bg-rojo text-blanco' : 'bg-cielo text-azul'}`
+const pill = (tone: 'ok' | 'warn' | 'info') => `inline-block rounded-full px-3 py-0.5 text-sm font-bold ${tone === 'ok' ? 'bg-amarillo text-carbon' : tone === 'warn' ? 'bg-rojo text-blanco' : 'bg-cielo text-azul'}`
 
 /** Estado guardado en este navegador: lo leído y lo enviado en la demostración. */
 function useStored<T>(key: string, initial: T) {
@@ -58,7 +58,7 @@ function Table({ head, children, caption }: { head: ReactNode[]; children: React
 }
 
 function Stats({ items }: { items: [string, ReactNode, string?][] }) {
-  return <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">{items.map(([label, value, note]) => <div key={label} className="rounded-2xl bg-blanco p-5 shadow-[0_10px_24px_-18px_rgb(1_39_104/.6)]">
+  return <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">{items.map(([label, value, note]) => <div key={label} className="rounded-2xl bg-blanco p-5 shadow-[0_10px_24px_-18px_rgb(63_81_181/.6)]">
     <p className="text-sm font-semibold text-carbon/75">{label}</p>
     <p className="mt-1 text-3xl font-extrabold text-azul tabular-nums">{value}</p>
     {note && <p className="mt-1 text-sm font-semibold text-purpura">{note}</p>}
@@ -224,7 +224,7 @@ function ControlLectura({ who }: { who: string }) {
         <td className={td}>{subject(t.materia)?.nombre}</td>
         <td className={td}>{date(t.enviada)}</td>
         <td className={td}>{read ? <span className={pill('ok')}>Leída el {date(read.fecha)}</span> : marked.includes(t.id) ? <span className={pill('ok')}>Leída hoy</span>
-          : <button onClick={() => setMarked([...marked, t.id])} className="press min-h-11 rounded-full bg-cielo px-4 font-bold text-azul hover:bg-amarillo">Marcar como leída</button>}</td>
+          : <button onClick={() => setMarked([...marked, t.id])} className="press min-h-11 rounded-full bg-cielo px-4 font-bold text-carbon hover:bg-amarillo">Marcar como leída</button>}</td>
       </tr>
     })}
   </Table>
@@ -269,7 +269,7 @@ const Horario: View = () => <Table caption="Horario de clases de 3.° A" head={[
     <th scope="row" className={td + ' text-left text-sm font-bold whitespace-nowrap'}>{b}</th>
     {DAYS.map((_, day) => {
       const id = SCHEDULE[day][i]
-      return <td key={day} className={td + ' text-sm'}>{id ? <span className={`block rounded-xl px-2 py-1.5 font-semibold ${id === 'tec' ? 'bg-amarillo text-azul' : 'bg-cielo'}`}>{subject(id)?.nombre ?? EXTRA[id]}</span> : '—'}</td>
+      return <td key={day} className={td + ' text-sm'}>{id ? <span className={`block rounded-xl px-2 py-1.5 font-semibold ${id === 'tec' ? 'bg-amarillo text-carbon' : 'bg-cielo'}`}>{subject(id)?.nombre ?? EXTRA[id]}</span> : '—'}</td>
     })}
   </tr>)}
 </Table>
@@ -286,7 +286,7 @@ const Election = (key: string): View => function ElectionView() {
   const winner = e.candidatos[0]
   return <>
     <section className={box + ' bg-azul text-blanco'}>
-      <p className="font-bold text-amarillo">{e.cargo} · elegido el {date(e.fecha, { day: 'numeric', month: 'long' })}</p>
+      <p className="font-bold text-blanco">{e.cargo} · elegido el {date(e.fecha, { day: 'numeric', month: 'long' })}</p>
       <h2 className="mt-1 text-3xl font-extrabold">{winner.nombre}</h2>
       <p className="text-blanco/80">Grado {winner.grado} · {Math.round(winner.votos / total * 100)} % de los votos</p>
       <p className="mt-3 max-w-prose text-lg">{e.texto}</p>
@@ -366,9 +366,9 @@ function Plan({ initial = 'mat' }: { initial?: string }) {
   const [current, setCurrent] = useState(initial)
   return <>
     <div role="tablist" aria-label="Asignaturas" className="flex flex-wrap gap-2">{SUBJECTS.map(s => <button key={s.id} role="tab" aria-selected={s.id === current} onClick={() => setCurrent(s.id)}
-      className={`press min-h-11 rounded-full px-4 text-sm font-bold ${s.id === current ? 'bg-azul text-blanco' : 'bg-blanco text-azul hover:bg-amarillo'}`}>{s.nombre}</button>)}</div>
+      className={`press min-h-11 rounded-full px-4 text-sm font-bold ${s.id === current ? 'bg-azul text-blanco' : 'bg-blanco text-carbon hover:bg-amarillo'}`}>{s.nombre}</button>)}</div>
     <ol className={box + ' mt-6 grid gap-4'}>{PLAN[current].map(([when, what], i) => <li key={i} className="flex gap-4">
-      <span className="grid size-10 shrink-0 place-items-center rounded-full bg-amarillo font-extrabold text-azul">{i + 1}</span>
+      <span className="grid size-10 shrink-0 place-items-center rounded-full bg-amarillo font-extrabold text-carbon">{i + 1}</span>
       <span><span className="block text-sm font-bold text-purpura">{when}</span><span className="text-lg font-semibold">{what}</span></span>
     </li>)}</ol>
     <p className="mt-4 text-sm">Plan del segundo periodo (10 semanas).</p>
@@ -396,7 +396,7 @@ function GroupTabs({ children }: { children: (group: string, names: string[]) =>
   const [current, setCurrent] = useState(names[0])
   return <>
     <div role="tablist" aria-label="Grupos" className="mb-6 flex flex-wrap gap-2">{names.map(g => <button key={g} role="tab" aria-selected={g === current} onClick={() => setCurrent(g)}
-      className={`press min-h-11 rounded-full px-5 font-bold ${g === current ? 'bg-azul text-blanco' : 'bg-blanco text-azul hover:bg-amarillo'}`}>{g}</button>)}</div>
+      className={`press min-h-11 rounded-full px-5 font-bold ${g === current ? 'bg-azul text-blanco' : 'bg-blanco text-carbon hover:bg-amarillo'}`}>{g}</button>)}</div>
     {children(current, GROUPS[current])}
   </>
 }
@@ -532,7 +532,7 @@ const TeacherHorario: View = () => <Table caption="Mi horario" head={['Hora', ..
   {BLOCKS.map((b, i) => <tr key={b}>
     <th scope="row" className={td + ' text-left text-sm font-bold whitespace-nowrap'}>{b}</th>
     {DAYS.map((_, day) => { const c = TEACHER_SCHEDULE.find(([d, k]) => d === day && k === i)
-      return <td key={day} className={td + ' text-sm'}>{c ? <span className="block rounded-xl bg-amarillo px-2 py-1.5 text-azul"><span className="block font-bold">{c[2]}</span>{c[3]} · {c[4]}</span> : '—'}</td> })}
+      return <td key={day} className={td + ' text-sm'}>{c ? <span className="block rounded-xl bg-amarillo px-2 py-1.5 text-carbon"><span className="block font-bold">{c[2]}</span>{c[3]} · {c[4]}</span> : '—'}</td> })}
   </tr>)}
 </Table>
 

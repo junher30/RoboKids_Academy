@@ -32,7 +32,7 @@ export function adminItems(account: Account): MenuItem[] {
 
 export type SchoolItem = { slug: string; label: string; icon: IconName; text: string }
 
-// Apartados de la plataforma escolar de CEA, por categoría. Aún no están conectados en esta versión.
+// Apartados de la plataforma escolar, por categoría. Aún no están conectados en esta versión.
 export const schoolGroups: { title: string; items: SchoolItem[] }[] = [
   { title: 'Académico', items: [
     { slug: 'logros', label: 'Logros', icon: 'logros', text: 'Los logros de cada asignatura en el periodo.' },

@@ -21,7 +21,7 @@ export function Panel() {
     {isDemo(account.email) && <SchoolShortcuts teacher={account.permisos.includes('grupos.administrar')} />}
     {account.permisos.includes('aprendizaje.participar') && <StudentHome />}
     {account.permisos.includes('grupos.administrar') && <>
-      <Link href="/panel/notas" className="press mt-6 inline-flex min-h-11 items-center gap-2 rounded-full bg-amarillo px-5 font-bold text-azul">Ver la planilla de notas</Link>
+      <Link href="/panel/notas" className="press mt-6 inline-flex min-h-11 items-center gap-2 rounded-full bg-amarillo px-5 font-bold text-carbon">Ver la planilla de notas</Link>
       <TeacherGroups />
     </>}
   </>
