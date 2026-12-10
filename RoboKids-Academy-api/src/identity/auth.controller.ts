@@ -1,7 +1,10 @@
+import { createHash } from 'node:crypto'
 import { BadRequestException, Body, Controller, Get, HttpCode, Inject, Post, Req, Res } from '@nestjs/common'
 import type { CookieOptions, Request, Response } from 'express'
 import { CurrentAccount, Public, cookieName, sessionToken } from './access.guard.js'
 import { AuthService, type Account } from './auth.service.js'
+import { checkPassword, hashPassword } from './passwords.js'
+import { Database } from '../database.js'
 
 const cookieOptions = (): CookieOptions => ({
   httpOnly: true,
@@ -12,7 +15,7 @@ const cookieOptions = (): CookieOptions => ({
 
 @Controller()
 export class AuthController {
-  constructor(@Inject(AuthService) private readonly auth: AuthService) {}
+  constructor(@Inject(AuthService) private readonly auth: AuthService, @Inject(Database) private readonly db: Database) {}
 
   @Public()
   @Get('health')
@@ -48,5 +51,26 @@ export class AuthController {
   @Get('me')
   me(@CurrentAccount() account: Account) {
     return account
+  }
+
+  /** Cambiar la propia clave. Cierra las demás sesiones abiertas. */
+  @Post('me/password')
+  @HttpCode(204)
+  async changePassword(@Body() body: unknown, @CurrentAccount() account: Account, @Req() request: Request) {
+    const { actual, nueva } = (body ?? {}) as Record<string, unknown>
+    if (typeof actual !== 'string' || typeof nueva !== 'string' || !actual || actual.length > 256) {
+      throw new BadRequestException('Escribe tu clave actual y la nueva.')
+    }
+    if (nueva.length < 10 || nueva.length > 128) throw new BadRequestException('La clave nueva debe tener entre 10 y 128 caracteres.')
+    if (nueva === actual) throw new BadRequestException('La clave nueva debe ser distinta de la actual.')
+    const user = await this.db.usuario.findUniqueOrThrow({ where: { id: account.id }, select: { passwordHash: true } })
+    if (!await checkPassword(user.passwordHash, actual)) throw new BadRequestException('La clave actual no es correcta.')
+    const token = sessionToken(request)!
+    const current = createHash('sha256').update(token).digest('hex')
+    await this.db.$transaction([
+      this.db.usuario.update({ where: { id: account.id }, data: { passwordHash: await hashPassword(nueva) } }),
+      this.db.sesion.deleteMany({ where: { usuarioId: account.id, tokenHash: { not: current } } }),
+      this.db.eventoAuditoria.create({ data: { actorId: account.id, accion: 'cambiar-clave', entidad: 'usuario', entidadId: account.id } }),
+    ])
   }
 }

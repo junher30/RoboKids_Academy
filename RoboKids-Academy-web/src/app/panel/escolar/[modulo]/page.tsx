@@ -3,6 +3,7 @@ import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { Icon } from '@/components/Icon'
 import { schoolGroups } from '../../menu'
+import { ChangePassword } from '../ChangePassword'
 import { Grades } from '../Grades'
 import { SchoolModule as Simulated } from '../Simulated'
 
@@ -29,7 +30,8 @@ export default async function SchoolModule({ params }: Props) {
   return <section className="enter max-w-5xl">
     <p className="font-bold text-purpura print:hidden">Plataforma escolar · {group.title}</p>
     <h1 className="mt-1 text-3xl font-extrabold text-azul md:text-4xl print:hidden">{item.label}</h1>
-    <Simulated slug={item.slug} fallback={item.slug === 'notas' ? <>
+    {/* Cambiar Clave ya funciona con datos reales para todas las cuentas. */}
+    {item.slug === 'cambiar-clave' ? <ChangePassword /> : <Simulated slug={item.slug} fallback={item.slug === 'notas' ? <>
       <p className="mt-2 text-lg">Notas de IA y Mecatrónica en este año escolar.</p>
       <Grades />
     </> : <>
@@ -46,7 +48,7 @@ export default async function SchoolModule({ params }: Props) {
           <Link href="/panel/kits" className="press mt-5 inline-flex min-h-12 items-center gap-2 rounded-full bg-amarillo px-6 font-bold text-azul">Ir a IA y Mecatrónica <Icon name="flecha" className="size-5" /></Link>
         </div>
       </div>
-    </>} />
+    </>} />}
     {others.length > 0 && <div className="print:hidden">
       <h2 className="mt-10 text-xl font-extrabold text-azul">También en {group.title.toLowerCase()}</h2>
       <ul className="mt-4 grid gap-3 sm:grid-cols-2">

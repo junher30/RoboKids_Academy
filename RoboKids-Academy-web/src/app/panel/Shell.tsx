@@ -10,7 +10,7 @@ import { Logo } from '@/components/Logo'
 import { useApi } from '@/useApi'
 import { AccountContext } from './account'
 import { isDemo } from './escolar/simulacion'
-import { iaItems, schoolGroups } from './menu'
+import { adminItems, iaItems, schoolGroups } from './menu'
 
 const pill = 'press relative flex min-h-11 w-full items-center gap-3 rounded-xl px-3 py-2 text-left font-semibold'
 const idle = 'text-blanco/85 hover:bg-blanco/10 hover:text-blanco'
@@ -34,6 +34,8 @@ function Group({ label, icon, badge, open, onToggle, children }: { label: string
 /** Menú lateral con la identidad de ceaschool.edu.co: azul marino, activo en amarillo. */
 function Menu({ account, path, onNavigate }: { account: Account; path: string; onNavigate: () => void }) {
   const ia = iaItems(account)
+  const admin = adminItems(account)
+  const [adminOpen, setAdminOpen] = useState(true)
   const inSchool = path.startsWith('/panel/escolar')
   const [iaOpen, setIaOpen] = useState(true)
   // En las cuentas de demostración la plataforma escolar tiene datos simulados: se muestra abierta.
@@ -52,6 +54,9 @@ function Menu({ account, path, onNavigate }: { account: Account; path: string; o
   return <nav ref={nav} aria-label="Menú principal" className="px-3 py-4">
     <ul className="space-y-1">
       {item('/panel', 'Inicio', 'inicio')}
+      {admin.length > 0 && <Group label="Administración" icon="escudo" open={adminOpen} onToggle={() => setAdminOpen(!adminOpen)}>
+        {admin.map(i => item(i.href, i.label, i.icon))}
+      </Group>}
       <Group label="IA y Mecatrónica" icon="ia" open={iaOpen} onToggle={() => setIaOpen(!iaOpen)}>
         {ia.map(i => item(i.href, i.label, i.icon))}
       </Group>

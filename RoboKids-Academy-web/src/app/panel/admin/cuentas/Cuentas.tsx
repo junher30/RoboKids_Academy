@@ -1,0 +1,289 @@
+'use client'
+
+import { useEffect, useRef, useState, type FormEvent, type ReactNode } from 'react'
+import { ApiError, api } from '@/api'
+import { Button } from '@/components/Button'
+import { Icon } from '@/components/Icon'
+import { Load } from '@/components/Load'
+import { useApi } from '@/useApi'
+
+export type User = {
+  id: string; nombre: string; email: string; estado: 'habilitado' | 'deshabilitado'; silenciado: boolean; creado: string
+  roles: string[]; permisosRol: string[]; permisosDirectos: { codigo: string; fecha: string; autor: string }[]; gestionable: boolean
+}
+type Catalog = {
+  roles: { codigo: string; etiqueta: string }[]
+  permisos: { codigo: string; etiqueta: string; grupo: string; administrativo?: boolean; otorgable: boolean }[]
+  acciones: { administrar: boolean; silenciar: boolean; suspender: boolean; otorgar: boolean }
+}
+
+const roleLabels: Record<string, string> = { estudiante: 'Estudiante', profesor: 'Docente', administrador: 'Administrativo', superadministrador: 'Superadministrador' }
+const roleTone: Record<string, string> = { estudiante: 'bg-cielo text-azul', profesor: 'bg-amarillo text-azul', administrador: 'bg-purpura text-blanco', superadministrador: 'bg-azul text-blanco' }
+const box = 'rounded-3xl bg-blanco shadow-[0_18px_40px_-24px_rgb(1_39_104/.5)]'
+const input = 'mt-1.5 block min-h-12 w-full rounded-xl border-2 border-carbon/40 bg-blanco px-4 font-normal'
+const message = (e: unknown) => e instanceof ApiError ? e.message : 'No se pudo guardar el cambio.'
+
+export function Cuentas() {
+  const [q, setQ] = useState('')
+  const [search, setSearch] = useState('')
+  const [rol, setRol] = useState('')
+  const [estado, setEstado] = useState('')
+  // La búsqueda espera a que se deje de escribir.
+  useEffect(() => { const t = setTimeout(() => setSearch(q.trim()), 250); return () => clearTimeout(t) }, [q])
+  const params = new URLSearchParams({ ...(search && { q: search }), ...(rol && { rol }), ...(estado && { estado }) })
+  const { data: users, error, load, setData } = useUsers('/admin/users?' + params)
+  const { data: all, load: loadAll } = useApi<User[]>('/admin/users')
+  const { data: catalog } = useApi<Catalog>('/admin/catalog')
+  const [open, setOpen] = useState<User | 'nueva' | null>(null)
+  const [notice, setNotice] = useState('')
+
+  const changed = (user: User) => {
+    setData(list => list?.map(u => u.id === user.id ? user : u))
+    void loadAll()
+    if (open && open !== 'nueva' && open.id === user.id) setOpen(user)
+  }
+
+  const count = (test: (u: User) => boolean) => all?.filter(test).length ?? '…'
+  const filters: [string, string, string, ReactNode][] = [
+    ['', '', 'Todas', count(() => true)],
+    ['profesor', '', 'Docentes', count(u => u.roles.includes('profesor'))],
+    ['estudiante', '', 'Estudiantes', count(u => u.roles.includes('estudiante'))],
+    ['administrador', '', 'Administrativos', count(u => u.roles.includes('administrador'))],
+    ['', 'silenciado', 'Silenciadas', count(u => u.silenciado)],
+    ['', 'suspendido', 'Suspendidas', count(u => u.estado === 'deshabilitado')],
+  ]
+
+  return <>
+    <h1 className="text-3xl font-extrabold text-azul md:text-4xl">Cuentas y permisos</h1>
+    <p className="mt-2 max-w-prose text-lg">Crea cuentas, otorga permisos y silencia o suspende a quien lo necesite. Solo puedes gestionar cuentas de un nivel inferior al tuyo.</p>
+
+    <ul className="mt-6 flex flex-wrap gap-2" aria-label="Filtros rápidos">{filters.map(([r, e, label, n]) => {
+      const on = rol === r && estado === e
+      return <li key={label}><button aria-pressed={on} onClick={() => { setRol(r); setEstado(e) }}
+        className={`press inline-flex min-h-11 items-center gap-2 rounded-full px-4 font-bold ${on ? 'bg-azul text-blanco' : 'bg-blanco text-azul shadow-[0_6px_16px_-12px_rgb(1_39_104/.8)] hover:bg-cielo'}`}>
+        {label}<span className={`rounded-full px-2 text-sm tabular-nums ${on ? 'bg-amarillo text-azul' : 'bg-cielo'}`}>{n}</span>
+      </button></li>
+    })}</ul>
+
+    <div className="mt-4 flex flex-wrap items-end gap-3">
+      <label className="min-w-[14rem] flex-1 font-semibold">Buscar por nombre o correo
+        <input type="search" value={q} onChange={e => setQ(e.target.value)} className={input} />
+      </label>
+      {catalog?.acciones.administrar && <Button variant="cta" onClick={() => setOpen('nueva')}><Icon name="mas" className="size-5" />Nueva cuenta</Button>}
+    </div>
+    <p role="status" className="mt-3 font-semibold empty:hidden">{notice}</p>
+
+    {!users ? <div className="mt-6"><Load error={error} retry={load} /></div> : users.length === 0
+      ? <p className="mt-6 rounded-3xl bg-blanco p-6 text-lg">No hay cuentas con esos filtros.</p>
+      : <ul className={box + ' mt-6 divide-y-2 divide-cielo overflow-hidden'}>{users.map(u => <li key={u.id}>
+        <button onClick={() => setOpen(u)} className="press flex w-full flex-wrap items-center gap-x-4 gap-y-2 p-4 text-left hover:bg-cielo/60 sm:flex-nowrap">
+          <Avatar name={u.nombre} muted={u.estado === 'deshabilitado'} />
+          <span className="min-w-0 flex-1">
+            <span className="block truncate font-bold text-azul">{u.nombre}</span>
+            <span className="block truncate text-sm text-carbon/75">{u.email}</span>
+          </span>
+          <span className="flex flex-wrap items-center gap-1.5">
+            {u.roles.map(r => <Chip key={r} className={roleTone[r]}>{roleLabels[r] ?? r}</Chip>)}
+            {u.silenciado && <Chip className="bg-amarillo/40 text-azul"><Icon name="silencio" className="size-4" />Silenciada</Chip>}
+            {u.estado === 'deshabilitado' && <Chip className="bg-rojo text-blanco"><Icon name="bloqueo" className="size-4" />Suspendida</Chip>}
+            {u.permisosDirectos.length > 0 && <Chip className="bg-cielo text-purpura">+{u.permisosDirectos.length} {u.permisosDirectos.length === 1 ? 'permiso' : 'permisos'}</Chip>}
+          </span>
+          <Icon name="flecha" className="size-5 shrink-0 text-purpura" />
+        </button>
+      </li>)}</ul>}
+
+    {open && catalog && <Sheet onClose={() => setOpen(null)} title={open === 'nueva' ? 'Nueva cuenta' : open.nombre}>
+      {open === 'nueva'
+        ? <NewAccount catalog={catalog} onCreated={(user) => { setNotice(`Cuenta creada: ${user.nombre}.`); void load(); void loadAll() }} />
+        : <Detail user={open} catalog={catalog} onChange={changed} />}
+    </Sheet>}
+  </>
+}
+
+/** Como useApi, pero deja actualizar una fila sin volver a pedir la lista. */
+function useUsers(path: string) {
+  const result = useApi<User[]>(path)
+  const [local, setLocal] = useState<User[]>()
+  useEffect(() => setLocal(result.data), [result.data])
+  return { ...result, data: local, setData: setLocal }
+}
+
+function Chip({ children, className = '' }: { children: ReactNode; className?: string }) {
+  return <span className={`inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-xs font-bold ${className}`}>{children}</span>
+}
+
+function Avatar({ name, muted }: { name: string; muted?: boolean }) {
+  const initials = name.split(/\s+/).slice(0, 2).map(w => w[0]).join('').toUpperCase()
+  return <span aria-hidden="true" className={`grid size-11 shrink-0 place-items-center rounded-full font-extrabold ${muted ? 'bg-gris text-carbon/60' : 'bg-amarillo text-azul'}`}>{initials}</span>
+}
+
+/** Panel lateral modal. <dialog> da el foco atrapado y el cierre con Escape. */
+function Sheet({ title, onClose, children }: { title: string; onClose: () => void; children: ReactNode }) {
+  const ref = useRef<HTMLDialogElement>(null)
+  useEffect(() => { ref.current?.showModal() }, [])
+  return <dialog ref={ref} onClose={onClose} aria-label={title}
+    className="m-0 ml-auto h-dvh max-h-none w-[min(34rem,100vw)] max-w-none overflow-y-auto bg-cielo p-0 shadow-2xl backdrop:bg-marino/55">
+    <div className="sticky top-0 z-10 flex items-center justify-between gap-3 border-b-4 border-amarillo bg-azul px-5 py-4 text-blanco">
+      <h2 className="min-w-0 truncate text-xl font-extrabold">{title}</h2>
+      <button className="press grid size-11 shrink-0 place-items-center rounded-xl bg-blanco/10" aria-label="Cerrar" onClick={() => ref.current?.close()}><Icon name="cerrar" /></button>
+    </div>
+    <div className="grid gap-5 p-5">{children}</div>
+  </dialog>
+}
+
+function AccountForm({ catalog, user, busy, onSubmit, submit }: {
+  catalog: Catalog; user?: User; busy: boolean; submit: string; onSubmit: (values: { nombre: string; email: string; rol: string }) => void
+}) {
+  function send(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault()
+    const f = new FormData(event.currentTarget)
+    onSubmit({ nombre: String(f.get('nombre')), email: String(f.get('email')), rol: String(f.get('rol')) })
+  }
+  return <form onSubmit={send} className="grid gap-4">
+    <label className="font-semibold">Nombre completo<input name="nombre" required maxLength={80} defaultValue={user?.nombre} autoComplete="off" className={input} /></label>
+    <label className="font-semibold">Correo<input name="email" type="email" required maxLength={254} defaultValue={user?.email} autoComplete="off" className={input} /></label>
+    <label className="font-semibold">Rol
+      <select name="rol" required defaultValue={user?.roles[0] ?? catalog.roles[0]?.codigo} className={input}>
+        {catalog.roles.map(r => <option key={r.codigo} value={r.codigo}>{r.etiqueta}</option>)}
+      </select>
+    </label>
+    <Button variant="cta" disabled={busy} className="justify-self-start">{submit}</Button>
+  </form>
+}
+
+/** Muestra una clave temporal una sola vez, con botón para copiarla. */
+function TemporaryPassword({ value, email }: { value: string; email: string }) {
+  const [copied, setCopied] = useState(false)
+  return <div role="status" className="rounded-2xl border-2 border-amarillo bg-amarillo/20 p-4">
+    <p className="font-bold text-azul">Clave temporal de {email}</p>
+    <p className="mt-2 flex flex-wrap items-center gap-3">
+      <code className="rounded-lg bg-blanco px-3 py-2 text-lg font-bold tracking-wider">{value}</code>
+      <button className="press min-h-11 rounded-full bg-azul px-4 font-bold text-blanco" onClick={async () => { await navigator.clipboard.writeText(value); setCopied(true) }}>{copied ? 'Copiada' : 'Copiar'}</button>
+    </p>
+    <p className="mt-2 text-sm">Solo se muestra ahora. Entrégala en persona; la cuenta puede cambiarla en «Cambiar Clave».</p>
+  </div>
+}
+
+function NewAccount({ catalog, onCreated }: { catalog: Catalog; onCreated: (user: User) => void }) {
+  const [busy, setBusy] = useState(false)
+  const [problem, setProblem] = useState('')
+  const [created, setCreated] = useState<{ usuario: User; claveTemporal: string }>()
+  if (created) return <>
+    <p className="text-lg">Listo: <strong>{created.usuario.nombre}</strong> ya tiene cuenta como {roleLabels[created.usuario.roles[0]!]?.toLowerCase()}.</p>
+    <TemporaryPassword value={created.claveTemporal} email={created.usuario.email} />
+    <Button variant="contorno" className="justify-self-start" onClick={() => setCreated(undefined)}>Crear otra cuenta</Button>
+  </>
+  return <>
+    <p>La cuenta queda habilitada con una clave temporal que verás al crearla.</p>
+    <AccountForm catalog={catalog} busy={busy} submit="Crear cuenta" onSubmit={async values => {
+      setBusy(true); setProblem('')
+      try {
+        const result = await api<{ usuario: User; claveTemporal: string }>('/admin/users', values)
+        setCreated(result); onCreated(result.usuario)
+      } catch (e) { setProblem(message(e)) } finally { setBusy(false) }
+    }} />
+    <p role="alert" className="font-semibold text-rojo empty:hidden">{problem}</p>
+  </>
+}
+
+function Detail({ user, catalog, onChange }: { user: User; catalog: Catalog; onChange: (user: User) => void }) {
+  const [busy, setBusy] = useState(false)
+  const [notice, setNotice] = useState('')
+  const [password, setPassword] = useState('')
+  const [confirm, setConfirm] = useState(false)
+  const can = catalog.acciones
+  const suspended = user.estado === 'deshabilitado'
+
+  async function run(path: string, body: unknown, method: string, done: string) {
+    setBusy(true); setNotice('')
+    try { onChange(await api<User>(path, body, method)); setNotice(done) } catch (e) { setNotice(message(e)) } finally { setBusy(false) }
+  }
+
+  const groups = [...new Set(catalog.permisos.map(p => p.grupo))]
+  return <>
+    <div className="flex items-center gap-4">
+      <Avatar name={user.nombre} muted={suspended} />
+      <div className="min-w-0">
+        <p className="truncate font-semibold">{user.email}</p>
+        <p className="mt-1 flex flex-wrap gap-1.5">
+          {user.roles.map(r => <Chip key={r} className={roleTone[r]}>{roleLabels[r] ?? r}</Chip>)}
+          {user.silenciado && <Chip className="bg-amarillo/40 text-azul">Silenciada</Chip>}
+          {suspended && <Chip className="bg-rojo text-blanco">Suspendida</Chip>}
+        </p>
+        <p className="mt-1 text-sm text-carbon/75">Cuenta creada el {new Date(user.creado).toLocaleDateString('es-CO', { day: 'numeric', month: 'long', year: 'numeric' })}.</p>
+      </div>
+    </div>
+    <p role="status" className="rounded-xl bg-blanco px-4 py-3 font-semibold empty:hidden">{notice}</p>
+
+    {!user.gestionable ? <p className={box + ' p-5'}>Esta cuenta es de tu mismo nivel o superior: puedes verla, pero no gestionarla.</p> : <>
+      {(can.silenciar || can.suspender) && <section className={box + ' grid gap-4 p-5'}>
+        <h3 className="text-lg font-extrabold text-azul">Acceso</h3>
+        {can.silenciar && <Action icon="silencio" title={user.silenciado ? 'Silenciada' : 'Puede enviar mensajes'}
+          text="Silenciar deja entrar a la cuenta, pero no puede enviar mensajes ni responder.">
+          <Button variant="contorno" disabled={busy} onClick={() => run(`/admin/users/${user.id}/silence`, { silenciado: !user.silenciado }, 'POST',
+            user.silenciado ? 'Ya puede volver a enviar mensajes.' : 'Cuenta silenciada.')}>{user.silenciado ? 'Quitar silencio' : 'Silenciar'}</Button>
+        </Action>}
+        {can.suspender && <Action icon="bloqueo" title={suspended ? 'Suspendida' : 'Puede entrar'}
+          text="Suspender cierra sus sesiones y no la deja entrar hasta que la reactiven.">
+          {suspended
+            ? <Button variant="contorno" disabled={busy} onClick={() => run(`/admin/users/${user.id}/status`, { estado: 'habilitado' }, 'POST', 'Cuenta reactivada.')}>Reactivar</Button>
+            : confirm
+              ? <span className="flex flex-wrap gap-2">
+                <button className="press min-h-12 rounded-xl bg-rojo px-4 font-bold text-blanco disabled:opacity-60" disabled={busy}
+                  onClick={async () => { await run(`/admin/users/${user.id}/status`, { estado: 'deshabilitado' }, 'POST', 'Cuenta suspendida. Sus sesiones se cerraron.'); setConfirm(false) }}>Sí, suspender</button>
+                <Button variant="contorno" onClick={() => setConfirm(false)}>Cancelar</Button>
+              </span>
+              : <Button variant="contorno" disabled={busy} onClick={() => setConfirm(true)}>Suspender</Button>}
+        </Action>}
+      </section>}
+
+      {can.otorgar && <section className={box + ' p-5'}>
+        <h3 className="text-lg font-extrabold text-azul">Permisos</h3>
+        <p className="mt-1 text-sm">Los que vienen con su rol no se pueden quitar aquí. Los demás se suman a esta persona.</p>
+        {groups.map(g => <fieldset key={g} className="mt-4">
+          <legend className="text-sm font-bold tracking-wide text-purpura uppercase">{g}</legend>
+          <ul className="mt-1 grid gap-1">{catalog.permisos.filter(p => p.grupo === g).map(p => {
+            const byRole = user.permisosRol.includes(p.codigo)
+            const direct = user.permisosDirectos.find(d => d.codigo === p.codigo)
+            const disabled = busy || byRole || !p.otorgable
+            return <li key={p.codigo}>
+              <label className={`flex min-h-11 items-center gap-3 rounded-xl px-2 py-1 ${disabled ? '' : 'cursor-pointer hover:bg-cielo'}`}>
+                <input type="checkbox" className="size-5 accent-azul" checked={byRole || !!direct} disabled={disabled}
+                  onChange={e => run(`/admin/users/${user.id}/permissions/${p.codigo}`, undefined, e.target.checked ? 'PUT' : 'DELETE',
+                    e.target.checked ? `Permiso otorgado: ${p.etiqueta}.` : `Permiso retirado: ${p.etiqueta}.`)} />
+                <span className="flex-1">{p.etiqueta}
+                  {byRole && <span className="ml-2 text-xs font-bold text-carbon/60">por su rol</span>}
+                  {direct && <span className="ml-2 text-xs font-bold text-purpura">otorgado por {direct.autor}</span>}
+                  {!byRole && !p.otorgable && <span className="ml-2 text-xs font-bold text-carbon/60">solo superadministración</span>}
+                </span>
+              </label>
+            </li>
+          })}</ul>
+        </fieldset>)}
+      </section>}
+
+      {can.administrar && <section className={box + ' grid gap-4 p-5'}>
+        <h3 className="text-lg font-extrabold text-azul">Datos de la cuenta</h3>
+        <AccountForm key={user.id + user.nombre + user.email + user.roles[0]} catalog={catalog} user={user} busy={busy} submit="Guardar cambios"
+          onSubmit={values => run(`/admin/users/${user.id}`, values, 'PATCH', 'Datos guardados.')} />
+        <div className="border-t-2 border-cielo pt-4">
+          <p className="font-semibold">¿Olvidó su clave?</p>
+          <Button variant="contorno" className="mt-2" disabled={busy} onClick={async () => {
+            setBusy(true); setNotice('')
+            try { setPassword((await api<{ claveTemporal: string }>(`/admin/users/${user.id}/password`, undefined, 'POST')).claveTemporal) }
+            catch (e) { setNotice(message(e)) } finally { setBusy(false) }
+          }}>Restablecer clave</Button>
+          {password && <div className="mt-3"><TemporaryPassword value={password} email={user.email} /></div>}
+        </div>
+      </section>}
+    </>}
+  </>
+}
+
+function Action({ icon, title, text, children }: { icon: 'silencio' | 'bloqueo'; title: string; text: string; children: ReactNode }) {
+  return <div className="flex flex-wrap items-center gap-4">
+    <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-cielo text-purpura"><Icon name={icon} /></span>
+    <span className="min-w-[12rem] flex-1"><span className="block font-bold">{title}</span><span className="text-sm">{text}</span></span>
+    {children}
+  </div>
+}

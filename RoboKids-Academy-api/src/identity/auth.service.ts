@@ -3,7 +3,7 @@ import { createHash, randomBytes } from 'node:crypto'
 import { Database } from '../database.js'
 import { checkPassword } from './passwords.js'
 
-export type Account = { id: string; nombre: string; email: string; roles: string[]; permisos: string[] }
+export type Account = { id: string; nombre: string; email: string; roles: string[]; permisos: string[]; silenciado: boolean }
 
 const tokenHash = (token: string) => createHash('sha256').update(token).digest('hex')
 
@@ -55,15 +55,19 @@ export class AuthService {
     const session = await this.db.sesion.findFirst({
       where: { tokenHash: tokenHash(token), expiraAt: { gt: new Date() }, usuario: { estado: 'habilitado' } },
       include: {
-        usuario: { include: { roles: { include: { rol: { include: { permisos: { include: { permiso: true } } } } } } } },
+        usuario: { include: {
+          roles: { include: { rol: { include: { permisos: { include: { permiso: true } } } } } },
+          permisos: { include: { permiso: true } },
+        } },
       },
     })
     if (!session) return null
-    const { id, nombre, email, roles } = session.usuario
+    const { id, nombre, email, roles, permisos, silenciado } = session.usuario
     return {
-      id, nombre, email,
+      id, nombre, email, silenciado,
       roles: roles.map(r => r.rol.codigo),
-      permisos: [...new Set(roles.flatMap(r => r.rol.permisos.map(p => p.permiso.codigo)))],
+      // Los del rol más los otorgados a la persona.
+      permisos: [...new Set([...roles.flatMap(r => r.rol.permisos.map(p => p.permiso.codigo)), ...permisos.map(p => p.permiso.codigo)])],
     }
   }
 

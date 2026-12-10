@@ -1,4 +1,4 @@
-export type Account = { id: string; nombre: string; email: string; roles: string[]; permisos: string[] }
+export type Account = { id: string; nombre: string; email: string; roles: string[]; permisos: string[]; silenciado: boolean }
 export type Group = { id: string; nombre: string }
 export type Goal = { nombre: string; insignia: string | null }
 export type Submission = { id: string; enlace: string; enviadaAt: string; estudiante: string; evaluacion: { retroalimentacion: string; validada: boolean; nota: number | null } | null }

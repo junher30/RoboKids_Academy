@@ -8,7 +8,8 @@ export function iaItems(account: Account): MenuItem[] {
   const student = account.permisos.includes('aprendizaje.participar')
   return [
     { href: '/panel/kits', label: 'Kits', icon: 'kits' },
-    ...(account.permisos.includes('horarios.ver') ? [{ href: '/panel/horarios', label: 'Horarios', icon: 'horario' as const }] : []),
+    // La administración tiene Horarios en su propio grupo del menú.
+    ...(account.permisos.includes('horarios.ver') && !account.permisos.includes('usuarios.ver') ? [{ href: '/panel/horarios', label: 'Horarios', icon: 'horario' as const }] : []),
     ...(student ? [
       { href: '/panel/programar', label: 'Bloques', icon: 'programar' as const }, { href: '/panel/python', label: 'Python', icon: 'python' as const },
       { href: '/panel/actividades', label: 'Actividades', icon: 'actividades' as const },
@@ -16,6 +17,16 @@ export function iaItems(account: Account): MenuItem[] {
     // Notas: el estudiante ve las suyas; el profesor, la planilla de sus grupos.
     ...(student || account.permisos.includes('grupos.administrar') ? [{ href: '/panel/notas', label: 'Notas', icon: 'nota' as const }] : []),
     ...(student ? [{ href: '/panel/logros', label: 'Logros', icon: 'logros' as const }] : []),
+  ]
+}
+
+/** Apartados de administración: cuentas, horarios e historial, según los permisos. */
+export function adminItems(account: Account): MenuItem[] {
+  const has = (p: string) => account.permisos.includes(p)
+  return [
+    ...(has('usuarios.ver') ? [{ href: '/panel/admin/cuentas', label: 'Cuentas y permisos', icon: 'usuarios' as const }] : []),
+    ...(has('usuarios.ver') && (has('horarios.proponer') || has('horarios.autorizar')) ? [{ href: '/panel/horarios', label: 'Horarios', icon: 'horario' as const }] : []),
+    ...(has('historial.ver') ? [{ href: '/panel/admin/historial', label: 'Historial', icon: 'historial' as const }] : []),
   ]
 }
 

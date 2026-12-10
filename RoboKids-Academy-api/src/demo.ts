@@ -118,6 +118,8 @@ export async function seedDemo(db: Database, passwordHash: string) {
         const options = feedback(nota)
         const validada = nota >= 3.5
         await db.evaluacion.create({ data: {
+          // Revisada tres días después de la entrega; el historial de notas toma esta fecha.
+          fecha: new Date(enviadaAt.getTime() + 3 * 86_400_000),
           entregaId: entrega.id, profesorId: teacher.id, nota, validada, retroalimentacion: options[Math.floor(random() * options.length)],
         } })
         if (regla && validada) {

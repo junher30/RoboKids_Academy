@@ -375,22 +375,6 @@ function Plan({ initial = 'mat' }: { initial?: string }) {
   </>
 }
 
-function CambiarClave() {
-  const [message, setMessage] = useState('')
-  function submit(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault()
-    const f = new FormData(event.currentTarget)
-    setMessage(f.get('nueva') !== f.get('repite') ? 'Las dos claves nuevas no coinciden.' : 'Listo. En la cuenta de demostración la clave no se cambia de verdad.')
-  }
-  return <form onSubmit={submit} className={box + ' grid max-w-lg gap-4'}>
-    <label className="font-semibold">Clave actual<input name="actual" type="password" required autoComplete="current-password" className={input} /></label>
-    <label className="font-semibold">Clave nueva<input name="nueva" type="password" required minLength={8} autoComplete="new-password" className={input} /></label>
-    <label className="font-semibold">Repite la clave nueva<input name="repite" type="password" required minLength={8} autoComplete="new-password" className={input} /></label>
-    <button className={btn + ' justify-self-start'}>Cambiar clave</button>
-    <p role="status" className="font-semibold empty:hidden">{message}</p>
-  </form>
-}
-
 const STUDENT_VIEWS: Record<string, View> = {
   logros: Logros, notas: Notas, 'notas-parciales': NotasParciales,
   'recomendaciones-boletin': Recomendaciones(1), 'recomendaciones-parciales': Recomendaciones(2),
@@ -400,7 +384,6 @@ const STUDENT_VIEWS: Record<string, View> = {
   fallas: Fallas, inasistencias: Inasistencias, 'horario-estudiante': Horario, 'horario-atencion': HorarioAtencion,
   personero: Election('personero'), procurador: Election('procurador'), contralor: Election('contralor'),
   'imprimir-boletines': Printable(1), 'imprimir-parciales': Printable(2), reportes: Reportes, 'reportes-parciales': ReportesParciales,
-  'cambiar-clave': CambiarClave,
 }
 
 // ——— Vistas del profesor: su asignatura en sus grupos y la dirección de grupo de 3.° A ———

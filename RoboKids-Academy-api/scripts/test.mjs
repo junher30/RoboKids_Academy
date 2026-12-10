@@ -16,7 +16,7 @@ try {
     LOGIN_WINDOW_MINUTES: '15', LOGIN_MAX_PER_ACCOUNT_AND_IP: '5', LOGIN_MAX_PER_ACCOUNT: '25', LOGIN_MAX_PER_IP: '100' }
   code = 0
   // Cada archivo usa su propia base: los datos de uno no alteran a otro.
-  for (const name of ['identity', 'learning', 'rewards', 'classroom']) {
+  for (const name of ['identity', 'learning', 'rewards', 'classroom', 'administration']) {
     await pg.createDatabase('test_' + name)
     const env = { ...common, DATABASE_URL: `postgresql://test:test@127.0.0.1:${port}/test_${name}` }
     const run = (...args) => spawnSync(args[0], args.slice(1), { stdio: 'inherit', env }).status ?? 1

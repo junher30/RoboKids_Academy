@@ -32,6 +32,12 @@ const paths = {
   imprimir: 'M7 8V3h10v5M7 17H4V8h16v9h-3M7 13h10v8H7Z',
   plan: 'M9 3h6v3H9ZM9 4.500H6V21h12V4.500h-3M9 11h6m-6 4h4',
   reporte: 'M12 3v9h9a9 9 0 1 1-9-9Zm3-1a7 7 0 0 1 7 7h-7Z',
+  escudo: 'M12 3 4 6v6c0 5 3.500 8 8 9 4.500-1 8-4 8-9V6Zm-3 9 2 2 4-4',
+  usuarios: 'M9 11a3.500 3.500 0 1 0 0-7 3.500 3.500 0 0 0 0 7Zm-6 9c0-3.500 2.500-6 6-6s6 2.500 6 6m1-9a3 3 0 1 0 0-6m2 15c0-3-1.500-5-4-5.500',
+  silencio: 'M4 10v4h3l5 4V6l-5 4Zm12-1 5 6m0-6-5 6',
+  bloqueo: 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18ZM6 6l12 12',
+  historial: 'M3 12a9 9 0 1 0 3-6.700M3 4v4h4m5-1v5l3 2',
+  mas: 'M12 5v14M5 12h14',
   check: 'm5 12.500 4.500 4.500L19 7.500',
 }
 export type IconName = keyof typeof paths
