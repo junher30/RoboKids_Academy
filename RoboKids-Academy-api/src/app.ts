@@ -2,7 +2,9 @@ import 'reflect-metadata'
 import { Module } from '@nestjs/common'
 import { HistoryController } from './administration/history.controller.js'
 import { UsersController } from './administration/users.controller.js'
+import { AcademicController } from './academics/academic.controller.js'
 import { SchedulesController } from './academics/schedules.controller.js'
+import { StructureController } from './academics/structure.controller.js'
 import { APP_GUARD, NestFactory } from '@nestjs/core'
 import type { NestExpressApplication } from '@nestjs/platform-express'
 import { GroupsController } from './academics/groups.controller.js'
@@ -10,6 +12,7 @@ import { LearningController } from './assessments/learning.controller.js'
 import { ReviewsController } from './assessments/reviews.controller.js'
 import { Database } from './database.js'
 import { KitsController } from './discovery/kits.controller.js'
+import { MessagesController } from './messaging/messages.controller.js'
 import { AccessGuard } from './identity/access.guard.js'
 import { AuthController } from './identity/auth.controller.js'
 import { AuthService } from './identity/auth.service.js'
@@ -17,7 +20,7 @@ import { ProjectsController } from './projects/projects.controller.js'
 import { RewardsController } from './rewards/rewards.controller.js'
 
 @Module({
-  controllers: [UsersController, HistoryController, SchedulesController, AuthController, GroupsController, KitsController, LearningController, ProjectsController, ReviewsController, RewardsController],
+  controllers: [AcademicController, StructureController, UsersController, HistoryController, SchedulesController, AuthController, GroupsController, KitsController, LearningController, MessagesController, ProjectsController, ReviewsController, RewardsController],
   providers: [Database, AuthService, { provide: APP_GUARD, useClass: AccessGuard }],
 })
 class AppModule {}

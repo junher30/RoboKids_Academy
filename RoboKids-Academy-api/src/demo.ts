@@ -138,10 +138,10 @@ async function studentProgress(db: Database, estudianteId: string) {
   for (const [codigo, part] of Object.entries(kits)) {
     const version = await db.versionKit.findFirst({ where: { numero: 1, kit: { codigo } }, select: { id: true, armado: true, etapas: { orderBy: { orden: 'asc' }, select: { id: true } } } })
     if (!version) continue
-    const done = version.etapas.slice(0, Math.round(version.etapas.length * part))
-    await db.progresoEtapa.createMany({ data: done.map(e => ({ estudianteId, etapaId: e.id })), skipDuplicates: true })
     const steps = (version.armado as { pasos?: unknown[] } | null)?.pasos?.length
     if (steps) await db.progresoArmado.create({ data: { estudianteId, versionKitId: version.id, pasos: Math.round(steps * part) } })
+    const done = version.etapas.slice(0, Math.round(version.etapas.length * part))
+    await db.progresoEtapa.createMany({ data: done.map(e => ({ estudianteId, etapaId: e.id })), skipDuplicates: true })
   }
   await db.proyecto.create({ data: {
     estudianteId, tipo: 'python', titulo: 'Mi robot sale del laberinto',

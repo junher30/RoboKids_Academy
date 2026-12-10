@@ -43,7 +43,7 @@ export function StudentHome() {
           <span className="min-w-0"><span className="block font-semibold break-words">{t.titulo}</span><span className="text-sm text-carbon/75">{t.kit}</span></span>
           <GradeChip nota={t.entrega!.evaluacion!.nota!} className="mr-0" />
         </li>)}</ul>
-        <Link href="/panel/notas" className="mt-2 inline-flex min-h-11 items-center font-bold text-azul underline underline-offset-4 hover:text-purpura">Ver todas mis notas</Link>
+        <Link href="/panel/escolar/notas" className="mt-2 inline-flex min-h-11 items-center font-bold text-azul underline underline-offset-4 hover:text-purpura">Ver todas mis notas</Link>
       </div>
     </section>}
     {!kits.data ? <div className="mt-6"><Load error={kits.error} retry={kits.load} /></div> : next && <section className="enter mt-6 grid overflow-hidden rounded-3xl bg-azul text-blanco md:grid-cols-[1fr_20rem]">
@@ -78,7 +78,7 @@ export function StudentHome() {
         {!rewards.data ? <div className="mt-4"><Load error={rewards.error} retry={rewards.load} /></div>
           : rewards.data.insignias.length === 0 ? <p className="mt-3">Entrega una actividad con meta para ganar tu primera insignia.</p>
           : <ul className="mt-4 flex flex-wrap gap-4">{rewards.data.insignias.slice(0, 4).map(i => <li key={i.id} className="w-24 text-center text-sm font-semibold break-words"><span className="flex justify-center"><Badge earned /></span>{i.nombre}</li>)}</ul>}
-        <Link href="/panel/logros" className="mt-3 inline-flex min-h-11 items-center font-bold text-azul underline underline-offset-4 hover:text-purpura">Ver mis logros</Link>
+        <Link href="/panel/escolar/logros" className="mt-3 inline-flex min-h-11 items-center font-bold text-azul underline underline-offset-4 hover:text-purpura">Ver mis logros</Link>
       </section>
     </div>
 

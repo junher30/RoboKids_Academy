@@ -1,8 +1,7 @@
-// Datos simulados de la plataforma escolar para las cuentas de demostración.
+// Datos simulados de la plataforma escolar para las cuentas de demostración (fases 3 a 6).
+// Las notas, logros, recomendaciones y el plan (fase 2) ya no están aquí: viven en la base (src/demo-academic.ts en la API).
 // Todo es ficticio y se genera igual en cada visita a partir del nombre de la persona.
 // Fecha de referencia: 10 de junio, a mitad del año escolar (calendario A).
-
-import { performance } from '@/components/Grade'
 
 const year = new Date().getFullYear()
 export const TODAY = new Date(year, 5, 10)
@@ -78,48 +77,6 @@ function rng(key: string) {
     return ((h ^= h >>> 16) >>> 0) / 4294967296
   }
 }
-const round = (n: number) => Math.round(n * 10) / 10
-const clamp = (n: number) => Math.min(5, Math.max(2.4, round(n)))
-export const avg = (list: number[]) => list.length ? round(list.reduce((a, b) => a + b, 0) / list.length) : null
-
-export const P2_ITEMS = ['Taller 1', 'Taller 2', 'Evaluación parcial', 'Participación', 'Evaluación final']
-export type Grades = { subject: Subject; p1: number; items: (number | null)[]; p2: number }
-
-/** Notas por asignatura: primer periodo cerrado y segundo periodo en curso (falta la evaluación final). */
-export function grades(student: string): Grades[] {
-  const base = BASE[student] ?? 4
-  return SUBJECTS.map(s => {
-    const r = rng(student + s.id)
-    const level = base + (r() - 0.5) * 0.8
-    const items = P2_ITEMS.map((_, i) => i === 4 ? null : clamp(level + (r() - 0.5) * 1.1))
-    return { subject: s, p1: clamp(level + (r() - 0.5) * 0.6), items, p2: avg(items.filter((n): n is number => n !== null))! }
-  })
-}
-
-
-export const ACHIEVEMENTS: Record<string, [string, string]> = {
-  mat: ['Resuelve problemas de suma y resta con números hasta 9999.', 'Usa la multiplicación para resolver problemas de repartos y arreglos.'],
-  len: ['Comprende textos narrativos e identifica personajes, tiempo y lugar.', 'Escribe descripciones con inicio, desarrollo y cierre.'],
-  nat: ['Clasifica seres vivos según sus características.', 'Explica el ciclo del agua con ejemplos de su entorno.'],
-  soc: ['Ubica su municipio y departamento en el mapa de Colombia.', 'Reconoce las regiones naturales de Colombia y sus paisajes.'],
-  ing: ['Saluda, se presenta y describe a su familia en inglés.', 'Nombra objetos del salón y rutinas diarias en inglés.'],
-  tec: ['Identifica las piezas de un circuito eléctrico simple.', 'Arma y programa un robot sencillo siguiendo una secuencia.'],
-  art: ['Usa colores primarios y secundarios en composiciones propias.', 'Representa escenas con títeres y expresión corporal.'],
-  fis: ['Coordina desplazamientos y saltos en juegos de equipo.', 'Respeta las reglas y el turno en juegos predeportivos.'],
-  eti: ['Reconoce sus emociones y las expresa con respeto.', 'Propone acuerdos para la convivencia del salón.'],
-  rel: ['Reconoce el valor de la solidaridad en su comunidad.', 'Participa en actividades que promueven el cuidado del otro.'],
-}
-const RECOMMENDATIONS: Record<string, string[]> = {
-  Superior: ['Sigue así: tus aportes ayudan al grupo. Te invitamos a apoyar a tus compañeros.', 'Excelente desempeño. Puedes profundizar con las lecturas complementarias.'],
-  Alto: ['Buen trabajo. Repasa en casa los temas de la última unidad para llegar a superior.', 'Vas muy bien; cuida la entrega puntual de los talleres.'],
-  Básico: ['Practica 15 minutos diarios en casa y pregunta en clase cuando tengas dudas.', 'Necesitas mayor constancia: revisa el cuaderno y completa los talleres pendientes.'],
-  Bajo: ['Asiste a las tutorías del jueves y trabaja con tu familia el plan de mejoramiento.'],
-}
-export const recommendation = (student: string, subjectId: string, nota: number, period: number) => {
-  const list = RECOMMENDATIONS[performance(nota)]
-  return list[Math.floor(rng(student + subjectId + period)() * list.length)]
-}
-
 export type Absence = { fecha: Date; motivo: string; excusa: boolean }
 const REASONS: [string, boolean][] = [['Cita médica', true], ['Calamidad familiar', true], ['Enfermedad', true], ['Sin justificar', false], ['Viaje familiar', true]]
 
@@ -145,28 +102,11 @@ export function fallas(student: string) {
   return counts
 }
 
-export type Message = { id: string; de: string; rol: string; asunto: string; fecha: Date; cuerpo: string }
-export const STUDENT_MESSAGES: Message[] = [
-  { id: 'm1', de: TEACHER, rol: 'Director de grupo', asunto: 'Reunión de familias del segundo periodo', fecha: d(6, 9), cuerpo: 'Les recuerdo que el viernes 19 de junio a las 7:00 a. m. tendremos la reunión de familias para revisar el avance del segundo periodo. Por favor confirmen asistencia.' },
-  { id: 'm2', de: 'Laura Medina', rol: 'Matemáticas', asunto: 'Taller de multiplicación', fecha: d(6, 8), cuerpo: 'El taller de multiplicación se entrega el jueves. Pueden usar las tablas del cuaderno. ¡Ánimo!' },
-  { id: 'm3', de: 'Coordinación académica', rol: 'Coordinación', asunto: 'Calendario de evaluaciones finales', fecha: d(6, 5), cuerpo: 'Las evaluaciones finales del segundo periodo serán del 15 al 18 de junio. Revisen la agenda virtual para ver las fechas de cada asignatura.' },
-  { id: 'm4', de: 'Andrés Quintero', rol: 'Inglés', asunto: 'Spelling bee', fecha: d(6, 2), cuerpo: 'Practiquen las palabras de la lista para el spelling bee del grupo. Great job last week!' },
-  { id: 'm5', de: 'Jorge Cárdenas', rol: 'Ciencias Naturales', asunto: 'Materiales para el experimento', fecha: d(5, 28), cuerpo: 'Para la clase del jueves traigan un frasco de vidrio, algodón y semillas de fríjol.' },
-  { id: 'm6', de: 'Bienestar estudiantil', rol: 'Bienestar', asunto: 'Semana de la convivencia', fecha: d(5, 20), cuerpo: 'Durante la semana de la convivencia haremos actividades en el descanso. ¡Participa con tu grupo!' },
-]
-export const TEACHER_MESSAGES: Message[] = [
-  { id: 't1', de: 'Acudiente de Samuel García', rol: 'Familia', asunto: 'Excusa por inasistencia', fecha: d(6, 9), cuerpo: 'Buenos días, profesor. Samuel no pudo asistir ayer por una cita médica. Adjunto la constancia. Gracias.' },
-  { id: 't2', de: 'Coordinación académica', rol: 'Coordinación', asunto: 'Cierre de notas del segundo periodo', fecha: d(6, 8), cuerpo: 'Recuerden registrar todas las notas del segundo periodo antes del 19 de junio. Después la plataforma cierra el periodo.' },
-  { id: 't3', de: 'Acudiente de Emiliano Vargas', rol: 'Familia', asunto: 'Solicitud de cita', fecha: d(6, 6), cuerpo: 'Quisiera una cita para hablar del avance de Emiliano en el periodo. ¿Podría ser en su horario de atención del jueves?' },
-  { id: 't4', de: 'Rectoría', rol: 'Rectoría', asunto: 'Feria de ciencia y robótica', fecha: d(6, 3), cuerpo: 'La feria será el 12 de junio en el coliseo. Cada grupo de robótica presentará un proyecto. Gracias por su apoyo.' },
-  { id: 't5', de: 'Laura Medina', rol: 'Docente', asunto: 'Estudiantes con dificultades en 3.° A', fecha: d(5, 29), cuerpo: 'Como director de grupo, te comparto que Samuel y Emiliano necesitan refuerzo en multiplicación. Podemos coordinar tutorías.' },
-]
-
 export type Circular = { id: string; numero: number; titulo: string; fecha: Date; para: string; cuerpo: string }
 export const CIRCULARS: Circular[] = [
   { id: 'c1', numero: 18, titulo: 'Vacaciones de mitad de año', fecha: d(6, 5), para: 'Familias y estudiantes', cuerpo: 'Las vacaciones de mitad de año van del 22 de junio al 10 de julio. Las clases del tercer periodo comienzan el lunes 13 de julio en el horario habitual.' },
   { id: 'c2', numero: 17, titulo: 'Entrega de boletines del segundo periodo', fecha: d(6, 1), para: 'Familias', cuerpo: 'La entrega de boletines será el viernes 19 de junio de 7:00 a 10:00 a. m. con el director de grupo. Las familias deben estar a paz y salvo.' },
-  { id: 'c3', numero: 16, titulo: 'Feria de ciencia y robótica', fecha: d(5, 25), para: 'Toda la comunidad', cuerpo: 'Invitamos a la feria de ciencia y robótica el 12 de junio en el coliseo. Los grupos de IA y Mecatrónica mostrarán sus robots.' },
+  { id: 'c3', numero: 16, titulo: 'Feria de ciencia y robótica', fecha: d(5, 25), para: 'Toda la comunidad', cuerpo: 'Invitamos a la feria de ciencia y robótica el 12 de junio en el coliseo. Los grupos de Robótica mostrarán sus robots.' },
   { id: 'c4', numero: 15, titulo: 'Simulacro de evacuación', fecha: d(5, 12), para: 'Toda la comunidad', cuerpo: 'El 20 de mayo haremos un simulacro de evacuación a las 9:00 a. m. Repasen con sus hijos la ruta y el punto de encuentro.' },
   { id: 'c5', numero: 14, titulo: 'Uniforme de educación física', fecha: d(4, 20), para: 'Familias', cuerpo: 'Recordamos que el uniforme de educación física se usa solo los días de clase de esta asignatura, según el horario del grupo.' },
 ]
@@ -234,17 +174,4 @@ export const ELECTIONS: Record<string, { cargo: string; fecha: Date; texto: stri
       { nombre: 'Voto en blanco', grado: '', votos: 41, propuestas: [] },
     ],
   },
-}
-
-export const PLAN: Record<string, [string, string][]> = {
-  mat: [['Semanas 1 y 2', 'Repaso de suma y resta con llevadas'], ['Semanas 3 y 4', 'Tablas de multiplicar del 2 al 9'], ['Semanas 5 a 7', 'Problemas de multiplicación'], ['Semanas 8 y 9', 'Introducción a la división'], ['Semana 10', 'Evaluación final y plan de mejoramiento']],
-  len: [['Semanas 1 y 2', 'El cuento: inicio, nudo y desenlace'], ['Semanas 3 a 5', 'La descripción de personas y lugares'], ['Semanas 6 y 7', 'Uso de mayúsculas y signos de puntuación'], ['Semanas 8 y 9', 'Lectura en voz alta y comprensión'], ['Semana 10', 'Evaluación final']],
-  nat: [['Semanas 1 a 3', 'Seres vivos y no vivos'], ['Semanas 4 a 6', 'Las plantas y sus partes: germinador'], ['Semanas 7 a 9', 'El ciclo del agua'], ['Semana 10', 'Evaluación final']],
-  soc: [['Semanas 1 a 3', 'Mi municipio y mi departamento'], ['Semanas 4 a 7', 'Regiones naturales de Colombia'], ['Semanas 8 y 9', 'Símbolos patrios'], ['Semana 10', 'Evaluación final']],
-  ing: [['Semanas 1 a 3', 'My family'], ['Semanas 4 a 6', 'The classroom'], ['Semanas 7 a 9', 'Daily routines'], ['Semana 10', 'Final test and spelling bee']],
-  tec: [['Semanas 1 y 2', 'Piezas del circuito eléctrico'], ['Semanas 3 a 5', 'Armado del compactador'], ['Semanas 6 y 7', 'Medición de recorridos'], ['Semanas 8 y 9', 'Programación por bloques'], ['Semana 10', 'Feria de ciencia y robótica']],
-  art: [['Semanas 1 a 4', 'Colores primarios y secundarios'], ['Semanas 5 a 8', 'Títeres con material reciclado'], ['Semanas 9 y 10', 'Muestra artística']],
-  fis: [['Semanas 1 a 4', 'Desplazamientos y saltos'], ['Semanas 5 a 8', 'Juegos predeportivos'], ['Semanas 9 y 10', 'Festival de juegos']],
-  eti: [['Semanas 1 a 5', 'Mis emociones'], ['Semanas 6 a 10', 'Acuerdos de convivencia']],
-  rel: [['Semanas 1 a 5', 'La solidaridad'], ['Semanas 6 a 10', 'El cuidado del otro']],
 }

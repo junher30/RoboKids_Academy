@@ -18,6 +18,7 @@ export class HistoryController {
       where: text ? { OR: [
         { evaluacion: { entrega: { estudiante: { nombre: like } } } }, { profesor: { nombre: like } },
         { evaluacion: { entrega: { actividad: { titulo: like } } } },
+        { estudiante: { nombre: like } }, { item: { nombre: like } }, { item: { carga: { asignatura: { nombre: like } } } },
       ] } : {},
       orderBy: { fecha: 'desc' }, take: 300,
       select: {
@@ -26,12 +27,21 @@ export class HistoryController {
           estudiante: { select: { nombre: true } },
           actividad: { select: { titulo: true, asignacion: { select: { grupo: { select: { nombre: true } } } } } },
         } } } },
+        estudiante: { select: { nombre: true } },
+        item: { select: { nombre: true, periodo: { select: { nombre: true } }, carga: { select: { asignatura: { select: { nombre: true } }, curso: { select: { nombre: true } } } } } },
       },
     })
+    // Dos orígenes: actividades de Robótica y notas parciales de la plataforma escolar.
     return rows.map(r => ({
       id: r.id, fecha: r.fecha, nota: grade(r.nota), notaAnterior: grade(r.notaAnterior), profesor: r.profesor.nombre,
-      estudiante: r.evaluacion.entrega.estudiante.nombre, actividad: r.evaluacion.entrega.actividad.titulo,
-      grupo: r.evaluacion.entrega.actividad.asignacion.grupo.nombre,
+      ...(r.evaluacion ? {
+        origen: 'robotica' as const, estudiante: r.evaluacion.entrega.estudiante.nombre, actividad: r.evaluacion.entrega.actividad.titulo,
+        grupo: r.evaluacion.entrega.actividad.asignacion.grupo.nombre,
+      } : {
+        origen: 'escolar' as const, estudiante: r.estudiante?.nombre ?? '—',
+        actividad: `${r.item?.carga.asignatura.nombre ?? ''} · ${r.item?.nombre ?? ''} (${r.item?.periodo.nombre ?? ''})`,
+        grupo: r.item?.carga.curso.nombre ?? '—',
+      }),
     }))
   }
 

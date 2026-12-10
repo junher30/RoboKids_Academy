@@ -2,7 +2,9 @@ import 'dotenv/config'
 import { readFileSync } from 'node:fs'
 import { Database } from './database.js'
 import { hashPassword } from './identity/passwords.js'
+import { seedAcademicDemo } from './demo-academic.js'
 import { seedDemo } from './demo.js'
+import { seedMessagesDemo } from './demo-messages.js'
 
 const password = process.env.SEED_PASSWORD
 if (process.env.NODE_ENV === 'production') throw new Error('Las cuentas ficticias no se crean en producción.')
@@ -78,5 +80,8 @@ await db.grupo.updateMany({ where: { id: group.id, horario: null }, data: { hora
 ]) } })
 // Profesor y estudiante de demostración a mitad de año.
 await seedDemo(db, passwordHash)
+// Plataforma escolar de demostración: curso, asignaturas, periodos y notas en la base.
+await seedAcademicDemo(db, passwordHash)
+await seedMessagesDemo(db)
 await db.$disconnect()
 console.log('Cuentas y contenido de ejemplo listos.')

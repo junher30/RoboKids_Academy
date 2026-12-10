@@ -40,6 +40,15 @@ model Usuario {
   progresoMetas      ProgresoMeta[]
   adjudicaciones     Adjudicacion[]
   eventos            EventoAuditoria[]
+  historialNotas     HistorialNota[]   @relation("HistorialEstudiante")
+  cursosDirigidos    Curso[]
+  matricula          Matricula?
+  cargas             Carga[]
+  notasParciales     NotaParcial[]     @relation("NotaEstudiante")
+  notasPuestas       NotaParcial[]     @relation("NotaProfesor")
+  recomendaciones    Recomendacion[]
+  mensajesEnviados   Mensaje[]         @relation("MensajeRemitente")
+  mensajesRecibidos  Mensaje[]         @relation("MensajeDestinatario")
 
   @@map("usuario")
 }
@@ -275,17 +284,6 @@ model ProgresoEtapa {
   @@map("progreso_etapa")
 }
 
-model ProgresoArmado {
-  estudianteId  String     @map("estudiante_id") @db.Uuid
-  versionKitId  String     @map("version_kit_id") @db.Uuid
-  pasos         Int
-  actualizadoAt DateTime   @updatedAt @map("actualizado_at") @db.Timestamptz
-  estudiante    Usuario    @relation(fields: [estudianteId], references: [id], onDelete: Cascade)
-  versionKit    VersionKit @relation(fields: [versionKitId], references: [id])
-
-  @@id([estudianteId, versionKitId])
-  @@map("progreso_armado")
-}
 
 model Proyecto {
   id           String            @id @default(uuid()) @db.Uuid
@@ -331,13 +329,18 @@ model Evaluacion {
 /// Lo llena un trigger de la base de datos cada vez que cambia una nota.
 model HistorialNota {
   id           String     @id @default(uuid()) @db.Uuid
-  evaluacionId String     @map("evaluacion_id") @db.Uuid
-  profesorId   String     @map("profesor_id") @db.Uuid
-  notaAnterior Decimal?   @map("nota_anterior") @db.Decimal(2, 1)
-  nota         Decimal?   @db.Decimal(2, 1)
-  fecha        DateTime   @default(now()) @db.Timestamptz
-  evaluacion   Evaluacion @relation(fields: [evaluacionId], references: [id], onDelete: Cascade)
-  profesor     Usuario    @relation(fields: [profesorId], references: [id])
+  /// Una fila viene de una revisión de Robótica (evaluacion) o de una actividad evaluativa (item), nunca de las dos.
+  evaluacionId String?         @map("evaluacion_id") @db.Uuid
+  itemId       String?         @map("item_id") @db.Uuid
+  estudianteId String?         @map("estudiante_id") @db.Uuid
+  profesorId   String          @map("profesor_id") @db.Uuid
+  notaAnterior Decimal?        @map("nota_anterior") @db.Decimal(2, 1)
+  nota         Decimal?        @db.Decimal(2, 1)
+  fecha        DateTime        @default(now()) @db.Timestamptz
+  evaluacion   Evaluacion?     @relation(fields: [evaluacionId], references: [id], onDelete: Cascade)
+  item         ItemEvaluacion? @relation(fields: [itemId], references: [id], onDelete: Cascade)
+  estudiante   Usuario?        @relation("HistorialEstudiante", fields: [estudianteId], references: [id], onDelete: Cascade)
+  profesor     Usuario         @relation(fields: [profesorId], references: [id])
 
   @@index([evaluacionId])
   @@index([fecha])
@@ -421,4 +424,180 @@ model EventoAuditoria {
 
   @@index([entidad, entidadId])
   @@map("evento_auditoria")
+}
+
+model ProgresoArmado {
+  estudianteId  String     @map("estudiante_id") @db.Uuid
+  versionKitId  String     @map("version_kit_id") @db.Uuid
+  pasos         Int
+  actualizadoAt DateTime   @updatedAt @map("actualizado_at") @db.Timestamptz
+  estudiante    Usuario    @relation(fields: [estudianteId], references: [id], onDelete: Cascade)
+  versionKit    VersionKit @relation(fields: [versionKitId], references: [id])
+
+  @@id([estudianteId, versionKitId])
+  @@map("progreso_armado")
+}
+
+// ---------- Fase 2: académico ----------
+
+model Asignatura {
+  id     String  @id @default(uuid()) @db.Uuid
+  nombre String  @unique @db.VarChar(80)
+  area   String? @db.VarChar(80)
+  cargas Carga[]
+
+  @@map("asignatura")
+}
+
+model Periodo {
+  id              String          @id @default(uuid()) @db.Uuid
+  anio            Int
+  numero          Int
+  nombre          String          @db.VarChar(40)
+  inicio          DateTime        @db.Date
+  fin             DateTime        @db.Date
+  cerrado         Boolean         @default(false)
+  items           ItemEvaluacion[]
+  logros          Logro[]
+  recomendaciones Recomendacion[]
+  plan            PlanActividad[]
+
+  @@unique([anio, numero])
+  @@map("periodo")
+}
+
+model Curso {
+  id         String      @id @default(uuid()) @db.Uuid
+  nombre     String      @unique @db.VarChar(40)
+  directorId String?     @map("director_id") @db.Uuid
+  director   Usuario?    @relation(fields: [directorId], references: [id], onDelete: SetNull)
+  matriculas Matricula[]
+  cargas     Carga[]
+
+  @@map("curso")
+}
+
+model Matricula {
+  estudianteId String  @id @map("estudiante_id") @db.Uuid
+  cursoId      String  @map("curso_id") @db.Uuid
+  estudiante   Usuario @relation(fields: [estudianteId], references: [id], onDelete: Cascade)
+  curso        Curso   @relation(fields: [cursoId], references: [id], onDelete: Cascade)
+
+  @@index([cursoId])
+  @@map("matricula")
+}
+
+/// Carga académica: quién dicta qué asignatura en qué curso.
+model Carga {
+  id              String           @id @default(uuid()) @db.Uuid
+  cursoId         String           @map("curso_id") @db.Uuid
+  asignaturaId    String           @map("asignatura_id") @db.Uuid
+  docenteId       String           @map("docente_id") @db.Uuid
+  intensidad      Int
+  curso           Curso            @relation(fields: [cursoId], references: [id], onDelete: Cascade)
+  asignatura      Asignatura       @relation(fields: [asignaturaId], references: [id])
+  docente         Usuario          @relation(fields: [docenteId], references: [id])
+  items           ItemEvaluacion[]
+  logros          Logro[]
+  recomendaciones Recomendacion[]
+  plan            PlanActividad[]
+
+  @@unique([cursoId, asignaturaId])
+  @@index([docenteId])
+  @@map("carga")
+}
+
+model ItemEvaluacion {
+  id        String          @id @default(uuid()) @db.Uuid
+  cargaId   String          @map("carga_id") @db.Uuid
+  periodoId String          @map("periodo_id") @db.Uuid
+  nombre    String          @db.VarChar(80)
+  peso      Int
+  fecha     DateTime?       @db.Date
+  orden     Int             @default(0)
+  carga     Carga           @relation(fields: [cargaId], references: [id], onDelete: Cascade)
+  periodo   Periodo         @relation(fields: [periodoId], references: [id], onDelete: Cascade)
+  notas     NotaParcial[]
+  historial HistorialNota[]
+
+  @@index([cargaId, periodoId])
+  @@map("item_evaluacion")
+}
+
+model NotaParcial {
+  itemId       String         @map("item_id") @db.Uuid
+  estudianteId String         @map("estudiante_id") @db.Uuid
+  valor        Decimal        @db.Decimal(2, 1)
+  profesorId   String         @map("profesor_id") @db.Uuid
+  fecha        DateTime       @default(now()) @db.Timestamptz
+  item         ItemEvaluacion @relation(fields: [itemId], references: [id], onDelete: Cascade)
+  estudiante   Usuario        @relation("NotaEstudiante", fields: [estudianteId], references: [id], onDelete: Cascade)
+  profesor     Usuario        @relation("NotaProfesor", fields: [profesorId], references: [id])
+
+  @@id([itemId, estudianteId])
+  @@index([estudianteId])
+  @@map("nota_parcial")
+}
+
+model Logro {
+  id          String  @id @default(uuid()) @db.Uuid
+  cargaId     String  @map("carga_id") @db.Uuid
+  periodoId   String  @map("periodo_id") @db.Uuid
+  orden       Int     @default(0)
+  descripcion String  @db.VarChar(400)
+  carga       Carga   @relation(fields: [cargaId], references: [id], onDelete: Cascade)
+  periodo     Periodo @relation(fields: [periodoId], references: [id], onDelete: Cascade)
+
+  @@index([cargaId, periodoId])
+  @@map("logro")
+}
+
+model Recomendacion {
+  cargaId      String   @map("carga_id") @db.Uuid
+  periodoId    String   @map("periodo_id") @db.Uuid
+  estudianteId String   @map("estudiante_id") @db.Uuid
+  /// parcial | boletin
+  tipo         String   @db.VarChar(10)
+  texto        String   @db.VarChar(600)
+  fecha        DateTime @default(now()) @db.Timestamptz
+  carga        Carga    @relation(fields: [cargaId], references: [id], onDelete: Cascade)
+  periodo      Periodo  @relation(fields: [periodoId], references: [id], onDelete: Cascade)
+  estudiante   Usuario  @relation(fields: [estudianteId], references: [id], onDelete: Cascade)
+
+  @@id([cargaId, periodoId, estudianteId, tipo])
+  @@map("recomendacion")
+}
+
+model PlanActividad {
+  id        String  @id @default(uuid()) @db.Uuid
+  cargaId   String  @map("carga_id") @db.Uuid
+  periodoId String  @map("periodo_id") @db.Uuid
+  orden     Int     @default(0)
+  semanas   String  @db.VarChar(40)
+  actividad String  @db.VarChar(200)
+  carga     Carga   @relation(fields: [cargaId], references: [id], onDelete: Cascade)
+  periodo   Periodo @relation(fields: [periodoId], references: [id], onDelete: Cascade)
+
+  @@index([cargaId, periodoId])
+  @@map("plan_actividad")
+}
+
+/// Mensaje entre dos personas; la API decide quién puede escribir a quién según el rol.
+model Mensaje {
+  id             String    @id @default(uuid()) @db.Uuid
+  remitenteId    String    @map("remitente_id") @db.Uuid
+  destinatarioId String    @map("destinatario_id") @db.Uuid
+  respuestaAId   String?   @map("respuesta_a_id") @db.Uuid
+  asunto         String    @db.VarChar(120)
+  cuerpo         String    @db.VarChar(4000)
+  leidoAt        DateTime? @map("leido_at") @db.Timestamptz
+  createdAt      DateTime  @default(now()) @map("created_at") @db.Timestamptz
+  remitente      Usuario   @relation("MensajeRemitente", fields: [remitenteId], references: [id], onDelete: Cascade)
+  destinatario   Usuario   @relation("MensajeDestinatario", fields: [destinatarioId], references: [id], onDelete: Cascade)
+  respuestaA     Mensaje?  @relation("Hilo", fields: [respuestaAId], references: [id], onDelete: SetNull)
+  respuestas     Mensaje[] @relation("Hilo")
+
+  @@index([destinatarioId, createdAt(sort: Desc)], map: "mensaje_destinatario_idx")
+  @@index([remitenteId, createdAt(sort: Desc)], map: "mensaje_remitente_idx")
+  @@map("mensaje")
 }

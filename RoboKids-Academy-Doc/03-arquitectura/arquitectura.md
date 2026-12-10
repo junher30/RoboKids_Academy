@@ -81,7 +81,7 @@ La atribución de RF es un **mapa arquitectónico**, no altera la fuente canóni
 
 Next.js, NestJS, Prisma y PostgreSQL están aprobados en [ADR-005](adr/ADR-005-stack-mvp.md). El resto sigue propuesto.
 
-La web usa además Blockly (bloques) y Three.js (armado 3D). Los bloques se interpretan en el navegador, sin generar ni evaluar código; por eso no requieren el `runner`. Python sigue pendiente de [ADR-002](adr/ADR-002-ejecucion-aislada.md). El armado 3D es un visor guiado sin física: no es la simulación tridimensional avanzada excluida del alcance.
+La web usa además Blockly (bloques) y Three.js (armado 3D de los kits y Taller 3D). Los bloques se interpretan en el navegador, sin generar ni evaluar código; por eso no requieren el `runner`. Python sigue pendiente de [ADR-002](adr/ADR-002-ejecucion-aislada.md). El armado 3D es un visor guiado sin física, y el Taller 3D un editor de figuras con formas básicas, sin física ni operaciones booleanas: no es la simulación tridimensional avanzada excluida del alcance.
 
 | Capa | Tecnología candidata | Versión |
 |---|---|---|

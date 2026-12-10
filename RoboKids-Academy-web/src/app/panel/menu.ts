@@ -3,8 +3,8 @@ import type { Account } from '@/api'
 
 export type MenuItem = { href: string; label: string; icon?: IconName }
 
-/** Apartados de IA y Mecatrónica según los permisos de la cuenta. */
-export function iaItems(account: Account): MenuItem[] {
+/** Apartados de Robótica según los permisos de la cuenta. Las notas y los logros viven en la plataforma escolar. */
+export function roboticaItems(account: Account): MenuItem[] {
   const student = account.permisos.includes('aprendizaje.participar')
   return [
     { href: '/panel/kits', label: 'Kits', icon: 'kits' },
@@ -12,11 +12,9 @@ export function iaItems(account: Account): MenuItem[] {
     ...(account.permisos.includes('horarios.ver') && !account.permisos.includes('usuarios.ver') ? [{ href: '/panel/horarios', label: 'Horarios', icon: 'horario' as const }] : []),
     ...(student ? [
       { href: '/panel/programar', label: 'Bloques', icon: 'programar' as const }, { href: '/panel/python', label: 'Python', icon: 'python' as const },
+      { href: '/panel/taller-3d', label: 'Taller 3D', icon: 'cubo' as const },
       { href: '/panel/actividades', label: 'Actividades', icon: 'actividades' as const },
     ] : []),
-    // Notas: el estudiante ve las suyas; el profesor, la planilla de sus grupos.
-    ...(student || account.permisos.includes('grupos.administrar') ? [{ href: '/panel/notas', label: 'Notas', icon: 'nota' as const }] : []),
-    ...(student ? [{ href: '/panel/logros', label: 'Logros', icon: 'logros' as const }] : []),
   ]
 }
 
@@ -26,13 +24,14 @@ export function adminItems(account: Account): MenuItem[] {
   return [
     ...(has('usuarios.ver') ? [{ href: '/panel/admin/cuentas', label: 'Cuentas y permisos', icon: 'usuarios' as const }] : []),
     ...(has('usuarios.ver') && (has('horarios.proponer') || has('horarios.autorizar')) ? [{ href: '/panel/horarios', label: 'Horarios', icon: 'horario' as const }] : []),
+    ...(has('academico.administrar') ? [{ href: '/panel/admin/academico', label: 'Estructura académica', icon: 'plan' as const }] : []),
     ...(has('historial.ver') ? [{ href: '/panel/admin/historial', label: 'Historial', icon: 'historial' as const }] : []),
   ]
 }
 
 export type SchoolItem = { slug: string; label: string; icon: IconName; text: string }
 
-// Apartados de la plataforma escolar, por categoría. Aún no están conectados en esta versión.
+// Apartados de la plataforma escolar, por categoría. Académico (fase 2) ya usa datos reales; los demás grupos llegan en las fases 3 a 6.
 export const schoolGroups: { title: string; items: SchoolItem[] }[] = [
   { title: 'Académico', items: [
     { slug: 'logros', label: 'Logros', icon: 'logros', text: 'Los logros de cada asignatura en el periodo.' },
@@ -45,7 +44,7 @@ export const schoolGroups: { title: string; items: SchoolItem[] }[] = [
   { title: 'Comunicación', items: [
     { slug: 'panel-de-control', label: 'Panel de Control', icon: 'tablero', text: 'Un resumen de todo lo pendiente en un solo lugar.' },
     { slug: 'agenda-virtual', label: 'Agenda virtual', icon: 'agenda', text: 'Las tareas y compromisos anotados día a día.' },
-    { slug: 'bandeja-de-entrada', label: 'Bandeja de Entrada', icon: 'bandeja', text: 'Los mensajes de docentes y del colegio.' },
+    { slug: 'bandeja-de-entrada', label: 'Bandeja de Entrada', icon: 'bandeja', text: 'Mensajes entre estudiantes, docentes y la administración.' },
     { slug: 'enviar-tareas', label: 'Enviar Tareas', icon: 'enviar', text: 'Para entregar las tareas sin salir de la plataforma.' },
     { slug: 'control-lectura-tareas', label: 'Control lectura tareas', icon: 'lectura', text: 'Quién ya leyó cada tarea enviada.' },
     { slug: 'circulares', label: 'Circulares', icon: 'circular', text: 'Los comunicados oficiales del colegio.' },

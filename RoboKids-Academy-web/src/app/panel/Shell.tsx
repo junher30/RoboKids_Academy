@@ -10,7 +10,7 @@ import { Logo } from '@/components/Logo'
 import { useApi } from '@/useApi'
 import { AccountContext } from './account'
 import { isDemo } from './escolar/simulacion'
-import { adminItems, iaItems, schoolGroups } from './menu'
+import { adminItems, roboticaItems, schoolGroups } from './menu'
 
 const pill = 'press relative flex min-h-11 w-full items-center gap-3 rounded-xl px-3 py-2 text-left font-semibold'
 const idle = 'text-blanco/85 hover:bg-blanco/10 hover:text-blanco'
@@ -33,14 +33,15 @@ function Group({ label, icon, badge, open, onToggle, children }: { label: string
 
 /** Menú lateral en el azul de marca, con el apartado activo en amarillo. */
 function Menu({ account, path, onNavigate }: { account: Account; path: string; onNavigate: () => void }) {
-  const ia = iaItems(account)
+  const robotica = roboticaItems(account)
   const admin = adminItems(account)
   const [adminOpen, setAdminOpen] = useState(true)
   const inSchool = path.startsWith('/panel/escolar')
-  const [iaOpen, setIaOpen] = useState(true)
+  const [roboticaOpen, setRoboticaOpen] = useState(true)
   // En las cuentas de demostración la plataforma escolar tiene datos simulados: se muestra abierta.
   const [schoolOpen, setSchoolOpen] = useState(inSchool || isDemo(account.email))
-  const active = (href: string) => href === '/panel' ? path === href : path.startsWith(href)
+  // Activo si es la página o una subpágina; «/escolar/notas» no marca «/escolar/notas-parciales».
+  const active = (href: string) => href === '/panel' ? path === href : path === href || path.startsWith(href + '/')
   const nav = useRef<HTMLElement>(null)
   // Al abrir un apartado, el menú se desplaza hasta mostrarlo.
   useEffect(() => { nav.current?.querySelector('[aria-current="page"]')?.scrollIntoView({ block: 'nearest' }) }, [path])
@@ -57,8 +58,8 @@ function Menu({ account, path, onNavigate }: { account: Account; path: string; o
       {admin.length > 0 && <Group label="Administración" icon="escudo" open={adminOpen} onToggle={() => setAdminOpen(!adminOpen)}>
         {admin.map(i => item(i.href, i.label, i.icon))}
       </Group>}
-      <Group label="IA y Mecatrónica" icon="ia" open={iaOpen} onToggle={() => setIaOpen(!iaOpen)}>
-        {ia.map(i => item(i.href, i.label, i.icon))}
+      <Group label="Robótica" icon="robotica" open={roboticaOpen} onToggle={() => setRoboticaOpen(!roboticaOpen)}>
+        {robotica.map(i => item(i.href, i.label, i.icon))}
       </Group>
       <Group label="Plataforma escolar" icon="escuela" open={schoolOpen} onToggle={() => setSchoolOpen(!schoolOpen)}>
         {schoolGroups.map(g => <li key={g.title}>

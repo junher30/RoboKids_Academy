@@ -8,7 +8,7 @@ const paths = {
   python: 'm8 8-4 4 4 4m8-8 4 4-4 4m-2-10-4 12',
   video: 'M4 5h16v14H4Zm6 4v6l5-3Z',
   cubo: 'm12 3 8 4.500v9L12 21l-8-4.500v-9Zm0 9 8-4.500M12 12v9m0-9L4 7.500',
-  ia: 'M8 8h8v8H8Zm-3 1h3m-3 6h3m8-6h3m-3 6h3M9 5v3m6-3v3m-6 8v3m6-3v3M5 5h14v14H5Z',
+  robotica: 'M8 8h8v8H8Zm-3 1h3m-3 6h3m8-6h3m-3 6h3M9 5v3m6-3v3m-6 8v3m6-3v3M5 5h14v14H5Z',
   menu: 'M4 7h16M4 12h16M4 17h16',
   escuela: 'M3 10 12 5l9 5-9 5Zm4 2.5V17c3 2 7 2 10 0v-4.5M21 10v5',
   cerrar: 'm6 6 12 12M18 6 6 18',

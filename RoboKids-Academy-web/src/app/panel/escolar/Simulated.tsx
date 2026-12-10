@@ -1,15 +1,20 @@
 'use client'
 
 import Link from 'next/link'
-import { useEffect, useState, type FormEvent, type ReactNode } from 'react'
+import { createContext, useContext, useEffect, useState, type FormEvent, type ReactNode } from 'react'
+import { api } from '@/api'
 import { GradeChip, formatGrade, performance } from '@/components/Grade'
 import { Icon } from '@/components/Icon'
+import { Load } from '@/components/Load'
+import { Logo } from '@/components/Logo'
+import { useApi } from '@/useApi'
 import { useAccount } from '../account'
+import { actual, delAnio, promedio, type MiAcademico, type DelEstudiante, type Docencia, type ResumenCurso } from './academico/datos'
 import {
-  ACHIEVEMENTS, AGENDA, BLOCKS, CIRCULARS, CLASS, DAYS, ELECTIONS, EXTRA, GROUPS, OFFICE_HOURS, P2_ITEMS, PLAN, SCHEDULE, STUDENT_MESSAGES, SUBJECTS,
-  TASKS, TEACHER, TEACHER_MESSAGES, TEACHER_SCHEDULE, TODAY, absences, avg, date, delivered, fallas, grades, isDemo, readers, recommendation, subject,
-  type Message,
+  AGENDA, BLOCKS, CIRCULARS, CLASS, DAYS, ELECTIONS, EXTRA, GROUPS, OFFICE_HOURS, SCHEDULE, SUBJECTS,
+  TASKS, TEACHER, TEACHER_SCHEDULE, TODAY, absences, date, delivered, fallas, isDemo, readers, subject,
 } from './simulacion'
+import { useSinLeer } from './Mensajes'
 
 const box = 'rounded-3xl bg-blanco p-6 shadow-[0_18px_40px_-24px_rgb(63_81_181/.5)]'
 const th = 'px-3 py-3 text-left text-sm font-bold'
@@ -41,9 +46,69 @@ export function SchoolModule({ slug, fallback }: { slug: string; fallback: React
     <p className="mt-3 inline-flex items-center gap-2 rounded-full bg-amarillo/60 px-3 py-1 text-sm font-bold text-azul print:hidden">
       <Icon name="alerta" className="size-4" /> Datos simulados · Fecha de referencia: {date(TODAY, { day: 'numeric', month: 'long', year: 'numeric' })}
     </p>
-    <div className="mt-6">{View ? <View who={account.nombre} /> : fallback}</div>
+    <div className="mt-6">{View ? <NotasDeLaBase teacher={teacher}><View who={account.nombre} /></NotasDeLaBase> : fallback}</div>
   </>
 }
+
+// ——— Notas reales para las vistas que aún no tienen módulo propio (fases 3 a 6) ———
+// El panel de control, los boletines y los reportes siguen simulados, pero sus notas, logros y
+// recomendaciones salen de la base: los mismos datos que ve el módulo Académico.
+
+type Grades = {
+  subject: { id: string; nombre: string; docente: string; ih: number }
+  /** Nota del primer periodo y del periodo en curso; nula si aún no hay calificaciones. */
+  p1: number | null; p2: number | null
+  items: (number | null)[]
+  logros: [string | undefined, string | undefined]
+  recs: [string | null, string | null]
+}
+const GradesContext = createContext<(who: string) => Grades[]>(() => [])
+const useGrades = () => useContext(GradesContext)
+
+function adaptar(periodos: MiAcademico['periodos'], asignaturas: { asignatura: string; docente: string; intensidad: number; cargaId: string; logros: Record<string, string[]> }[], de: (i: number) => DelEstudiante | undefined) {
+  const lista = delAnio(periodos)
+  const [primero] = lista
+  const hoy = actual(periodos)
+  return asignaturas.map((a, i): Grades => {
+    const datos = de(i)?.periodos ?? {}
+    const p = (id?: string) => (id ? datos[id] : undefined)
+    return {
+      // Las fallas simuladas usan el código de la asignatura; si no coincide, se usa la carga.
+      subject: { id: SUBJECTS.find(s => s.nombre === a.asignatura)?.id ?? a.cargaId, nombre: a.asignatura, docente: a.docente, ih: a.intensidad },
+      p1: p(primero?.id)?.nota ?? null, p2: p(hoy?.id)?.nota ?? null,
+      items: p(hoy?.id)?.items.map(x => x.valor) ?? [],
+      logros: [a.logros[primero?.id ?? '']?.[0], a.logros[hoy?.id ?? '']?.[0]],
+      recs: [p(primero?.id)?.recomendaciones.boletin ?? null, p(hoy?.id)?.recomendaciones.parcial ?? null],
+    }
+  })
+}
+
+/** Carga las notas de la base: las propias del estudiante o las del curso que dirige el docente. */
+function NotasDeLaBase({ teacher, children }: { teacher: boolean; children: ReactNode }) {
+  const [datos, setDatos] = useState<{ fn: (who: string) => Grades[] }>()
+  const [error, setError] = useState('')
+  const [intento, setIntento] = useState(0)
+  useEffect(() => {
+    let vivo = true
+    ;(async () => {
+      if (!teacher) {
+        const me = await api<MiAcademico>('/academic/me')
+        const propias = adaptar(me.periodos, me.asignaturas, i => me.asignaturas[i])
+        return () => propias
+      }
+      const docencia = await api<Docencia>('/academic/teaching')
+      const curso = docencia.dirige[0]
+      if (!curso) return () => []
+      const r = await api<ResumenCurso>(`/academic/courses/${curso.id}/summary`)
+      const cache = new Map<string, Grades[]>()
+      return (who: string) => cache.get(who) ?? cache.set(who, adaptar(r.periodos, r.asignaturas, i => r.asignaturas[i]!.estudiantes.find(e => e.estudiante === who))).get(who)!
+    })().then(fn => { if (vivo) setDatos({ fn }) }, () => { if (vivo) setError('No se pudieron cargar las notas.') })
+    return () => { vivo = false }
+  }, [teacher, intento])
+  if (!datos) return <Load error={error} retry={() => { setError(''); setIntento(n => n + 1) }} />
+  return <GradesContext.Provider value={datos.fn}>{children}</GradesContext.Provider>
+}
+const Nota = ({ nota, className }: { nota: number | null; className?: string }) => nota === null ? <span className="font-bold">—</span> : <GradeChip nota={nota} className={className} />
 
 type View = (props: { who: string }) => ReactNode
 
@@ -77,67 +142,16 @@ function Bars({ rows }: { rows: { label: string; values: (number | null)[] }[] }
 }
 const Legend = ({ items }: { items: string[] }) => <p className="mb-4 flex flex-wrap gap-4 text-sm font-semibold">{items.map((t, i) => <span key={t} className="flex items-center gap-2"><span className={`size-3 rounded-full ${['bg-azul', 'bg-amarillo'][i]}`} />{t}</span>)}</p>
 
-// ——— Académico ———
-
-const Logros: View = ({ who }) => {
-  const list = grades(who)
-  return <div className="grid gap-4 md:grid-cols-2">{list.map(g => <section key={g.subject.id} className={box}>
-    <h2 className="text-lg font-extrabold text-azul">{g.subject.nombre}</h2>
-    <p className="text-sm text-carbon/75">{g.subject.docente}</p>
-    <ul className="mt-3 grid gap-3">
-      <li><p className="text-sm font-bold text-purpura">Primer periodo · {performance(g.p1)}</p><p>{ACHIEVEMENTS[g.subject.id][0]}</p></li>
-      <li><p className="text-sm font-bold text-purpura">Segundo periodo · en curso ({performance(g.p2).toLowerCase()})</p><p>{ACHIEVEMENTS[g.subject.id][1]}</p></li>
-    </ul>
-  </section>)}</div>
-}
-
-const Notas: View = ({ who }) => {
-  const list = grades(who)
-  const p1 = avg(list.map(g => g.p1))!, p2 = avg(list.map(g => g.p2))!
-  return <>
-    <Stats items={[['Promedio primer periodo', formatGrade(p1), performance(p1)], ['Promedio segundo periodo', formatGrade(p2), 'Parcial, falta la evaluación final'], ['Asignaturas', String(list.length)], ['Con desempeño bajo', String(list.filter(g => g.p2 < 3).length)]]} />
-    <div className="mt-6"><Table caption="Notas por asignatura" head={['Asignatura', 'Docente', 'Periodo 1', 'Periodo 2 (parcial)', 'Acumulado']}>
-      {list.map(g => <tr key={g.subject.id}>
-        <th scope="row" className={td + ' text-left font-semibold'}>{g.subject.nombre}</th>
-        <td className={td + ' text-sm'}>{g.subject.docente}</td>
-        <td className={td}><GradeChip nota={g.p1} /></td>
-        <td className={td}><GradeChip nota={g.p2} /></td>
-        <td className={td}><GradeChip nota={avg([g.p1, g.p2])!} /></td>
-      </tr>)}
-    </Table></div>
-    <p className="mt-4 text-sm">Las notas de las actividades de los kits están en <Link href="/panel/notas" className="font-bold text-azul underline">IA y Mecatrónica → Notas</Link>.</p>
-  </>
-}
-
-const NotasParciales: View = ({ who }) => <div className="grid gap-4 md:grid-cols-2">{grades(who).map(g => <section key={g.subject.id} className={box}>
-  <div className="flex items-center justify-between gap-3"><h2 className="text-lg font-extrabold text-azul">{g.subject.nombre}</h2><GradeChip nota={g.p2} className="mr-0" /></div>
-  <ul className="mt-3 divide-y-2 divide-cielo">{P2_ITEMS.map((item, i) => <li key={item} className="flex items-center justify-between py-2">
-    <span>{item}</span>{g.items[i] === null ? <span className={pill('info')}>15 al 18 de junio</span> : <GradeChip nota={g.items[i]!} className="mr-0" />}
-  </li>)}</ul>
-</section>)}</div>
-
-const Recomendaciones = (period: 1 | 2): View => function Recs({ who }) {
-  return <ul className="grid gap-4 md:grid-cols-2">{grades(who).map(g => {
-    const nota = period === 1 ? g.p1 : g.p2
-    return <li key={g.subject.id} className={box}>
-      <div className="flex items-center justify-between gap-3"><h2 className="text-lg font-extrabold text-azul">{g.subject.nombre}</h2><GradeChip nota={nota} className="mr-0" /></div>
-      <p className="mt-2">{recommendation(who, g.subject.id, nota, period)}</p>
-      <p className="mt-2 text-sm text-carbon/75">{g.subject.docente}</p>
-    </li>
-  })}</ul>
-}
-
 // ——— Comunicación ———
 
 const PanelControl: View = ({ who }) => {
-  const account = useAccount()
-  const [read] = useStored<string[]>(account.email + ':leidos', [])
-  const list = grades(who)
+  const unread = useSinLeer()
+  const list = useGrades()(who)
+  const p2 = promedio(list.map(g => g.p2))
   const total = Object.values(fallas(who)).reduce((n, [a, b]) => n + a + b, 0)
-  const unread = STUDENT_MESSAGES.filter(m => !read.includes(m.id)).length
   const due = TASKS.filter(t => t.entrega >= TODAY)
   return <>
-    <Stats items={[['Promedio del periodo', formatGrade(avg(list.map(g => g.p2))!), 'Segundo periodo, parcial'], ['Fallas en el año', String(total)], ['Mensajes sin leer', String(unread)], ['Tareas por entregar', String(due.length)]]} />
+    <Stats items={[['Promedio del periodo', p2 === null ? '—' : formatGrade(p2), 'Periodo en curso'], ['Fallas en el año', String(total)], ['Mensajes sin leer', unread === null ? '—' : String(unread)], ['Tareas por entregar', String(due.length)]]} />
     <div className="mt-6 grid gap-6 lg:grid-cols-2">
       <section className={box}><h2 className="text-lg font-extrabold text-azul">Próximos compromisos</h2>
         <ul className="mt-3 divide-y-2 divide-cielo">{AGENDA.filter(a => a.fecha >= TODAY).slice(0, 5).map((a, i) => <li key={i} className="flex justify-between gap-3 py-2.5"><span><span className="font-semibold">{a.titulo}</span>{a.materia && <span className="block text-sm">{subject(a.materia)?.nombre}</span>}</span><span className="text-sm font-bold whitespace-nowrap text-purpura">{date(a.fecha)}</span></li>)}</ul>
@@ -159,38 +173,6 @@ const Agenda: View = () => <ol className="grid gap-3">{AGENDA.map((a, i) => {
     <span className={pill(a.tipo === 'Evaluación' ? 'ok' : 'info')}>{today ? 'Hoy' : a.tipo}</span>
   </li>
 })}</ol>
-
-function Inbox({ messages }: { messages: Message[] }) {
-  const account = useAccount()
-  const [read, setRead] = useStored<string[]>(account.email + ':leidos', [])
-  const [replies, setReplies] = useStored<Record<string, string>>(account.email + ':respuestas', {})
-  const [open, setOpen] = useState<string | null>(null)
-  const current = messages.find(m => m.id === open)
-  function choose(m: Message) {
-    setOpen(m.id)
-    if (!read.includes(m.id)) setRead([...read, m.id])
-  }
-  function reply(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault()
-    setReplies({ ...replies, [current!.id]: String(new FormData(event.currentTarget).get('respuesta')) })
-  }
-  return <div className="grid gap-6 lg:grid-cols-[22rem_1fr]">
-    <ul className={box + ' min-w-0 p-2'}>{messages.map(m => <li key={m.id}>
-      <button onClick={() => choose(m)} aria-current={m.id === open || undefined} className={`press w-full rounded-2xl p-3 text-left ${m.id === open ? 'bg-cielo' : 'hover:bg-cielo/60'}`}>
-        <span className="flex items-center justify-between gap-2"><span className={`truncate ${read.includes(m.id) ? 'font-semibold' : 'font-extrabold text-azul'}`}>{!read.includes(m.id) && <span className="mr-2 inline-block size-2.5 rounded-full bg-purpura" aria-label="Sin leer" />}{m.de}</span><span className="shrink-0 text-xs">{date(m.fecha)}</span></span>
-        <span className="block truncate text-sm">{m.asunto}</span>
-      </button>
-    </li>)}</ul>
-    <section className={box + ' min-w-0 break-words'} aria-live="polite">{current ? <>
-      <p className="text-sm font-bold text-purpura">{current.rol} · {date(current.fecha, { day: 'numeric', month: 'long' })}</p>
-      <h2 className="mt-1 text-2xl font-extrabold text-azul">{current.asunto}</h2>
-      <p className="font-semibold">De: {current.de}</p>
-      <p className="mt-4 text-lg leading-relaxed">{current.cuerpo}</p>
-      {replies[current.id] ? <p className="mt-6 rounded-2xl bg-cielo p-4"><strong>Tu respuesta (simulada):</strong> {replies[current.id]}</p>
-        : <form onSubmit={reply} className="mt-6 grid gap-3"><label className="font-semibold">Responder<textarea name="respuesta" required rows={3} maxLength={1000} className={input + ' py-2'} /></label><button className={btn + ' justify-self-start'}>Enviar respuesta</button></form>}
-    </> : <p className="text-lg">Elige un mensaje para leerlo. Tienes {messages.filter(m => !read.includes(m.id)).length} sin leer.</p>}</section>
-  </div>
-}
 
 function EnviarTareas({ who }: { who: string }) {
   const account = useAccount()
@@ -308,31 +290,30 @@ const Election = (key: string): View => function ElectionView() {
 // ——— Boletines y reportes ———
 
 function Report({ who, period }: { who: string; period: 1 | 2 }) {
-  const list = grades(who)
+  const list = useGrades()(who)
   const counts = fallas(who)
-  const nota = (g: (typeof list)[number]) => period === 1 ? g.p1 : g.p2
-  const general = avg(list.map(nota))!
+  const nota = (g: Grades) => period === 1 ? g.p1 : g.p2
+  const general = promedio(list.map(nota))
   return <article className={box + ' print:p-0 print:shadow-none'}>
     <header className="flex flex-wrap items-center gap-4 border-b-4 border-amarillo pb-4">
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src="/cea-escudo.png" alt="" className="h-16 w-auto" />
-      <div className="flex-1"><p className="text-xl font-extrabold text-azul">CEA School · Empresarial de los Andes</p>
+      <Logo view="azul" className="h-16 w-auto" />
+      <div className="flex-1"><p className="text-xl font-extrabold text-azul">RoboKids Academy</p>
         <p className="font-semibold">{period === 1 ? 'Boletín del primer periodo' : 'Informe parcial del segundo periodo'} · documento simulado</p></div>
       <button onClick={() => print()} className={btn + ' print:hidden'}><Icon name="imprimir" className="size-5" /> Imprimir</button>
     </header>
     <dl className="mt-4 grid gap-2 sm:grid-cols-3">
       <div><dt className="text-sm font-semibold">Estudiante</dt><dd className="font-bold">{who}</dd></div>
       <div><dt className="text-sm font-semibold">Grupo</dt><dd className="font-bold">3.° A · Director: {TEACHER}</dd></div>
-      <div><dt className="text-sm font-semibold">Promedio</dt><dd className="font-bold">{formatGrade(general)} · {performance(general)}</dd></div>
+      <div><dt className="text-sm font-semibold">Promedio</dt><dd className="font-bold">{general === null ? '—' : `${formatGrade(general)} · ${performance(general)}`}</dd></div>
     </dl>
     <div className="relative mt-5 overflow-x-auto print:overflow-visible"><table className="w-full min-w-[36rem] border-collapse text-left text-sm print:min-w-0">
       <thead><tr className="bg-azul text-blanco print:bg-transparent print:text-carbon"><th className={th}>Asignatura</th><th className={th}>IH</th><th className={th}>Fallas</th><th className={th}>Nota</th><th className={th}>Logro y recomendación</th></tr></thead>
       <tbody>{list.map(g => <tr key={g.subject.id} className="border-b-2 border-cielo align-top">
         <th scope="row" className={td + ' font-semibold'}>{g.subject.nombre}<span className="block text-xs font-normal">{g.subject.docente}</span></th>
         <td className={td}>{g.subject.ih}</td>
-        <td className={td}>{counts[g.subject.id][period - 1]}</td>
-        <td className={td}><span className="font-extrabold">{formatGrade(nota(g))}</span><span className="block text-xs">{performance(nota(g))}</span></td>
-        <td className={td}>{ACHIEVEMENTS[g.subject.id][period - 1]} <em>{recommendation(who, g.subject.id, nota(g), period)}</em>{period === 2 && <span className="block text-xs">Falta la evaluación final.</span>}</td>
+        <td className={td}>{counts[g.subject.id]?.[period - 1] ?? 0}</td>
+        <td className={td}>{nota(g) === null ? '—' : <><span className="font-extrabold">{formatGrade(nota(g)!)}</span><span className="block text-xs">{performance(nota(g)!)}</span></>}</td>
+        <td className={td}>{g.logros[period - 1]} <em>{g.recs[period - 1]}</em>{period === 2 && g.items.some(n => n === null) && <span className="block text-xs">Faltan actividades por calificar.</span>}</td>
       </tr>)}</tbody>
     </table></div>
   </article>
@@ -340,7 +321,7 @@ function Report({ who, period }: { who: string; period: 1 | 2 }) {
 const Printable = (period: 1 | 2): View => function PrintView({ who }) { return <Report who={who} period={period} /> }
 
 const Reportes: View = ({ who }) => {
-  const list = grades(who)
+  const list = useGrades()(who)
   return <section className={box}>
     <h2 className="text-lg font-extrabold text-azul">Comparación entre periodos</h2>
     <div className="mt-4"><Legend items={['Periodo 1', 'Periodo 2 (parcial)']} /><Bars rows={list.map(g => ({ label: g.subject.nombre, values: [g.p1, g.p2] }))} /></div>
@@ -348,38 +329,22 @@ const Reportes: View = ({ who }) => {
 }
 
 const ReportesParciales: View = ({ who }) => {
-  const list = grades(who).sort((a, b) => a.p2 - b.p2)
-  const risk = list.filter(g => g.p2 < 3.5)
+  const list = [...useGrades()(who)].sort((a, b) => (a.p2 ?? 5) - (b.p2 ?? 5))
+  const risk = list.filter(g => g.p2 !== null && g.p2 < 3.5)
   return <>
     <section className={box}>
       <h2 className="text-lg font-extrabold text-azul">{risk.length ? `Asignaturas por reforzar (${risk.length})` : 'Vas bien en todas las asignaturas'}</h2>
       <p className="mt-1">{risk.length ? 'Tienen un promedio parcial por debajo de 3,5. Aún queda la evaluación final para mejorar.' : 'Ninguna asignatura tiene promedio parcial por debajo de 3,5.'}</p>
-      {risk.length > 0 && <ul className="mt-3 grid gap-2">{risk.map(g => <li key={g.subject.id} className="flex justify-between gap-3"><span className="font-semibold">{g.subject.nombre}</span><GradeChip nota={g.p2} className="mr-0" /></li>)}</ul>}
+      {risk.length > 0 && <ul className="mt-3 grid gap-2">{risk.map(g => <li key={g.subject.id} className="flex justify-between gap-3"><span className="font-semibold">{g.subject.nombre}</span><Nota nota={g.p2} className="mr-0" /></li>)}</ul>}
     </section>
     <div className="mt-6"><Table caption="Avance del periodo" head={['Asignatura', 'Notas registradas', 'Promedio parcial', 'Desempeño']}>
-      {list.map(g => <tr key={g.subject.id}><th scope="row" className={td + ' text-left font-semibold'}>{g.subject.nombre}</th><td className={td}>{g.items.filter(n => n !== null).length} de {P2_ITEMS.length}</td><td className={td}><GradeChip nota={g.p2} /></td><td className={td}>{performance(g.p2)}</td></tr>)}
+      {list.map(g => <tr key={g.subject.id}><th scope="row" className={td + ' text-left font-semibold'}>{g.subject.nombre}</th><td className={td}>{g.items.filter(n => n !== null).length} de {g.items.length}</td><td className={td}><Nota nota={g.p2} /></td><td className={td}>{g.p2 === null ? '—' : performance(g.p2)}</td></tr>)}
     </Table></div>
   </>
 }
 
-function Plan({ initial = 'mat' }: { initial?: string }) {
-  const [current, setCurrent] = useState(initial)
-  return <>
-    <div role="tablist" aria-label="Asignaturas" className="flex flex-wrap gap-2">{SUBJECTS.map(s => <button key={s.id} role="tab" aria-selected={s.id === current} onClick={() => setCurrent(s.id)}
-      className={`press min-h-11 rounded-full px-4 text-sm font-bold ${s.id === current ? 'bg-azul text-blanco' : 'bg-blanco text-carbon hover:bg-amarillo'}`}>{s.nombre}</button>)}</div>
-    <ol className={box + ' mt-6 grid gap-4'}>{PLAN[current].map(([when, what], i) => <li key={i} className="flex gap-4">
-      <span className="grid size-10 shrink-0 place-items-center rounded-full bg-amarillo font-extrabold text-carbon">{i + 1}</span>
-      <span><span className="block text-sm font-bold text-purpura">{when}</span><span className="text-lg font-semibold">{what}</span></span>
-    </li>)}</ol>
-    <p className="mt-4 text-sm">Plan del segundo periodo (10 semanas).</p>
-  </>
-}
-
 const STUDENT_VIEWS: Record<string, View> = {
-  logros: Logros, notas: Notas, 'notas-parciales': NotasParciales,
-  'recomendaciones-boletin': Recomendaciones(1), 'recomendaciones-parciales': Recomendaciones(2),
-  'plan-actividad-academica': () => <Plan />,
-  'panel-de-control': PanelControl, 'agenda-virtual': Agenda, 'bandeja-de-entrada': () => <Inbox messages={STUDENT_MESSAGES} />,
+  'panel-de-control': PanelControl, 'agenda-virtual': Agenda,
   'enviar-tareas': EnviarTareas, 'control-lectura-tareas': ControlLectura, circulares: Circulares,
   fallas: Fallas, inasistencias: Inasistencias, 'horario-estudiante': Horario, 'horario-atencion': HorarioAtencion,
   personero: Election('personero'), procurador: Election('procurador'), contralor: Election('contralor'),
@@ -387,19 +352,6 @@ const STUDENT_VIEWS: Record<string, View> = {
 }
 
 // ——— Vistas del profesor: su asignatura en sus grupos y la dirección de grupo de 3.° A ———
-
-const TEC = 'tec'
-const tecGrades = (name: string) => grades(name).find(g => g.subject.id === TEC)!
-
-function GroupTabs({ children }: { children: (group: string, names: string[]) => ReactNode }) {
-  const names = Object.keys(GROUPS)
-  const [current, setCurrent] = useState(names[0])
-  return <>
-    <div role="tablist" aria-label="Grupos" className="mb-6 flex flex-wrap gap-2">{names.map(g => <button key={g} role="tab" aria-selected={g === current} onClick={() => setCurrent(g)}
-      className={`press min-h-11 rounded-full px-5 font-bold ${g === current ? 'bg-azul text-blanco' : 'bg-blanco text-carbon hover:bg-amarillo'}`}>{g}</button>)}</div>
-    {children(current, GROUPS[current])}
-  </>
-}
 
 function StudentPicker({ children }: { children: (who: string) => ReactNode }) {
   const [who, setWho] = useState(CLASS[0])
@@ -411,53 +363,20 @@ function StudentPicker({ children }: { children: (who: string) => ReactNode }) {
   </>
 }
 
-const TeacherNotas: View = () => <>
-  <GroupTabs>{(group, names) => {
-    const rows = names.map(n => ({ n, g: tecGrades(n) }))
-    return <>
-      <Stats items={[['Promedio periodo 1', formatGrade(avg(rows.map(r => r.g.p1))!)], ['Promedio periodo 2', formatGrade(avg(rows.map(r => r.g.p2))!), 'Parcial'], ['Estudiantes', String(names.length)], ['Por debajo de 3,5', String(rows.filter(r => r.g.p2 < 3.5).length)]]} />
-      <div className="mt-6"><Table caption={`Tecnología e Informática, ${group}`} head={['Estudiante', 'Periodo 1', 'Periodo 2 (parcial)', 'Acumulado', 'Desempeño']}>
-        {rows.map(({ n, g }) => <tr key={n}><th scope="row" className={td + ' text-left font-semibold'}>{n}</th><td className={td}><GradeChip nota={g.p1} /></td><td className={td}><GradeChip nota={g.p2} /></td><td className={td}><GradeChip nota={avg([g.p1, g.p2])!} /></td><td className={td}>{performance(avg([g.p1, g.p2])!)}</td></tr>)}
-      </Table></div>
-    </>
-  }}</GroupTabs>
-  <p className="mt-4 text-sm">Las notas de las actividades de los kits están en <Link href="/panel/notas" className="font-bold text-azul underline">IA y Mecatrónica → Notas</Link>.</p>
-</>
-
-const TeacherParciales: View = () => <GroupTabs>{(group, names) => <Table caption={`Notas parciales, ${group}`} head={['Estudiante', ...P2_ITEMS, 'Parcial']}>
-  {names.map(n => { const g = tecGrades(n); return <tr key={n}><th scope="row" className={td + ' text-left font-semibold'}>{n}</th>
-    {g.items.map((v, i) => <td key={i} className={td}>{v === null ? <span className="text-sm text-carbon/60">Pendiente</span> : <GradeChip nota={v} />}</td>)}<td className={td}><GradeChip nota={g.p2} /></td></tr> })}
-</Table>}</GroupTabs>
-
-const TeacherLogros: View = () => <GroupTabs>{(_, names) => <div className="grid gap-4 md:grid-cols-2">{([1, 2] as const).map(p => {
-  const levels = ['Superior', 'Alto', 'Básico', 'Bajo'].map(l => [l, names.filter(n => performance(p === 1 ? tecGrades(n).p1 : tecGrades(n).p2) === l).length] as const)
-  return <section key={p} className={box}>
-    <p className="text-sm font-bold text-purpura">{p === 1 ? 'Primer periodo' : 'Segundo periodo, en curso'}</p>
-    <h2 className="mt-1 text-lg font-extrabold text-azul">{ACHIEVEMENTS[TEC][p - 1]}</h2>
-    <ul className="mt-4 grid gap-2">{levels.map(([l, c]) => <li key={l} className="flex items-center gap-3"><span className="w-20 text-sm font-semibold">{l}</span><span className="h-3 flex-1 overflow-hidden rounded-full bg-cielo"><span className="block h-full rounded-full bg-azul" style={{ width: c / names.length * 100 + '%' }} /></span><span className="w-6 text-right font-bold tabular-nums">{c}</span></li>)}</ul>
-  </section>
-})}</div>}</GroupTabs>
-
-const TeacherRecs = (period: 1 | 2): View => function Recs() {
-  return <GroupTabs>{(_, names) => <ul className="grid gap-4 md:grid-cols-2">{names.map(n => {
-    const nota = period === 1 ? tecGrades(n).p1 : tecGrades(n).p2
-    return <li key={n} className={box}><div className="flex items-center justify-between gap-3"><h2 className="font-extrabold text-azul">{n}</h2><GradeChip nota={nota} className="mr-0" /></div><p className="mt-2">{recommendation(n, TEC, nota, period)}</p></li>
-  })}</ul>}</GroupTabs>
-}
-
 const TeacherPanel: View = () => {
-  const account = useAccount()
-  const [read] = useStored<string[]>(account.email + ':leidos', [])
+  const unread = useSinLeer()
+  const grades = useGrades()
   const all = Object.values(GROUPS).flat()
-  const risk = CLASS.filter(n => avg(grades(n).map(g => g.p2))! < 3.5)
+  const general = (n: string) => promedio(grades(n).map(g => g.p2))
+  const risk = CLASS.filter(n => (general(n) ?? 5) < 3.5)
   return <>
-    <Stats items={[['Grupos', String(Object.keys(GROUPS).length)], ['Estudiantes', String(all.length)], ['Mensajes sin leer', String(TEACHER_MESSAGES.filter(m => !read.includes(m.id)).length)], ['En riesgo en 3.° A', String(risk.length), 'Promedio general menor a 3,5']]} />
+    <Stats items={[['Grupos', String(Object.keys(GROUPS).length)], ['Estudiantes', String(all.length)], ['Mensajes sin leer', unread === null ? '—' : String(unread)], ['En riesgo en 3.° A', String(risk.length), 'Promedio general menor a 3,5']]} />
     <div className="mt-6 grid gap-6 lg:grid-cols-2">
       <section className={box}><h2 className="text-lg font-extrabold text-azul">Mis clases de la semana</h2>
         <ul className="mt-3 divide-y-2 divide-cielo">{TEACHER_SCHEDULE.map(([day, block, what, group]) => <li key={day + '-' + block} className="flex justify-between gap-3 py-2.5"><span><span className="font-semibold">{what}</span><span className="block text-sm">{group}</span></span><span className="text-sm font-bold text-purpura">{DAYS[day]}, {BLOCKS[block].split(' – ')[0]}</span></li>)}</ul>
       </section>
       <section className={box}><h2 className="text-lg font-extrabold text-azul">Estudiantes por acompañar en 3.° A</h2>
-        {risk.length === 0 ? <p className="mt-3">Nadie está por debajo de 3,5.</p> : <ul className="mt-3 divide-y-2 divide-cielo">{risk.map(n => <li key={n} className="flex justify-between gap-3 py-2.5"><span className="font-semibold">{n}</span><GradeChip nota={avg(grades(n).map(g => g.p2))!} className="mr-0" /></li>)}</ul>}
+        {risk.length === 0 ? <p className="mt-3">Nadie está por debajo de 3,5.</p> : <ul className="mt-3 divide-y-2 divide-cielo">{risk.map(n => <li key={n} className="flex justify-between gap-3 py-2.5"><span className="font-semibold">{n}</span><Nota nota={general(n)} className="mr-0" /></li>)}</ul>}
         <Link href="/panel/escolar/reportes-parciales" className="mt-2 inline-flex min-h-11 items-center font-bold text-azul underline">Ver el reporte parcial</Link>
       </section>
     </div>
@@ -473,7 +392,7 @@ function TeacherTareas() {
     setMine([{ titulo: f.titulo, grupo: f.grupo, entrega: f.entrega, detalle: f.detalle }, ...mine])
     event.currentTarget.reset()
   }
-  const sent = [...mine.map(t => ({ ...t, nueva: true })), ...TASKS.filter(t => t.materia === TEC).map(t => ({ titulo: t.titulo, grupo: 'Robótica 3.° A', entrega: date(t.entrega), detalle: t.detalle, nueva: false }))]
+  const sent = [...mine.map(t => ({ ...t, nueva: true })), ...TASKS.filter(t => t.materia === 'tec').map(t => ({ titulo: t.titulo, grupo: 'Robótica 3.° A', entrega: date(t.entrega), detalle: t.detalle, nueva: false }))]
   return <div className="grid gap-6 lg:grid-cols-[24rem_1fr]">
     <form onSubmit={submit} className={box + ' grid content-start gap-4'}>
       <h2 className="text-lg font-extrabold text-azul">Nueva tarea</h2>
@@ -536,23 +455,23 @@ const TeacherHorario: View = () => <Table caption="Mi horario" head={['Hora', ..
   </tr>)}
 </Table>
 
-const TeacherReportes: View = () => <section className={box}>
-  <h2 className="text-lg font-extrabold text-azul">Promedios de 3.° A por asignatura</h2>
-  <div className="mt-4"><Legend items={['Periodo 1', 'Periodo 2 (parcial)']} />
-    <Bars rows={SUBJECTS.map(s => ({ label: s.nombre, values: [avg(CLASS.map(n => grades(n).find(g => g.subject.id === s.id)!.p1)), avg(CLASS.map(n => grades(n).find(g => g.subject.id === s.id)!.p2))] }))} />
-  </div>
-</section>
+const TeacherReportes: View = () => {
+  const grades = useGrades()
+  const porAsignatura = grades(CLASS[0]).map((g, i) => ({ label: g.subject.nombre, values: [promedio(CLASS.map(n => grades(n)[i]?.p1)), promedio(CLASS.map(n => grades(n)[i]?.p2))] }))
+  return <section className={box}>
+    <h2 className="text-lg font-extrabold text-azul">Promedios de 3.° A por asignatura</h2>
+    <div className="mt-4"><Legend items={['Periodo 1', 'Periodo en curso']} /><Bars rows={porAsignatura} /></div>
+  </section>
+}
 
-const TeacherReportesParciales: View = () => <Table caption="Asignaturas por reforzar en 3.° A" head={['Estudiante', 'Promedio parcial', 'Asignaturas por debajo de 3,5']}>
-  {CLASS.map(n => { const list = grades(n); const low = list.filter(g => g.p2 < 3.5)
-    return <tr key={n}><th scope="row" className={td + ' text-left font-semibold'}>{n}</th><td className={td}><GradeChip nota={avg(list.map(g => g.p2))!} /></td>
+const TeacherReportesParciales: View = () => { const grades = useGrades(); return <Table caption="Asignaturas por reforzar en 3.° A" head={['Estudiante', 'Promedio parcial', 'Asignaturas por debajo de 3,5']}>
+  {CLASS.map(n => { const list = grades(n); const low = list.filter(g => g.p2 !== null && g.p2 < 3.5)
+    return <tr key={n}><th scope="row" className={td + ' text-left font-semibold'}>{n}</th><td className={td}><Nota nota={promedio(list.map(g => g.p2))} /></td>
       <td className={td + ' text-sm'}>{low.length ? low.map(g => g.subject.nombre).join(', ') : <span className={pill('ok')}>Ninguna</span>}</td></tr> })}
-</Table>
+</Table> }
 
 const TEACHER_VIEWS: Record<string, View> = {
-  logros: TeacherLogros, notas: TeacherNotas, 'notas-parciales': TeacherParciales,
-  'recomendaciones-boletin': TeacherRecs(1), 'recomendaciones-parciales': TeacherRecs(2), 'plan-actividad-academica': () => <Plan initial={TEC} />,
-  'panel-de-control': TeacherPanel, 'bandeja-de-entrada': () => <Inbox messages={TEACHER_MESSAGES} />,
+  'panel-de-control': TeacherPanel,
   'enviar-tareas': TeacherTareas, 'control-lectura-tareas': TeacherLectura,
   fallas: TeacherFallas, inasistencias: TeacherInasistencias, 'horario-estudiante': TeacherHorario,
   'imprimir-boletines': () => <StudentPicker>{who => <Report who={who} period={1} />}</StudentPicker>,

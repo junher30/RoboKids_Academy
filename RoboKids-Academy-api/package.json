@@ -13,6 +13,7 @@
     "db": "node scripts/dev-db.mjs",
     "migrate": "prisma migrate deploy",
     "seed": "node dist/src/seed.js",
+    "credentials": "node dist/src/credentials.js",
     "test": "npm run build && node scripts/test.mjs"
   },
   "dependencies": {

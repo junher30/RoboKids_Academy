@@ -128,3 +128,16 @@ test('Python conserva el texto y exige código fuente en cada versión', async (
   assert.equal((await call('ana', 'PUT', path + '/versions', { expectedVersion: 0, contenido: { codigo } })).status, 200)
   assert.deepEqual((await call('ana', 'GET', path)).data.contenido, { codigo })
 })
+
+test('Taller 3D: el modelo se guarda como proyecto y se rechazan piezas imposibles', async () => {
+  const project = await call('ana', 'POST', '/projects', { titulo: 'Mi castillo', tipo: 'modelo3d' })
+  assert.equal(project.status, 201)
+  const path = '/projects/' + project.data.id + '/versions'
+  const pieza = { id: 'a1', forma: 'caja', posicion: [0, 10, 0], rotacion: [0, 45, 0], tamano: [20, 20, 20], color: '#E53935', grupo: 'g1' }
+  for (const piezas of [[{ ...pieza, forma: 'dragon' }], [{ ...pieza, tamano: [0, 20, 20] }], [{ ...pieza, color: 'rojo' }], [{ ...pieza, posicion: [999, 0, 0] }], 'nada']) {
+    assert.equal((await call('ana', 'PUT', path, { expectedVersion: 0, contenido: { piezas } })).status, 400)
+  }
+  const contenido = { piezas: [pieza, { ...pieza, id: 'a2', forma: 'cono', grupo: 'g1' }] }
+  assert.equal((await call('ana', 'PUT', path, { expectedVersion: 0, contenido })).status, 200)
+  assert.deepEqual((await call('ana', 'GET', '/projects/' + project.data.id)).data.contenido, contenido)
+})

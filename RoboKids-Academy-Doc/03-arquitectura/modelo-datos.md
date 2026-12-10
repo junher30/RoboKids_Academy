@@ -103,6 +103,9 @@ Migraciones de `RoboKids-Academy-api`: `20261124000000_identity`, `2026112401000
 
 - `Progreso` se divide en `ProgresoEtapa` y `ProgresoArmado`.
 - `VersionKit.armado` guarda los pasos del modelo 3D como JSON.
+- Los modelos del Taller 3D se guardan como `Proyecto` de tipo `modelo3d`: piezas con forma, posición, giro, medidas (mm), color y grupo. La API valida formas, límites (±300 mm) y hasta 200 piezas.
+- Académico (fase 2): `asignatura`, `periodo` (cerrado congela sus datos), `curso` (con director), `matricula` (un curso por estudiante), `carga` (curso + asignatura + docente + intensidad), `item_evaluacion` (peso 1 a 100), `nota_parcial` (1,0 a 5,0), `logro`, `recomendacion` (parcial o boletín) y `plan_actividad`. La nota del periodo no se guarda: es el promedio ponderado de las actividades calificadas. `historial_nota` registra por disparador tanto las revisiones de Robótica como las notas parciales.
+- Mensajería: `mensaje` (remitente, destinatario, asunto, cuerpo, `respuesta_a_id` para el hilo y `leido_at`). Quién puede escribir a quién lo valida la API según el tipo de cuenta (estudiante, docente o administración): solo entre tipos distintos.
 - `Evidencia` todavía no existe: `Entrega.enlace` guarda el enlace.
 - `Adjudicacion` es única por regla y estudiante. Una actividad admite una meta; no se puede retirar una validación con meta alcanzada.
 - `Actividad.modalidad` solo admite `enlace`. Una versión de kit se asigna una vez por destinatario; el índice `asignacion_destinatario_key` se define en SQL porque Prisma no expresa `NULLS NOT DISTINCT`.

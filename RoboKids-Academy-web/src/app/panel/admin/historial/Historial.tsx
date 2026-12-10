@@ -17,6 +17,7 @@ const permissionLabels: Record<string, string> = {
   'metas.definir': 'definir metas', 'horarios.ver': 'ver horarios', 'horarios.proponer': 'proponer horarios', 'horarios.autorizar': 'autorizar horarios',
   'usuarios.ver': 'ver cuentas', 'usuarios.administrar': 'crear y editar cuentas', 'usuarios.silenciar': 'silenciar cuentas',
   'usuarios.suspender': 'suspender cuentas', 'permisos.otorgar': 'otorgar permisos', 'historial.ver': 'ver el historial',
+  'academico.consultar': 'consultar sus notas', 'academico.calificar': 'calificar en la plataforma escolar', 'academico.administrar': 'administrar la estructura académica',
 }
 const roleLabels: Record<string, string> = { estudiante: 'estudiante', profesor: 'docente', administrador: 'administrativo' }
 
@@ -40,6 +41,8 @@ function describe(e: Event) {
     'evaluacion:revisar': 'revisó una entrega',
     'meta:definir': 'definió una meta',
     'adjudicacion:otorgar': 'otorgó una insignia',
+    'periodo:cerrar': `cerró el ${(e.detalle ?? 'periodo').toLowerCase()}`,
+    'periodo:reabrir': `reabrió el ${(e.detalle ?? 'periodo').toLowerCase()}`,
   }
   return texts[key] ?? `${e.accion} (${e.entidad})`
 }

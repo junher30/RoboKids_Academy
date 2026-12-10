@@ -6,6 +6,20 @@ import type { Account } from '../identity/auth.service.js'
 
 const maxContent = 90_000
 
+// Taller 3D: hasta 200 piezas de formas conocidas, con medidas en milímetros dentro del plano.
+const shapes = ['caja', 'cilindro', 'esfera', 'cono', 'piramide', 'cuna', 'toro']
+const vector = (v: unknown, min: number, max: number) => Array.isArray(v) && v.length === 3
+  && v.every(n => typeof n === 'number' && Number.isFinite(n) && n >= min && n <= max)
+function validModel(contenido: object) {
+  const { piezas } = contenido as { piezas?: unknown }
+  return Array.isArray(piezas) && piezas.length <= 200 && piezas.every(p => {
+    const { id, forma, posicion, rotacion, tamano, color, grupo } = (p ?? {}) as Record<string, unknown>
+    return typeof id === 'string' && id.length <= 20 && shapes.includes(forma as string)
+      && vector(posicion, -300, 300) && vector(rotacion, -360, 360) && vector(tamano, 1, 300)
+      && typeof color === 'string' && /^#[0-9a-f]{6}$/i.test(color) && (grupo === null || (typeof grupo === 'string' && grupo.length <= 20))
+  })
+}
+
 @Controller('projects')
 @RequirePermission('aprendizaje.participar')
 export class ProjectsController {
@@ -22,7 +36,7 @@ export class ProjectsController {
   @Post()
   create(@Body() body: unknown, @CurrentAccount() account: Account) {
     const { titulo, tipo } = (body ?? {}) as Record<string, unknown>
-    if (tipo !== 'bloques' && tipo !== 'python') throw new BadRequestException('Tipo de proyecto no disponible.')
+    if (tipo !== 'bloques' && tipo !== 'python' && tipo !== 'modelo3d') throw new BadRequestException('Tipo de proyecto no disponible.')
     if (typeof titulo !== 'string' || !titulo.trim() || titulo.trim().length > 80) {
       throw new BadRequestException('Escribe un nombre de hasta 80 caracteres.')
     }
@@ -49,6 +63,7 @@ export class ProjectsController {
     if (project.tipo === 'python' && (!('codigo' in contenido) || typeof contenido.codigo !== 'string')) {
       throw new BadRequestException('El proyecto Python debe incluir su código fuente.')
     }
+    if (project.tipo === 'modelo3d' && !validModel(contenido)) throw new BadRequestException('El modelo 3D no es válido.')
     const conflict = new ConflictException('El proyecto cambió en otra ventana. Recarga para ver la última versión.')
     if ((project.versiones[0]?.version ?? 0) !== expectedVersion) throw conflict
     const version = (expectedVersion as number) + 1

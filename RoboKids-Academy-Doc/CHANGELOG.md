@@ -17,9 +17,15 @@
 - «Historial» para el superadministrador: cada cambio de nota (lo registra la base de datos) y cada acción de administración, con quién y cuándo. El de mensajes llega con la fase de comunicación.
 - «Cambiar Clave» funciona con datos reales para todas las cuentas y cierra las demás sesiones abiertas.
 - «Notas» en el menú de IA y Mecatrónica, y resumen de notas en el inicio del estudiante.
+- Taller 3D en Robótica, aparte del armado 3D de cada kit (que se conserva): construir figuras con formas básicas (caja, cilindro, esfera, cono, pirámide, cuña y aro) sobre un plano de 200 × 200 mm; mover, girar y escalar con manijas o con medidas exactas, agrupar y desagrupar, duplicar, color, deshacer y rehacer, atajos de teclado y descarga en STL. Cada modelo se guarda como proyecto con versiones.
+- Académico (fase 2) con datos reales para todas las cuentas: asignaturas, periodos (con cierre y reapertura), cursos con director, matrícula, carga académica, actividades evaluativas con peso, notas parciales, nota del periodo como promedio ponderado, logros, recomendaciones parciales y de boletín, y plan de actividades. El docente solo ve y califica las asignaturas que dicta, en los cursos donde las dicta; el director de curso consulta, sin editar, todas las asignaturas de su curso; el estudiante consulta todas las de su curso; la administración arma la estructura en «Estructura académica» y consulta todas las notas. El historial de notas incluye las notas parciales.
+- `npm run credentials`: claves aleatorias para las cuentas de administrador y superadministrador, guardadas solo como hash.
+- Mensajería real en «Bandeja de Entrada» para todas las cuentas: recibidos, enviados, mensajes sin leer, nuevo mensaje y respuesta en el mismo hilo. Regla de comunicación aplicada por la API: el estudiante escribe solo a docentes y administración; el docente, a administración y estudiantes; la administración, a docentes y estudiantes. No hay mensajes entre personas del mismo tipo de cuenta (el superadministrador cuenta como administración). Una cuenta silenciada lee pero no envía, y no se escribe a cuentas deshabilitadas. Las cuentas de demostración traen mensajes de ejemplo en la base.
 
 ### Cambiado
 
+- «IA y Mecatrónica» pasa a llamarse «Robótica» en menús, textos e identificadores. Notas y Logros salen de su menú: viven en la plataforma escolar (Académico → Notas y Logros), con las notas de los kits y las insignias. Los enlaces viejos `/panel/notas` y `/panel/logros` redirigen allí.
+- Los datos académicos de las cuentas de demostración pasan de generarse en el navegador a la base. Los boletines, reportes y el panel de control (aún simulados) leen esas notas de la base.
 - Versión Tecnischool CEA: escudo y colores de ceaschool.edu.co (azul marino, azul rey y amarillo), menú lateral azul con «IA y Mecatrónica» (Kits, Horarios, Bloques, Python, Actividades y Logros) y la plataforma escolar como próxima entrega, con sus 24 apartados en categorías, cada uno con ícono y descripción. Escudo de CEA redibujado en vector, también como ícono de la pestaña. En el acceso, el título «CEA» y el águila del colegio en 3D con estilo de ilustración, buzo azul y amarillo y el pulgar arriba; brazos con plumaje en capas, puño dentado en la muñeca y plumas de ala.
 - Kits reales Robot Race, Compactor y Crocodrile Bot, con fotos, videos, piezas y guía docente; los kits de ejemplo pasan a borrador.
 - Programación por bloques al estilo Scratch: categorías por color, bandera verde, bocadillo, sonidos, esperar, por siempre, detener todo y número al azar.
@@ -32,4 +38,6 @@
 
 ### Corregido
 
+- El boletín simulado de la rama 2.0 aún mostraba el escudo y el nombre de CEA; ahora usa el logo de RoboKids Academy.
+- En el menú, «Notas» ya no queda marcada al abrir «Notas parciales».
 - Enlaces de los ADR 001 a 004.

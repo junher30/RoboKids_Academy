@@ -31,6 +31,9 @@ export const permissions: Record<string, Permission> = {
   'usuarios.suspender': { etiqueta: 'Suspender cuentas', grupo: 'Administración', administrativo: true },
   'permisos.otorgar': { etiqueta: 'Otorgar permisos', grupo: 'Administración', administrativo: true },
   'historial.ver': { etiqueta: 'Ver historial de notas y acciones', grupo: 'Administración', administrativo: true },
+  'academico.consultar': { etiqueta: 'Consultar sus notas, logros y plan', grupo: 'Académico' },
+  'academico.calificar': { etiqueta: 'Calificar, definir logros, recomendaciones y plan', grupo: 'Académico' },
+  'academico.administrar': { etiqueta: 'Administrar asignaturas, periodos, cursos y carga académica', grupo: 'Académico', administrativo: true },
 }
 
 export const canGrant = (account: Account, code: string) =>

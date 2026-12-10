@@ -7,6 +7,11 @@ const config: NextConfig = {
   poweredByHeader: false,
   turbopack: { root: import.meta.dirname },
   // El navegador usa un solo origen; la API decide todos los permisos.
+  // Rutas antiguas: las notas y los logros pasaron a la plataforma escolar.
+  redirects: async () => [
+    { source: '/panel/notas', destination: '/panel/escolar/notas', permanent: true },
+    { source: '/panel/logros', destination: '/panel/escolar/logros', permanent: true },
+  ],
   rewrites: async () => [{ source: '/v1/:path*', destination: api + '/v1/:path*' }],
 }
 export default config

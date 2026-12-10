@@ -7,15 +7,15 @@ import { useApi } from '@/useApi'
 
 const date = (value: string) => new Date(value).toLocaleDateString('es-CO')
 
-export function Rewards() {
+/** Insignias y metas de las actividades de Robótica. Se muestran en Logros de la plataforma escolar. */
+export function Insignias() {
   const { data, error, load } = useApi<RewardsData>('/rewards/me')
   const pending = data?.metas.filter(m => !m.alcanzadaAt) ?? []
   const reached = data?.metas.filter(m => m.alcanzadaAt) ?? []
   return <>
-    <h1 className="text-3xl font-extrabold md:text-4xl">Mis logros</h1>
     {!data ? <div className="mt-6"><Load error={error} retry={load} /></div> : <>
       <section className="mt-8">
-        <h2 className="text-2xl font-bold">Insignias</h2>
+        <h2 className="text-2xl font-bold">Insignias de Robótica</h2>
         {data.insignias.length === 0 && <p className="mt-3">Cuando tu profesor valide una meta, tu insignia aparecerá aquí.</p>}
         <ul className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">{data.insignias.map((i, n) => <li key={i.id} className="celebrate flex items-center gap-4 rounded-2xl bg-amarillo p-5" style={{ animationDelay: Math.min(n, 5) * 60 + 'ms' }}>
           <Badge earned />
@@ -23,7 +23,7 @@ export function Rewards() {
         </li>)}</ul>
       </section>
       <section className="mt-10">
-        <h2 className="text-2xl font-bold">Metas pendientes</h2>
+        <h2 className="text-2xl font-bold">Metas de Robótica pendientes</h2>
         {pending.length === 0 && <p className="mt-3">No tienes metas pendientes.</p>}
         <ul className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">{pending.map(m => <li key={m.id} className="flex items-center gap-4 border-t-2 border-gris py-5">
           <Badge earned={false} />

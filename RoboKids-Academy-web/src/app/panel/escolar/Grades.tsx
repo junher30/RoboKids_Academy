@@ -11,7 +11,7 @@ const average = (notas: number[]) => notas.length ? Math.round(notas.reduce((a, 
 const date = (iso: string) => new Date(iso).toLocaleDateString('es-CO', { day: 'numeric', month: 'short' })
 const card = 'rounded-3xl bg-blanco p-6 shadow-[0_18px_40px_-24px_rgb(63_81_181/.5)]'
 
-/** Notas de IA y Mecatrónica: la estudiante ve las suyas; el profesor, la planilla de cada grupo. */
+/** Notas de las actividades de Robótica: la estudiante ve las suyas; el profesor, la planilla de cada grupo. */
 export function Grades() {
   const account = useAccount()
   return account.permisos.includes('grupos.administrar') ? <TeacherGrades /> : <StudentGrades />

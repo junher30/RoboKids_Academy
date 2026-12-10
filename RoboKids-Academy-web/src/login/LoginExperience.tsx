@@ -19,7 +19,7 @@ export function LoginExperience() {
           <Logo view="completo" loops="infinite" className="login-line h-24 lg:hidden" />
           <div className="min-w-0">
             <h1 className="login-line text-xl leading-tight font-extrabold tracking-tight text-balance [--d:60ms] sm:text-2xl lg:max-w-[16ch] lg:text-5xl lg:leading-[1.08] xl:text-6xl">Robótica y programación para la escuela</h1>
-            <p className="login-line mt-4 hidden max-w-[36ch] text-xl [--d:110ms] lg:block">Arma kits en 3D, programa con bloques y entrega tus proyectos.</p>
+            <p className="login-line mt-4 hidden max-w-[36ch] text-xl [--d:110ms] lg:block">Construye figuras en 3D, programa con bloques y entrega tus proyectos.</p>
           </div>
         </div>
         <div className="mb-3 h-52 sm:h-72 lg:mb-0 lg:h-auto lg:min-h-0 lg:flex-1"><LoginScene mood={mood} errors={errors} /></div>
