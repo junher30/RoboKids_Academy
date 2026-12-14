@@ -1,4 +1,5 @@
 import type { Database } from './database.js'
+import type { Credential } from './identity/passwords.js'
 import { demoStudent, demoTeacher } from './demo.js'
 
 // Datos académicos de demostración (fase 2): el curso 3.° A con sus diez asignaturas, a mitad del año escolar.
@@ -93,12 +94,12 @@ function notas(estudiante: string, asignatura: string): Record<number, (number |
   return { 1: ITEMS[1].map(() => nota(nivel + (r1() - 0.5) * 0.9)), 2: p2 }
 }
 
-export async function seedAcademicDemo(db: Database, passwordHash: string) {
+export async function seedAcademicDemo(db: Database, credential: Credential) {
   // Se crea una sola vez: volver a correr el script no duplica notas.
   if (await db.curso.findUnique({ where: { nombre: CURSO } })) return
   const cuenta = (nombre: string, mail: string, codigo: 'profesor' | 'estudiante') => db.usuario.upsert({
     where: { email: mail }, update: {},
-    create: { nombre, email: mail, passwordHash, estado: 'habilitado', roles: { create: { rol: { connect: { codigo } } } } },
+    create: { nombre, email: mail, ...credential, estado: 'habilitado', roles: { create: { rol: { connect: { codigo } } } } },
   })
   const docentes = new Map<string, string>()
   for (const nombre of new Set(ASIGNATURAS.map(a => a.docente))) {
@@ -144,4 +145,27 @@ export async function seedAcademicDemo(db: Database, passwordHash: string) {
     }
     await db.planActividad.createMany({ data: a.plan.map(([semanas, actividad], orden) => ({ cargaId: carga.id, periodoId: periodos.get(2)!, orden, semanas, actividad })) })
   }
+}
+
+// Horario de 3.° A: seis bloques de lunes a viernes (los de plan lector y dirección de grupo no son de la carga).
+const BLOQUES = [['07:00', '07:55'], ['07:55', '08:50'], ['08:50', '09:45'], ['10:15', '11:10'], ['11:10', '12:05'], ['12:05', '13:00']] as const
+const SEMANA: (string | null)[][] = [
+  ['mat', 'len', 'nat', 'ing', 'soc', 'art'],
+  ['len', 'tec', 'mat', 'fis', 'ing', 'eti'],
+  ['mat', 'len', 'soc', 'nat', 'fis', 'rel'],
+  ['len', 'mat', 'ing', 'tec', 'nat', 'art'],
+  ['mat', 'len', 'soc', null, null, null],
+]
+
+/** Registra el horario de demostración del curso si aún no tiene ninguno. */
+export async function seedScheduleDemo(db: Database) {
+  const curso = await db.curso.findUnique({ where: { nombre: CURSO }, select: { id: true } })
+  if (!curso || await db.horarioClase.count({ where: { carga: { cursoId: curso.id } } })) return
+  const cargas = await db.carga.findMany({ where: { cursoId: curso.id }, select: { id: true, asignatura: { select: { nombre: true } } } })
+  const carga = (codigo: string) => cargas.find(c => c.asignatura.nombre === ASIGNATURAS.find(a => a.id === codigo)?.nombre)?.id
+  const data = SEMANA.flatMap((fila, d) => fila.flatMap((codigo, b) => {
+    const cargaId = codigo ? carga(codigo) : undefined
+    return cargaId ? [{ cargaId, dia: d + 1, inicio: BLOQUES[b]![0], fin: BLOQUES[b]![1] }] : []
+  }))
+  await db.horarioClase.createMany({ data })
 }

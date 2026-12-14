@@ -10,7 +10,7 @@ import { Logo } from '@/components/Logo'
 import { useApi } from '@/useApi'
 import { AccountContext } from './account'
 import { isDemo } from './escolar/simulacion'
-import { adminItems, roboticaItems, schoolGroups } from './menu'
+import { adminItems, roboticaItems, schoolGroupsFor } from './menu'
 
 const pill = 'press relative flex min-h-11 w-full items-center gap-3 rounded-xl px-3 py-2 text-left font-semibold'
 const idle = 'text-blanco/85 hover:bg-blanco/10 hover:text-blanco'
@@ -62,7 +62,7 @@ function Menu({ account, path, onNavigate }: { account: Account; path: string; o
         {robotica.map(i => item(i.href, i.label, i.icon))}
       </Group>
       <Group label="Plataforma escolar" icon="escuela" open={schoolOpen} onToggle={() => setSchoolOpen(!schoolOpen)}>
-        {schoolGroups.map(g => <li key={g.title}>
+        {schoolGroupsFor(account).map(g => <li key={g.title}>
           <p className="mt-3 mb-1 px-3 text-[0.7rem] font-bold tracking-wider text-blanco/80 uppercase">{g.title}</p>
           <ul>{g.items.map(i => item('/panel/escolar/' + i.slug, i.label, i.icon))}</ul>
         </li>)}

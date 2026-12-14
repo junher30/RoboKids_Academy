@@ -1,5 +1,5 @@
 import {
-  BadRequestException, Body, ConflictException, Controller, Delete, Get, HttpCode, Inject, Param, ParseUUIDPipe, Patch, Post, Put, Query,
+  BadRequestException, Body, ConflictException, Controller, Delete, ForbiddenException, Get, HttpCode, Inject, Param, ParseUUIDPipe, Patch, Post, Put, Query,
 } from '@nestjs/common'
 import { randomBytes } from 'node:crypto'
 import { Database } from '../database.js'
@@ -7,7 +7,8 @@ import type { Prisma } from '../generated/prisma/client.js'
 import { isDuplicate } from '../errors.js'
 import { CurrentAccount, RequirePermission } from '../identity/access.guard.js'
 import type { Account } from '../identity/auth.service.js'
-import { hashPassword } from '../identity/passwords.js'
+import { credentialFor } from '../identity/passwords.js'
+import { decrypt, vaultEnabled } from '../identity/vault.js'
 import { fields, requiredText } from '../validation.js'
 import { assignableRoles, canGrant, manageable, permissions, rank, roleLabels } from './rules.js'
 
@@ -39,6 +40,9 @@ export class UsersController {
         silenciar: account.permisos.includes('usuarios.silenciar'),
         suspender: account.permisos.includes('usuarios.suspender'),
         otorgar: account.permisos.includes('permisos.otorgar'),
+        // Solo la superadministración ve las credenciales y define una clave elegida para otra cuenta.
+        asignarClave: rank(account.roles) >= 3 && account.permisos.includes('usuarios.administrar'),
+        verCredenciales: rank(account.roles) >= 3 && account.permisos.includes('usuarios.administrar'),
       },
     }
   }
@@ -65,7 +69,7 @@ export class UsersController {
     const clave = temporaryPassword()
     try {
       const user = await this.db.usuario.create({
-        data: { nombre: data.nombre, email: data.email, passwordHash: await hashPassword(clave), roles: { create: { rol: { connect: { codigo: data.rol } } } } },
+        data: { nombre: data.nombre, email: data.email, ...await credentialFor(clave), roles: { create: { rol: { connect: { codigo: data.rol } } } } },
         select: userSelect,
       })
       await this.audit(account, 'crear', user.id, data.rol)
@@ -106,11 +110,45 @@ export class UsersController {
     await manageable(this.db, account, id)
     const clave = temporaryPassword()
     await this.db.$transaction([
-      this.db.usuario.update({ where: { id }, data: { passwordHash: await hashPassword(clave) } }),
+      this.db.usuario.update({ where: { id }, data: await credentialFor(clave) }),
       this.db.sesion.deleteMany({ where: { usuarioId: id } }),
     ])
     await this.audit(account, 'restablecer-clave', id)
     return { claveTemporal: clave }
+  }
+
+  /**
+   * Credenciales de un perfil (correo y clave), solo para la superadministración. La clave sale de su copia cifrada;
+   * cada consulta queda en el historial. Si la cuenta aún no tiene copia (se creó antes de guardarlas y no ha
+   * vuelto a entrar), la clave llega nula.
+   */
+  @Get('users/:id/credentials')
+  @RequirePermission('usuarios.administrar')
+  async credentials(@Param('id', ParseUUIDPipe) id: string, @CurrentAccount() account: Account) {
+    if (rank(account.roles) < 3) throw new ForbiddenException('Solo la superadministración puede ver las credenciales.')
+    await manageable(this.db, account, id)
+    const user = await this.db.usuario.findUniqueOrThrow({ where: { id }, select: { email: true, claveCifrada: true } })
+    await this.audit(account, 'ver-clave', id)
+    return { email: user.email, clave: decrypt(user.claveCifrada), disponible: vaultEnabled() }
+  }
+
+  /**
+   * La superadministración define la clave de un perfil. Cierra las sesiones abiertas.
+   */
+  @Put('users/:id/password')
+  @HttpCode(200)
+  @RequirePermission('usuarios.administrar')
+  async setPassword(@Param('id', ParseUUIDPipe) id: string, @Body() body: unknown, @CurrentAccount() account: Account) {
+    if (rank(account.roles) < 3) throw new ForbiddenException('Solo la superadministración puede definir la clave de otra cuenta.')
+    await manageable(this.db, account, id)
+    const clave = fields(body).clave
+    if (typeof clave !== 'string' || clave.length < 10 || clave.length > 128) throw new BadRequestException('La clave debe tener entre 10 y 128 caracteres.')
+    await this.db.$transaction([
+      this.db.usuario.update({ where: { id }, data: await credentialFor(clave) }),
+      this.db.sesion.deleteMany({ where: { usuarioId: id } }),
+    ])
+    await this.audit(account, 'asignar-clave', id)
+    return { guardado: true }
   }
 
   /** Silenciar: puede entrar, pero no enviar mensajes. */

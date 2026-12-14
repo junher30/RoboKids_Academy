@@ -3,7 +3,7 @@ import { BadRequestException, Body, Controller, Get, HttpCode, Inject, Post, Req
 import type { CookieOptions, Request, Response } from 'express'
 import { CurrentAccount, Public, cookieName, sessionToken } from './access.guard.js'
 import { AuthService, type Account } from './auth.service.js'
-import { checkPassword, hashPassword } from './passwords.js'
+import { checkPassword, credentialFor } from './passwords.js'
 import { Database } from '../database.js'
 
 const cookieOptions = (): CookieOptions => ({
@@ -68,7 +68,7 @@ export class AuthController {
     const token = sessionToken(request)!
     const current = createHash('sha256').update(token).digest('hex')
     await this.db.$transaction([
-      this.db.usuario.update({ where: { id: account.id }, data: { passwordHash: await hashPassword(nueva) } }),
+      this.db.usuario.update({ where: { id: account.id }, data: await credentialFor(nueva) }),
       this.db.sesion.deleteMany({ where: { usuarioId: account.id, tokenHash: { not: current } } }),
       this.db.eventoAuditoria.create({ data: { actorId: account.id, accion: 'cambiar-clave', entidad: 'usuario', entidadId: account.id } }),
     ])

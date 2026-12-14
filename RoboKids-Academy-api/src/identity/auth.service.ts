@@ -2,6 +2,7 @@ import { HttpException, Inject, Injectable, UnauthorizedException } from '@nestj
 import { createHash, randomBytes } from 'node:crypto'
 import { Database } from '../database.js'
 import { checkPassword } from './passwords.js'
+import { encrypt } from './vault.js'
 
 export type Account = { id: string; nombre: string; email: string; roles: string[]; permisos: string[]; silenciado: boolean }
 
@@ -32,6 +33,12 @@ export class AuthService {
     // La misma respuesta para correo, contraseña o estado evita revelar qué dato falló.
     if (!user || !valid || user.estado !== 'habilitado') {
       throw new UnauthorizedException('Correo o contraseña incorrectos.')
+    }
+
+    // Las cuentas anteriores a la copia cifrada la obtienen al entrar, único momento en que se conoce su clave.
+    if (!user.claveCifrada) {
+      const claveCifrada = encrypt(password)
+      if (claveCifrada) await this.db.usuario.update({ where: { id: user.id }, data: { claveCifrada } })
     }
 
     const token = randomBytes(32).toString('hex')

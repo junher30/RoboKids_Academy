@@ -1,8 +1,8 @@
 import 'dotenv/config'
 import { readFileSync } from 'node:fs'
 import { Database } from './database.js'
-import { hashPassword } from './identity/passwords.js'
-import { seedAcademicDemo } from './demo-academic.js'
+import { credentialFor } from './identity/passwords.js'
+import { seedAcademicDemo, seedScheduleDemo } from './demo-academic.js'
 import { seedDemo } from './demo.js'
 import { seedMessagesDemo } from './demo-messages.js'
 
@@ -11,7 +11,7 @@ if (process.env.NODE_ENV === 'production') throw new Error('Las cuentas ficticia
 if (!password) throw new Error('Define SEED_PASSWORD para las cuentas ficticias.')
 
 const db = new Database()
-const passwordHash = await hashPassword(password)
+const credential = await credentialFor(password)
 const accounts = [
   ['Docente de prueba', 'docente@example.test', 'profesor', 'habilitado'],
   ['Otro docente', 'otro@example.test', 'profesor', 'habilitado'],
@@ -24,8 +24,8 @@ const accounts = [
 for (const [nombre, email, codigo, estado] of accounts) {
   await db.usuario.upsert({
     where: { email },
-    update: { passwordHash, estado },
-    create: { nombre, email, passwordHash, estado, roles: { create: { rol: { connect: { codigo } } } } },
+    update: { ...credential, estado },
+    create: { nombre, email, ...credential, estado, roles: { create: { rol: { connect: { codigo } } } } },
   })
 }
 type KitContent = {
@@ -72,16 +72,11 @@ if (!(await db.asignacion.findFirst({ where: { grupoId: group.id, versionKitId: 
     },
   })
 }
-// Horario de ejemplo del grupo, solo si aún no tiene uno.
-await db.grupo.updateMany({ where: { id: group.id, horario: null }, data: { horario: JSON.stringify([
-  { dia: 'lunes', inicio: '08:00', fin: '09:30', lugar: 'Laboratorio de robótica' },
-  { dia: 'miércoles', inicio: '10:00', fin: '11:30', lugar: 'Laboratorio de robótica' },
-  { dia: 'viernes', inicio: '14:00', fin: '15:00', lugar: 'Sala de sistemas' },
-]) } })
 // Profesor y estudiante de demostración a mitad de año.
-await seedDemo(db, passwordHash)
+await seedDemo(db, credential)
 // Plataforma escolar de demostración: curso, asignaturas, periodos y notas en la base.
-await seedAcademicDemo(db, passwordHash)
+await seedAcademicDemo(db, credential)
+await seedScheduleDemo(db)
 await seedMessagesDemo(db)
 await db.$disconnect()
 console.log('Cuentas y contenido de ejemplo listos.')

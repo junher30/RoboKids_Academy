@@ -20,6 +20,8 @@ model Usuario {
   nombre             String
   email              String            @unique
   passwordHash       String            @map("password_hash")
+  /// Copia cifrada (AES-256-GCM) de la clave, solo para que la superadministración la consulte.
+  claveCifrada       String?           @map("clave_cifrada")
   estado             EstadoUsuario     @default(habilitado)
   /// Silenciada: entra, pero no puede enviar mensajes.
   silenciado         Boolean           @default(false)
@@ -501,6 +503,7 @@ model Carga {
   logros          Logro[]
   recomendaciones Recomendacion[]
   plan            PlanActividad[]
+  horario         HorarioClase[]
 
   @@unique([cursoId, asignaturaId])
   @@index([docenteId])
@@ -600,4 +603,17 @@ model Mensaje {
   @@index([destinatarioId, createdAt(sort: Desc)], map: "mensaje_destinatario_idx")
   @@index([remitenteId, createdAt(sort: Desc)], map: "mensaje_remitente_idx")
   @@map("mensaje")
+}
+
+/// Bloque del horario de un curso: una asignatura de su carga, un día (1 = lunes) y horas HH:MM.
+model HorarioClase {
+  id      String @id @default(uuid()) @db.Uuid
+  cargaId String @map("carga_id") @db.Uuid
+  dia     Int    @db.SmallInt
+  inicio  String @db.VarChar(5)
+  fin     String @db.VarChar(5)
+  carga   Carga  @relation(fields: [cargaId], references: [id], onDelete: Cascade)
+
+  @@index([cargaId], map: "horario_clase_carga_idx")
+  @@map("horario_clase")
 }

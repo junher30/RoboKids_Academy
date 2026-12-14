@@ -14,7 +14,7 @@ export type User = {
 type Catalog = {
   roles: { codigo: string; etiqueta: string }[]
   permisos: { codigo: string; etiqueta: string; grupo: string; administrativo?: boolean; otorgable: boolean }[]
-  acciones: { administrar: boolean; silenciar: boolean; suspender: boolean; otorgar: boolean }
+  acciones: { administrar: boolean; silenciar: boolean; suspender: boolean; otorgar: boolean; asignarClave: boolean; verCredenciales: boolean }
 }
 
 const roleLabels: Record<string, string> = { estudiante: 'Estudiante', profesor: 'Docente', administrador: 'Administrativo', superadministrador: 'Superadministrador' }
@@ -152,10 +152,10 @@ function AccountForm({ catalog, user, busy, onSubmit, submit }: {
 }
 
 /** Muestra una clave temporal una sola vez, con botón para copiarla. */
-function TemporaryPassword({ value, email }: { value: string; email: string }) {
+function TemporaryPassword({ value, email, titulo = 'Clave temporal' }: { value: string; email: string; titulo?: string }) {
   const [copied, setCopied] = useState(false)
   return <div role="status" className="rounded-2xl border-2 border-amarillo bg-amarillo/20 p-4">
-    <p className="font-bold text-azul">Clave temporal de {email}</p>
+    <p className="font-bold text-azul">{titulo} de {email}</p>
     <p className="mt-2 flex flex-wrap items-center gap-3">
       <code className="rounded-lg bg-blanco px-3 py-2 text-lg font-bold tracking-wider">{value}</code>
       <button className="press min-h-11 rounded-full bg-azul px-4 font-bold text-blanco" onClick={async () => { await navigator.clipboard.writeText(value); setCopied(true) }}>{copied ? 'Copiada' : 'Copiar'}</button>
@@ -216,6 +216,7 @@ function Detail({ user, catalog, onChange }: { user: User; catalog: Catalog; onC
     <p role="status" className="rounded-xl bg-blanco px-4 py-3 font-semibold empty:hidden">{notice}</p>
 
     {!user.gestionable ? <p className={box + ' p-5'}>Esta cuenta es de tu mismo nivel o superior: puedes verla, pero no gestionarla.</p> : <>
+      {can.verCredenciales && <Credenciales key={user.id + (password ? ':' + password : '')} user={user} />}
       {(can.silenciar || can.suspender) && <section className={box + ' grid gap-4 p-5'}>
         <h3 className="text-lg font-extrabold text-azul">Acceso</h3>
         {can.silenciar && <Action icon="silencio" title={user.silenciado ? 'Silenciada' : 'Puede enviar mensajes'}
@@ -275,9 +276,80 @@ function Detail({ user, catalog, onChange }: { user: User; catalog: Catalog; onC
           }}>Restablecer clave</Button>
           {password && <div className="mt-3"><TemporaryPassword value={password} email={user.email} /></div>}
         </div>
+        {can.asignarClave && <SetPassword key={user.id} user={user} />}
       </section>}
     </>}
   </>
+}
+
+/**
+ * Credenciales del perfil (correo y clave), solo para la superadministración. La clave se pide al pulsar «Ver clave»
+ * y cada consulta queda en el historial.
+ */
+function Credenciales({ user }: { user: User }) {
+  const [data, setData] = useState<{ email: string; clave: string | null; disponible: boolean }>()
+  const [visible, setVisible] = useState(true)
+  const [copied, setCopied] = useState(false)
+  const [problem, setProblem] = useState('')
+  const [busy, setBusy] = useState(false)
+  async function ver() {
+    setBusy(true); setProblem('')
+    try { setData(await api(`/admin/users/${user.id}/credentials`)); setVisible(true) }
+    catch (e) { setProblem(message(e)) } finally { setBusy(false) }
+  }
+  return <section className={box + ' grid gap-3 p-5'} aria-labelledby={'cred-' + user.id}>
+    <h3 id={'cred-' + user.id} className="text-lg font-extrabold text-azul">Credenciales</h3>
+    <dl className="grid gap-3 sm:grid-cols-[8rem_1fr]">
+      <dt className="font-semibold">Correo</dt><dd className="break-all">{user.email}</dd>
+      <dt className="font-semibold">Clave</dt>
+      <dd className="flex flex-wrap items-center gap-2">
+        {!data ? <Button variant="contorno" disabled={busy} onClick={ver}>{busy ? 'Consultando…' : 'Ver clave'}</Button>
+          : data.clave === null ? <span className="text-sm">{data.disponible
+            ? 'Aún no está guardada: se guardará la próxima vez que esta persona entre. También puedes definir una nueva abajo.'
+            : 'El servidor no tiene configurada la llave de credenciales (CREDENTIALS_KEY).'}</span>
+          : <>
+            <code className="rounded-lg bg-cielo px-3 py-2 text-lg font-bold tracking-wider">{visible ? data.clave : '•'.repeat(10)}</code>
+            <Button variant="contorno" onClick={() => setVisible(!visible)}>{visible ? 'Ocultar' : 'Mostrar'}</Button>
+            <Button variant="contorno" onClick={async () => { await navigator.clipboard.writeText(data.clave!); setCopied(true) }}>{copied ? 'Copiada' : 'Copiar'}</Button>
+          </>}
+      </dd>
+    </dl>
+    {problem && <p role="alert" className="rounded-xl border-2 border-rojo p-3 font-semibold">{problem}</p>}
+    <p className="text-sm text-carbon/75">Solo la superadministración ve esta sección. Cada consulta queda registrada en el historial.</p>
+  </section>
+}
+
+/**
+ * Clave del perfil, solo para la superadministración. La clave actual no se puede mostrar porque se guarda como hash;
+ * aquí se define una nueva, visible mientras se escribe, y queda en uso desde ese momento.
+ */
+function SetPassword({ user }: { user: User }) {
+  const [value, setValue] = useState('')
+  const [visible, setVisible] = useState(true)
+  const [saved, setSaved] = useState('')
+  const [problem, setProblem] = useState('')
+  const [busy, setBusy] = useState(false)
+  async function save(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault()
+    setBusy(true); setProblem(''); setSaved('')
+    try { await api(`/admin/users/${user.id}/password`, { clave: value }, 'PUT'); setSaved(value); setValue('') }
+    catch (e) { setProblem(message(e)) } finally { setBusy(false) }
+  }
+  return <form onSubmit={save} className="grid gap-3 border-t-2 border-cielo pt-4">
+    <p className="font-semibold">Clave del perfil</p>
+    <p className="text-sm">Escribe una clave nueva para esta cuenta. Queda en uso desde ya y sus sesiones abiertas se cierran.</p>
+    <label className="font-semibold">Clave nueva
+      <span className="mt-1.5 flex gap-2">
+        <input type={visible ? 'text' : 'password'} value={value} onChange={e => setValue(e.target.value)} required minLength={10} maxLength={128}
+          autoComplete="new-password" spellCheck={false} className={input + ' mt-0 flex-1'} />
+        <Button type="button" variant="contorno" onClick={() => setVisible(!visible)}>{visible ? 'Ocultar' : 'Mostrar'}</Button>
+      </span>
+    </label>
+    <p className="text-sm text-carbon/75">Entre 10 y 128 caracteres.</p>
+    {problem && <p role="alert" className="rounded-xl border-2 border-rojo p-3 font-semibold">{problem}</p>}
+    {saved && <div role="status"><TemporaryPassword value={saved} email={user.email} titulo="Clave nueva guardada" /></div>}
+    <Button variant="contorno" disabled={busy || value.length < 10} className="justify-self-start">Guardar clave</Button>
+  </form>
 }
 
 function Action({ icon, title, text, children }: { icon: 'silencio' | 'bloqueo'; title: string; text: string; children: ReactNode }) {

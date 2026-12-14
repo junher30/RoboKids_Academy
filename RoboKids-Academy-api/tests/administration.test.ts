@@ -74,12 +74,12 @@ test('Silenciar deja entrar; suspender cierra la sesión y no deja entrar', asyn
 test('Un permiso otorgado se suma al rol; los administrativos solo los da el superadministrador', async () => {
   const admin = await session('admin@example.test')
   assert.equal((await call('PUT', `/admin/users/${ids['profe@example.test']}/permissions/usuarios.ver`, admin)).status, 400)
-  const granted = await call('PUT', `/admin/users/${ids['alumno@example.test']}/permissions/horarios.proponer`, admin)
+  const granted = await call('PUT', `/admin/users/${ids['alumno@example.test']}/permissions/metas.definir`, admin)
   assert.equal(granted.status, 200)
-  assert.deepEqual((await granted.json()).permisosDirectos.map((p: { codigo: string }) => p.codigo), ['horarios.proponer'])
-  assert.ok((await (await call('GET', '/me', await session('alumno@example.test'))).json()).permisos.includes('horarios.proponer'))
-  await call('DELETE', `/admin/users/${ids['alumno@example.test']}/permissions/horarios.proponer`, admin)
-  assert.ok(!(await (await call('GET', '/me', await session('alumno@example.test'))).json()).permisos.includes('horarios.proponer'))
+  assert.deepEqual((await granted.json()).permisosDirectos.map((p: { codigo: string }) => p.codigo), ['metas.definir'])
+  assert.ok((await (await call('GET', '/me', await session('alumno@example.test'))).json()).permisos.includes('metas.definir'))
+  await call('DELETE', `/admin/users/${ids['alumno@example.test']}/permissions/metas.definir`, admin)
+  assert.ok(!(await (await call('GET', '/me', await session('alumno@example.test'))).json()).permisos.includes('metas.definir'))
   const superadmin = await session('super@example.test')
   assert.equal((await call('PUT', `/admin/users/${ids['admin2@example.test']}/permissions/historial.ver`, superadmin)).status, 200)
 })
@@ -120,4 +120,45 @@ test('El historial de notas registra cada cambio y solo lo ve el superadministra
   assert.deepEqual(rows.map((r: { notaAnterior: number | null; nota: number }) => [r.notaAnterior, r.nota]), [[3.5, 4.2], [null, 3.5]])
   const events = await (await call('GET', '/admin/history/events', await session('super@example.test'))).json()
   assert.ok(events.some((e: { accion: string; afectado: string }) => e.accion === 'suspender' && e.afectado === 'alumno@example.test'))
+})
+
+test('Solo el superadministrador define la clave de un perfil; la nueva funciona y cierra sus sesiones', async () => {
+  const target = Object.keys(ids).find(e => e.startsWith('profe'))!
+  const before = await session(target)
+  const admin = await session('admin@example.test')
+  assert.equal((await (await call('GET', '/admin/catalog', admin)).json()).acciones.asignarClave, false)
+  assert.equal((await call('PUT', `/admin/users/${ids[target]}/password`, admin, { clave: 'una-clave-larga-123' })).status, 403)
+  const sup = await session('super@example.test')
+  assert.equal((await (await call('GET', '/admin/catalog', sup)).json()).acciones.asignarClave, true)
+  assert.equal((await call('PUT', `/admin/users/${ids[target]}/password`, sup, { clave: 'corta' })).status, 400)
+  assert.equal((await call('PUT', `/admin/users/${ids[target]}/password`, sup, { clave: 'una-clave-larga-123' })).status, 200)
+  assert.equal((await call('GET', '/me', before)).status, 401)
+  assert.ok(await session(target, 'una-clave-larga-123'))
+  // Nunca sobre otra cuenta de su mismo nivel.
+  assert.equal((await call('PUT', `/admin/users/${ids['super@example.test']}/password`, sup, { clave: 'una-clave-larga-123' })).status, 403)
+})
+
+test('El superadministrador ve las credenciales de un perfil; la consulta queda en el historial', async () => {
+  const sup = await session('super@example.test')
+  const admin = await session('admin@example.test')
+  assert.equal((await (await call('GET', '/admin/catalog', sup)).json()).acciones.verCredenciales, true)
+  assert.equal((await (await call('GET', '/admin/catalog', admin)).json()).acciones.verCredenciales, false)
+  // Cuenta creada antes de guardar copias: sin clave hasta que vuelva a entrar.
+  const alumno = ids['alumno@example.test']
+  await db.usuario.update({ where: { id: alumno }, data: { claveCifrada: null } })
+  assert.equal((await (await call('GET', `/admin/users/${alumno}/credentials`, sup)).json()).clave, null)
+  await session('alumno@example.test')
+  const vista = await (await call('GET', `/admin/users/${alumno}/credentials`, sup)).json()
+  assert.deepEqual(vista, { email: 'alumno@example.test', clave: password, disponible: true })
+  // En la base solo hay hash y copia cifrada, nunca la clave en claro.
+  const fila = await db.usuario.findUniqueOrThrow({ where: { id: alumno } })
+  assert.ok(fila.claveCifrada?.startsWith('v1.') && !fila.claveCifrada.includes(password))
+  // Una cuenta nueva o una clave definida por la superadministración se ven al instante.
+  const nueva = await (await call('POST', '/admin/users', sup, { nombre: 'Recién creada', email: 'recien@example.test', rol: 'estudiante' })).json()
+  assert.equal((await (await call('GET', `/admin/users/${nueva.usuario.id}/credentials`, sup)).json()).clave, nueva.claveTemporal)
+  // El administrador no las ve, y nadie ve las de otro superadministrador.
+  assert.equal((await call('GET', `/admin/users/${alumno}/credentials`, admin)).status, 403)
+  assert.equal((await call('GET', `/admin/users/${ids['super@example.test']}/credentials`, sup)).status, 403)
+  const eventos = await db.eventoAuditoria.count({ where: { accion: 'ver-clave', entidadId: alumno } })
+  assert.equal(eventos, 2)
 })

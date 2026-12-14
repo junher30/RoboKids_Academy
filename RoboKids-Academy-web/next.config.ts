@@ -11,6 +11,9 @@ const config: NextConfig = {
   redirects: async () => [
     { source: '/panel/notas', destination: '/panel/escolar/notas', permanent: true },
     { source: '/panel/logros', destination: '/panel/escolar/logros', permanent: true },
+    // El horario de Robótica pasó a ser el horario general de clases.
+    { source: '/panel/horarios', destination: '/panel/escolar/horario-clases', permanent: true },
+    { source: '/panel/escolar/horario-estudiante', destination: '/panel/escolar/horario-clases', permanent: true },
   ],
   rewrites: async () => [{ source: '/v1/:path*', destination: api + '/v1/:path*' }],
 }

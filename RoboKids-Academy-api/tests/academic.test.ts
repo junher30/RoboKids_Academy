@@ -2,9 +2,9 @@ import assert from 'node:assert/strict'
 import { after, before, beforeEach, test } from 'node:test'
 import { createApp } from '../src/app.js'
 import { Database } from '../src/database.js'
-import { seedAcademicDemo } from '../src/demo-academic.js'
+import { seedAcademicDemo, seedScheduleDemo } from '../src/demo-academic.js'
 import { demoStudent, demoTeacher } from '../src/demo.js'
-import { hashPassword } from '../src/identity/passwords.js'
+import { credentialFor, hashPassword } from '../src/identity/passwords.js'
 
 const password = 'solo-para-pruebas'
 let app: Awaited<ReturnType<typeof createApp>>
@@ -25,7 +25,8 @@ before(async () => {
   ] as const) {
     ids[email] = (await db.usuario.create({ data: { nombre: email.split('@')[0]!, email, passwordHash, roles: { create: { rol: { connect: { codigo } } } } } })).id
   }
-  await seedAcademicDemo(db, passwordHash)
+  await seedAcademicDemo(db, await credentialFor(password))
+  await seedScheduleDemo(db)
 })
 after(() => app.close())
 beforeEach(() => db.intentoAcceso.deleteMany())
@@ -164,4 +165,34 @@ test('El superadministrador ve en el historial las notas parciales', async () =>
   assert.ok(data.length > 0)
   assert.equal(data[0].origen, 'escolar')
   assert.match(data[0].actividad, /Matemáticas/)
+})
+
+test('Horario de clases: la administración lo registra; cada quien ve el de sus cursos', async () => {
+  const laura = 'laura.medina@demo.example.test'
+  const { data: lista } = await call('admin@example.test', 'GET', '/academic/schedule')
+  assert.equal(lista.editable, true)
+  const curso = lista.cursos.find((c: { nombre: string }) => c.nombre === '3.° A')
+  const { data: horario } = await call('admin@example.test', 'GET', '/academic/schedule/courses/' + curso.id)
+  assert.equal(horario.bloques.length, 27)
+  const mat = horario.cargas.find((c: { asignatura: string }) => c.asignatura === 'Matemáticas')
+  assert.equal(mat.bloques, 5)
+  // El estudiante ve el horario de su curso; no puede registrar.
+  const sofia = await call(demoStudent, 'GET', '/academic/schedule/courses/' + curso.id)
+  assert.equal(sofia.data.editable, false)
+  assert.equal(sofia.data.bloques.length, 27)
+  assert.equal((await call(demoStudent, 'POST', '/academic/schedule/blocks', { cargaId: mat.id, dia: 6, inicio: '08:00', fin: '09:00' })).status, 403)
+  // El docente ve el horario del curso con sus clases resaltadas.
+  const suyo = (await call(laura, 'GET', '/academic/schedule/courses/' + curso.id)).data
+  assert.ok(suyo.bloques.filter((b: { mia: boolean; asignatura: string }) => b.mia).every((b: { asignatura: string }) => b.asignatura === 'Matemáticas'))
+  assert.equal(suyo.bloques.filter((b: { mia: boolean }) => b.mia).length, 5)
+  assert.equal((await call(laura, 'GET', '/academic/schedule/mine')).data.length, 5)
+  // Un docente sin clases en el curso no lo ve.
+  assert.equal((await call('otra.profe@example.test', 'GET', '/academic/schedule/courses/' + curso.id)).status, 404)
+  // No se cruzan clases en el curso ni del mismo docente.
+  const cruce = await call('admin@example.test', 'POST', '/academic/schedule/blocks', { cargaId: mat.id, dia: 1, inicio: '07:30', fin: '08:00' })
+  assert.equal(cruce.status, 409)
+  assert.equal((await call('admin@example.test', 'POST', '/academic/schedule/blocks', { cargaId: mat.id, dia: 1, inicio: '09:00', fin: '08:00' })).status, 400)
+  const nuevo = await call('admin@example.test', 'POST', '/academic/schedule/blocks', { cargaId: mat.id, dia: 6, inicio: '08:00', fin: '09:00' })
+  assert.equal(nuevo.status, 201)
+  assert.equal((await call('admin@example.test', 'DELETE', '/academic/schedule/blocks/' + nuevo.data.id)).status, 204)
 })

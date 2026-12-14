@@ -8,8 +8,6 @@ export function roboticaItems(account: Account): MenuItem[] {
   const student = account.permisos.includes('aprendizaje.participar')
   return [
     { href: '/panel/kits', label: 'Kits', icon: 'kits' },
-    // La administración tiene Horarios en su propio grupo del menú.
-    ...(account.permisos.includes('horarios.ver') && !account.permisos.includes('usuarios.ver') ? [{ href: '/panel/horarios', label: 'Horarios', icon: 'horario' as const }] : []),
     ...(student ? [
       { href: '/panel/programar', label: 'Bloques', icon: 'programar' as const }, { href: '/panel/python', label: 'Python', icon: 'python' as const },
       { href: '/panel/taller-3d', label: 'Taller 3D', icon: 'cubo' as const },
@@ -18,18 +16,18 @@ export function roboticaItems(account: Account): MenuItem[] {
   ]
 }
 
-/** Apartados de administración: cuentas, horarios e historial, según los permisos. */
+/** Apartados de administración: cuentas, estructura, horarios e historial, según los permisos. */
 export function adminItems(account: Account): MenuItem[] {
   const has = (p: string) => account.permisos.includes(p)
   return [
     ...(has('usuarios.ver') ? [{ href: '/panel/admin/cuentas', label: 'Cuentas y permisos', icon: 'usuarios' as const }] : []),
-    ...(has('usuarios.ver') && (has('horarios.proponer') || has('horarios.autorizar')) ? [{ href: '/panel/horarios', label: 'Horarios', icon: 'horario' as const }] : []),
+    ...(has('academico.administrar') ? [{ href: '/panel/escolar/horario-clases', label: 'Horarios de clase', icon: 'horario' as const }] : []),
     ...(has('academico.administrar') ? [{ href: '/panel/admin/academico', label: 'Estructura académica', icon: 'plan' as const }] : []),
     ...(has('historial.ver') ? [{ href: '/panel/admin/historial', label: 'Historial', icon: 'historial' as const }] : []),
   ]
 }
 
-export type SchoolItem = { slug: string; label: string; icon: IconName; text: string }
+export type SchoolItem = { slug: string; label: string; icon: IconName; text: string; /** Solo para la administración. */ soloAdmin?: true }
 
 // Apartados de la plataforma escolar, por categoría. Académico (fase 2) ya usa datos reales; los demás grupos llegan en las fases 3 a 6.
 export const schoolGroups: { title: string; items: SchoolItem[] }[] = [
@@ -52,7 +50,7 @@ export const schoolGroups: { title: string; items: SchoolItem[] }[] = [
   { title: 'Asistencia y horarios', items: [
     { slug: 'fallas', label: 'Fallas', icon: 'alerta', text: 'Las fallas registradas por asignatura.' },
     { slug: 'inasistencias', label: 'Inasistencias', icon: 'ausente', text: 'Los días de inasistencia y sus excusas.' },
-    { slug: 'horario-estudiante', label: 'Horario est.', icon: 'horario', text: 'El horario de clases de la semana.' },
+    { slug: 'horario-clases', label: 'Horario de clases', icon: 'horario', text: 'El horario de clases de cada curso.' },
     { slug: 'horario-atencion', label: 'Horario Atención', icon: 'reloj', text: 'Cuándo atiende cada docente a las familias.' },
   ] },
   { title: 'Gobierno escolar', items: [
@@ -61,8 +59,8 @@ export const schoolGroups: { title: string; items: SchoolItem[] }[] = [
     { slug: 'contralor', label: 'Contralor', icon: 'lupa', text: 'La contraloría estudiantil.' },
   ] },
   { title: 'Boletines y reportes', items: [
-    { slug: 'imprimir-boletines', label: 'Imprimir boletines', icon: 'imprimir', text: 'El boletín del periodo, listo para imprimir.' },
-    { slug: 'imprimir-parciales', label: 'Imprimir parciales', icon: 'imprimir', text: 'El informe parcial, listo para imprimir.' },
+    { slug: 'imprimir-boletines', label: 'Imprimir boletines', icon: 'imprimir', text: 'El boletín del periodo de cada estudiante, listo para imprimir.', soloAdmin: true },
+    { slug: 'imprimir-parciales', label: 'Imprimir parciales', icon: 'imprimir', text: 'El informe parcial del periodo en curso, listo para imprimir.', soloAdmin: true },
     { slug: 'reportes', label: 'Reportes', icon: 'reporte', text: 'Los reportes del periodo.' },
     { slug: 'reportes-parciales', label: 'Reportes parciales', icon: 'reporte', text: 'Los reportes del corte parcial.' },
   ] },
@@ -71,3 +69,9 @@ export const schoolGroups: { title: string; items: SchoolItem[] }[] = [
   ] },
 ]
 export const schoolItems = schoolGroups.flatMap(g => g.items)
+
+/** Los apartados escolares que ve la cuenta: los de impresión de boletines son solo de la administración. */
+export const schoolGroupsFor = (account: Account) => {
+  const admin = account.permisos.includes('academico.administrar')
+  return schoolGroups.map(g => ({ ...g, items: g.items.filter(i => admin || !i.soloAdmin) })).filter(g => g.items.length)
+}

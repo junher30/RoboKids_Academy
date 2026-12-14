@@ -1,6 +1,6 @@
 # RoboKids Academy 2.0: estado actual y cómo funciona
 
-Fecha de corte: 10 de diciembre de 2026 · Rama: `RoboKids_Academic_2.0` · Nada de esta etapa está en un commit todavía.
+Fecha de corte: 14 de diciembre de 2026 · Rama: `RoboKids_Academic_2.0`.
 
 ## 1. Qué es
 
@@ -22,7 +22,7 @@ Además, un área de **Administración** para cuentas, permisos, estructura acad
 
 - La web llama a la API en `/v1/...`; la sesión va en una cookie (`rk_session`) y la API la valida en cada solicitud.
 - **Toda regla de acceso vive en la API.** La web solo oculta lo que no corresponde; si alguien fuerza una llamada, la API la rechaza.
-- Las migraciones son SQL en `prisma/migrations`, en orden: identidad, aprendizaje, recompensas, aula, horarios, contenido de kits, notas, administración, académico y mensajes.
+- Las migraciones son SQL en `prisma/migrations`, en orden: identidad, aprendizaje, recompensas, aula, horarios, contenido de kits, notas, administración, académico, mensajes y horario de clases.
 
 ## 3. Roles y permisos
 
@@ -35,9 +35,9 @@ Hay cuatro roles. Cada rol trae permisos, y la administración puede otorgar per
 | Consultar sus notas escolares | ✔ | | | |
 | Calificar sus asignaturas escolares | | ✔ | | |
 | Armar la estructura académica | | | ✔ | ✔ |
-| Ver horarios | ✔ | ✔ | ✔ | ✔ |
-| Proponer horarios | | | ✔ | |
-| Autorizar horarios | | | | ✔ |
+| Ver el horario de clases de sus cursos | ✔ | ✔ | ✔ | ✔ |
+| Registrar horarios de clase e imprimir boletines | | | ✔ | ✔ |
+| Ver las credenciales (correo y clave) y definir la clave de un perfil | | | | ✔ |
 | Ver, crear, editar, silenciar y suspender cuentas; otorgar permisos | | | ✔ | ✔ |
 | Ver el historial de notas y acciones | | | | ✔ |
 
@@ -53,7 +53,6 @@ Hay cuatro roles. Cada rol trae permisos, y la administración puede otorgar per
 | **Python** | Lecciones y editor de Python con intérprete en el navegador. |
 | **Taller 3D** | Modelado libre estilo Tinkercad: caja, cilindro, esfera, cono, pirámide, cuña y aro sobre un plano de 200 × 200 mm. Mover, girar y escalar con manijas o medidas exactas; agrupar, duplicar, color, deshacer/rehacer, atajos y descarga en STL. Se guarda como proyecto `modelo3d` (máx. 200 piezas, ±300 mm). |
 | **Actividades** | El docente asigna un kit a un grupo y crea actividades; el estudiante entrega un enlace; el docente revisa, retroalimenta y pone nota de 1,0 a 5,0. Las metas cumplidas otorgan insignias. |
-| **Horarios** | Horario de cada grupo; la administración propone y el superadministrador autoriza. |
 
 ## 5. Plataforma escolar
 
@@ -102,31 +101,49 @@ Si la administración necesita corregir una nota de un periodo cerrado, lo reabr
 - Solo quien envía y quien recibe ven un mensaje.
 - Una cuenta **silenciada** lee, pero no envía. No se escribe a cuentas deshabilitadas.
 
-### 5.3 Otros apartados reales
+### 5.3 Horario de clases (datos reales)
+
+Un horario general por curso (salón). Cada clase es una asignatura de la carga académica del curso, así que ya sabe su docente.
+
+| Quién | Qué ve | Qué hace |
+|---|---|---|
+| Administración | Busca cualquier grado y ve su horario | Agrega y quita clases (día, hora de inicio y fin) |
+| Docente | El horario de los cursos donde dicta o que dirige, con sus clases resaltadas, y «Mi semana» con todas sus clases | Solo consulta |
+| Estudiante | El horario de su curso | Solo consulta |
+
+La API no permite dos clases a la misma hora en un curso ni que un docente tenga dos clases a la vez en cursos distintos. Al registrar se ve cuántas clases lleva cada asignatura frente a su intensidad horaria. Los horarios de grupo de Robótica ya no se usan.
+
+### 5.4 Boletines e informes parciales (datos reales, solo administración)
+
+La administración elige curso, periodo y un estudiante o todo el curso, y los imprime (uno por página). El boletín muestra nota, desempeño, logros y recomendación de boletín por asignatura; el informe parcial, actividades calificadas, nota parcial y recomendación parcial. Estudiantes y docentes no ven estos apartados. Las fallas se agregarán con el módulo de asistencia.
+
+### 5.5 Otros apartados reales
 
 - **Cambiar Clave**: para todas las cuentas; cierra las demás sesiones abiertas.
 
-### 5.4 Apartados simulados
+### 5.6 Apartados simulados
 
 Con datos de ejemplo solo para las cuentas de demostración; las demás cuentas ven «próxima entrega»:
 
 - Comunicación: Panel de control (con mensajes sin leer reales), Agenda virtual, Enviar tareas, Control de lectura de tareas, Circulares.
-- Asistencia y horarios: Fallas, Inasistencias, Horario del estudiante, Horario de atención.
+- Asistencia y horarios: Fallas, Inasistencias, Horario de atención.
 - Gobierno escolar: Personero, Procurador, Contralor.
-- Boletines y reportes: Imprimir boletines e informes parciales (ya leen las notas reales), Reportes y Reportes parciales.
+- Boletines y reportes: Reportes y Reportes parciales.
 
 ## 6. Administración
 
 | Apartado | Para qué |
 |---|---|
-| **Cuentas y permisos** | Crear cuentas con clave temporal, editar, asignar rol, otorgar permisos extra, silenciar y suspender (cierra sus sesiones). |
+| **Cuentas y permisos** | Crear cuentas con clave temporal, editar, asignar rol, otorgar permisos extra, silenciar y suspender (cierra sus sesiones), restablecer la clave. La superadministración además ve las credenciales (correo y clave) de cada cuenta por debajo de su nivel y puede definir una clave nueva; cada consulta queda en el historial. |
 | **Estructura académica** | Asignaturas, periodos (cerrar/reabrir), cursos con director, matrícula y carga académica. |
-| **Horarios** | Proponer y autorizar horarios de grupos. |
+| **Horarios de clase** | Buscar un grado y registrar su horario. |
 | **Historial** | Solo superadministrador: cambios de nota y acciones administrativas (crear, editar, silenciar, cerrar y reabrir periodos…). |
 
 ## 7. Seguridad
 
-- Contraseñas guardadas solo como hash **Argon2id**; nunca en el código ni en los registros.
+- El inicio de sesión verifica la contraseña con su hash **Argon2id**.
+- Para que la superadministración pueda consultarlas, cada contraseña tiene además una **copia cifrada** (AES-256-GCM). La llave va en `CREDENTIALS_KEY` (en desarrollo se crea sola en `RoboKids-Academy-api/.llave-credenciales-local`, ignorada por git) y nunca en la base: quien robe solo la base no puede leerlas. Si la llave se pierde, las copias dejan de poder leerse y hay que definir claves nuevas. Las cuentas que existían antes guardan su copia la próxima vez que entran.
+- Las contraseñas nunca van en el código ni en los registros.
 - Sesiones con token aleatorio; en la base solo se guarda su hash.
 - Límite de intentos de inicio de sesión por cuenta, por IP y por la pareja cuenta+IP.
 - `npm run credentials` genera claves aleatorias para administrador y superadministrador y las escribe en `RoboKids-Academy-api/.credenciales-locales.txt` (solo legible por tu usuario, ignorado por git). En consola solo se muestran los correos.
@@ -175,16 +192,15 @@ Las cuentas de demostración traen un curso 3.° A con 10 asignaturas y sus doce
 
 ## 10. Pruebas automáticas
 
-- API: `npm test` en `RoboKids-Academy-api` (50 pruebas: identidad, aprendizaje, recompensas, aula, administración, académico y mensajes). Cada archivo corre sobre su propia base temporal.
+- API: `npm test` en `RoboKids-Academy-api` (50 pruebas: identidad, aprendizaje, recompensas, aula, administración, académico con horario de clases y mensajes). Cada archivo corre sobre su propia base temporal.
 - Web: `npm test` en `RoboKids-Academy-web` (29 pruebas, incluido el modelo del Taller 3D).
 
 ## 11. Lo que falta
 
-1. **Hacer commit** de esta etapa.
-2. **Comunicación**: Circulares, Agenda virtual, Enviar tareas y Control de lectura con datos reales.
-3. **Asistencia y horarios** reales (las fallas alimentan el boletín).
-4. **Boletines y reportes** reales e imprimibles fuera de la simulación.
-5. **Gobierno escolar**.
-6. Mensajería: historial para el superadministrador, moderación y avisos.
-7. Documentación: historias de usuario de académico y mensajería; estimaciones y responsables.
-8. Producción: despliegue, base gestionada, respaldos y HTTPS.
+1. **Comunicación**: Circulares, Agenda virtual, Enviar tareas y Control de lectura con datos reales.
+2. **Asistencia** real (las fallas alimentan el boletín) y horario de atención.
+3. **Reportes** reales.
+4. **Gobierno escolar**.
+5. Mensajería: historial para el superadministrador, moderación y avisos.
+6. Documentación: historias de usuario de académico y mensajería; estimaciones y responsables.
+7. Producción: despliegue, base gestionada, respaldos y HTTPS.

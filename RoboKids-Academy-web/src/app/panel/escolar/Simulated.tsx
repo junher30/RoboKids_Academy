@@ -6,13 +6,11 @@ import { api } from '@/api'
 import { GradeChip, formatGrade, performance } from '@/components/Grade'
 import { Icon } from '@/components/Icon'
 import { Load } from '@/components/Load'
-import { Logo } from '@/components/Logo'
-import { useApi } from '@/useApi'
 import { useAccount } from '../account'
 import { actual, delAnio, promedio, type MiAcademico, type DelEstudiante, type Docencia, type ResumenCurso } from './academico/datos'
 import {
-  AGENDA, BLOCKS, CIRCULARS, CLASS, DAYS, ELECTIONS, EXTRA, GROUPS, OFFICE_HOURS, SCHEDULE, SUBJECTS,
-  TASKS, TEACHER, TEACHER_SCHEDULE, TODAY, absences, date, delivered, fallas, isDemo, readers, subject,
+  AGENDA, BLOCKS, CIRCULARS, CLASS, DAYS, ELECTIONS, GROUPS, OFFICE_HOURS, SUBJECTS,
+  TASKS, TEACHER_SCHEDULE, TODAY, absences, date, delivered, fallas, isDemo, readers, subject,
 } from './simulacion'
 import { useSinLeer } from './Mensajes'
 
@@ -246,16 +244,6 @@ const Inasistencias: View = ({ who }) => <ul className="grid gap-3">{absences(wh
   <span className={pill(a.excusa ? 'ok' : 'warn')}>{a.excusa ? 'Excusa recibida' : 'Sin excusa'}</span>
 </li>)}</ul>
 
-const Horario: View = () => <Table caption="Horario de clases de 3.° A" head={['Hora', ...DAYS]}>
-  {BLOCKS.map((b, i) => <tr key={b}>
-    <th scope="row" className={td + ' text-left text-sm font-bold whitespace-nowrap'}>{b}</th>
-    {DAYS.map((_, day) => {
-      const id = SCHEDULE[day][i]
-      return <td key={day} className={td + ' text-sm'}>{id ? <span className={`block rounded-xl px-2 py-1.5 font-semibold ${id === 'tec' ? 'bg-amarillo text-carbon' : 'bg-cielo'}`}>{subject(id)?.nombre ?? EXTRA[id]}</span> : '—'}</td>
-    })}
-  </tr>)}
-</Table>
-
 const HorarioAtencion: View = () => <Table caption="Horario de atención a familias" head={['Docente', 'Asignatura', 'Horario', 'Lugar']}>
   {OFFICE_HOURS.map(([who, what, when, where]) => <tr key={who}><th scope="row" className={td + ' text-left font-semibold'}>{who}</th><td className={td}>{what}</td><td className={td}>{when}</td><td className={td}>{where}</td></tr>)}
 </Table>
@@ -289,37 +277,6 @@ const Election = (key: string): View => function ElectionView() {
 
 // ——— Boletines y reportes ———
 
-function Report({ who, period }: { who: string; period: 1 | 2 }) {
-  const list = useGrades()(who)
-  const counts = fallas(who)
-  const nota = (g: Grades) => period === 1 ? g.p1 : g.p2
-  const general = promedio(list.map(nota))
-  return <article className={box + ' print:p-0 print:shadow-none'}>
-    <header className="flex flex-wrap items-center gap-4 border-b-4 border-amarillo pb-4">
-      <Logo view="azul" className="h-16 w-auto" />
-      <div className="flex-1"><p className="text-xl font-extrabold text-azul">RoboKids Academy</p>
-        <p className="font-semibold">{period === 1 ? 'Boletín del primer periodo' : 'Informe parcial del segundo periodo'} · documento simulado</p></div>
-      <button onClick={() => print()} className={btn + ' print:hidden'}><Icon name="imprimir" className="size-5" /> Imprimir</button>
-    </header>
-    <dl className="mt-4 grid gap-2 sm:grid-cols-3">
-      <div><dt className="text-sm font-semibold">Estudiante</dt><dd className="font-bold">{who}</dd></div>
-      <div><dt className="text-sm font-semibold">Grupo</dt><dd className="font-bold">3.° A · Director: {TEACHER}</dd></div>
-      <div><dt className="text-sm font-semibold">Promedio</dt><dd className="font-bold">{general === null ? '—' : `${formatGrade(general)} · ${performance(general)}`}</dd></div>
-    </dl>
-    <div className="relative mt-5 overflow-x-auto print:overflow-visible"><table className="w-full min-w-[36rem] border-collapse text-left text-sm print:min-w-0">
-      <thead><tr className="bg-azul text-blanco print:bg-transparent print:text-carbon"><th className={th}>Asignatura</th><th className={th}>IH</th><th className={th}>Fallas</th><th className={th}>Nota</th><th className={th}>Logro y recomendación</th></tr></thead>
-      <tbody>{list.map(g => <tr key={g.subject.id} className="border-b-2 border-cielo align-top">
-        <th scope="row" className={td + ' font-semibold'}>{g.subject.nombre}<span className="block text-xs font-normal">{g.subject.docente}</span></th>
-        <td className={td}>{g.subject.ih}</td>
-        <td className={td}>{counts[g.subject.id]?.[period - 1] ?? 0}</td>
-        <td className={td}>{nota(g) === null ? '—' : <><span className="font-extrabold">{formatGrade(nota(g)!)}</span><span className="block text-xs">{performance(nota(g)!)}</span></>}</td>
-        <td className={td}>{g.logros[period - 1]} <em>{g.recs[period - 1]}</em>{period === 2 && g.items.some(n => n === null) && <span className="block text-xs">Faltan actividades por calificar.</span>}</td>
-      </tr>)}</tbody>
-    </table></div>
-  </article>
-}
-const Printable = (period: 1 | 2): View => function PrintView({ who }) { return <Report who={who} period={period} /> }
-
 const Reportes: View = ({ who }) => {
   const list = useGrades()(who)
   return <section className={box}>
@@ -346,22 +303,13 @@ const ReportesParciales: View = ({ who }) => {
 const STUDENT_VIEWS: Record<string, View> = {
   'panel-de-control': PanelControl, 'agenda-virtual': Agenda,
   'enviar-tareas': EnviarTareas, 'control-lectura-tareas': ControlLectura, circulares: Circulares,
-  fallas: Fallas, inasistencias: Inasistencias, 'horario-estudiante': Horario, 'horario-atencion': HorarioAtencion,
+  fallas: Fallas, inasistencias: Inasistencias, 'horario-atencion': HorarioAtencion,
   personero: Election('personero'), procurador: Election('procurador'), contralor: Election('contralor'),
-  'imprimir-boletines': Printable(1), 'imprimir-parciales': Printable(2), reportes: Reportes, 'reportes-parciales': ReportesParciales,
+  reportes: Reportes, 'reportes-parciales': ReportesParciales,
 }
 
 // ——— Vistas del profesor: su asignatura en sus grupos y la dirección de grupo de 3.° A ———
 
-function StudentPicker({ children }: { children: (who: string) => ReactNode }) {
-  const [who, setWho] = useState(CLASS[0])
-  return <>
-    <label className="mb-6 block max-w-sm font-semibold print:hidden">Estudiante de 3.° A
-      <select value={who} onChange={e => setWho(e.target.value)} className={input}>{CLASS.map(n => <option key={n}>{n}</option>)}</select>
-    </label>
-    {children(who)}
-  </>
-}
 
 const TeacherPanel: View = () => {
   const unread = useSinLeer()
@@ -447,14 +395,6 @@ const TeacherInasistencias: View = () => <ul className="grid gap-4 md:grid-cols-
   <ul className="mt-2 grid gap-1 text-sm">{absences(n).map(a => <li key={+a.fecha} className="flex justify-between gap-3"><span>{date(a.fecha, { day: 'numeric', month: 'long' })} · {a.motivo}</span><span className={pill(a.excusa ? 'ok' : 'warn')}>{a.excusa ? 'Con excusa' : 'Sin excusa'}</span></li>)}</ul>
 </li>)}</ul>
 
-const TeacherHorario: View = () => <Table caption="Mi horario" head={['Hora', ...DAYS]}>
-  {BLOCKS.map((b, i) => <tr key={b}>
-    <th scope="row" className={td + ' text-left text-sm font-bold whitespace-nowrap'}>{b}</th>
-    {DAYS.map((_, day) => { const c = TEACHER_SCHEDULE.find(([d, k]) => d === day && k === i)
-      return <td key={day} className={td + ' text-sm'}>{c ? <span className="block rounded-xl bg-amarillo px-2 py-1.5 text-carbon"><span className="block font-bold">{c[2]}</span>{c[3]} · {c[4]}</span> : '—'}</td> })}
-  </tr>)}
-</Table>
-
 const TeacherReportes: View = () => {
   const grades = useGrades()
   const porAsignatura = grades(CLASS[0]).map((g, i) => ({ label: g.subject.nombre, values: [promedio(CLASS.map(n => grades(n)[i]?.p1)), promedio(CLASS.map(n => grades(n)[i]?.p2))] }))
@@ -473,8 +413,6 @@ const TeacherReportesParciales: View = () => { const grades = useGrades(); retur
 const TEACHER_VIEWS: Record<string, View> = {
   'panel-de-control': TeacherPanel,
   'enviar-tareas': TeacherTareas, 'control-lectura-tareas': TeacherLectura,
-  fallas: TeacherFallas, inasistencias: TeacherInasistencias, 'horario-estudiante': TeacherHorario,
-  'imprimir-boletines': () => <StudentPicker>{who => <Report who={who} period={1} />}</StudentPicker>,
-  'imprimir-parciales': () => <StudentPicker>{who => <Report who={who} period={2} />}</StudentPicker>,
+  fallas: TeacherFallas, inasistencias: TeacherInasistencias,
   reportes: TeacherReportes, 'reportes-parciales': TeacherReportesParciales,
 }

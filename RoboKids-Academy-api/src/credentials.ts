@@ -6,7 +6,7 @@ import 'dotenv/config'
 import { randomBytes } from 'node:crypto'
 import { writeFileSync } from 'node:fs'
 import { Database } from './database.js'
-import { hashPassword } from './identity/passwords.js'
+import { credentialFor } from './identity/passwords.js'
 
 const roles = ['administrador', 'superadministrador'] as const
 const names: Record<string, string> = { administrador: 'Administración', superadministrador: 'Superadministración' }
@@ -28,11 +28,11 @@ const db = new Database()
 const lines = [`# Credenciales generadas el ${new Date().toISOString()}. No las compartas por escrito; cámbialas en «Cambiar Clave».`]
 for (const { email, rol } of targets) {
   const clave = password()
-  const passwordHash = await hashPassword(clave)
+  const credential = await credentialFor(clave)
   await db.$transaction(async tx => {
     const user = await tx.usuario.upsert({
-      where: { email }, update: { passwordHash, estado: 'habilitado' },
-      create: { nombre: names[rol]!, email, passwordHash, roles: { create: { rol: { connect: { codigo: rol } } } } },
+      where: { email }, update: { ...credential, estado: 'habilitado' },
+      create: { nombre: names[rol]!, email, ...credential, roles: { create: { rol: { connect: { codigo: rol } } } } },
       select: { id: true, roles: { select: { rol: { select: { codigo: true } } } } },
     })
     // Si la cuenta ya existía con otro rol, se le añade el pedido.

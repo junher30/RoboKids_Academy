@@ -5,7 +5,7 @@ import { Icon, type IconName } from '@/components/Icon'
 
 const STUDENT: [string, string, IconName][] = [
   ['panel-de-control', 'Panel de control', 'tablero'], ['notas', 'Notas', 'nota'], ['notas-parciales', 'Notas parciales', 'parcial'], ['fallas', 'Fallas', 'alerta'],
-  ['bandeja-de-entrada', 'Mensajes', 'bandeja'], ['circulares', 'Circulares', 'circular'], ['agenda-virtual', 'Agenda', 'agenda'], ['imprimir-boletines', 'Boletín', 'imprimir'],
+  ['bandeja-de-entrada', 'Mensajes', 'bandeja'], ['circulares', 'Circulares', 'circular'], ['agenda-virtual', 'Agenda', 'agenda'], ['horario-clases', 'Horario', 'horario'],
 ]
 const TEACHER: [string, string, IconName][] = [
   ['panel-de-control', 'Panel de control', 'tablero'], ['notas', 'Planilla de notas', 'nota'], ['notas-parciales', 'Notas parciales', 'parcial'], ['fallas', 'Registrar fallas', 'alerta'],

@@ -1,4 +1,5 @@
 import type { Database } from './database.js'
+import type { Credential } from './identity/passwords.js'
 
 // Perfiles de demostración: un profesor y una estudiante a mitad del año escolar (calendario A, junio),
 // con grupos, compañeros, entregas, notas, metas, insignias y avance en los kits. Todo es ficticio.
@@ -72,10 +73,10 @@ const groups: Group[] = [
   },
 ]
 
-export async function seedDemo(db: Database, passwordHash: string) {
+export async function seedDemo(db: Database, credential: Credential) {
   const account = (nombre: string, mail: string, codigo: 'profesor' | 'estudiante') => db.usuario.upsert({
-    where: { email: mail }, update: { passwordHash, estado: 'habilitado' },
-    create: { nombre, email: mail, passwordHash, estado: 'habilitado', roles: { create: { rol: { connect: { codigo } } } } },
+    where: { email: mail }, update: { ...credential, estado: 'habilitado' },
+    create: { nombre, email: mail, ...credential, estado: 'habilitado', roles: { create: { rol: { connect: { codigo } } } } },
   })
   const teacher = await account('Carlos Ramírez', demoTeacher, 'profesor')
   const versions = new Map((await db.versionKit.findMany({ where: { numero: 1, estado: 'publicado' }, select: { id: true, kit: { select: { codigo: true } } } })).map(v => [v.kit.codigo, v.id]))

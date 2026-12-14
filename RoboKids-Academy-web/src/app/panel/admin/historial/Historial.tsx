@@ -14,7 +14,7 @@ const when = (date: string) => new Date(date).toLocaleString('es-CO', { day: 'nu
 
 const permissionLabels: Record<string, string> = {
   'aprendizaje.participar': 'usar kits y actividades', 'entregas.revisar': 'revisar entregas', 'grupos.administrar': 'administrar grupos',
-  'metas.definir': 'definir metas', 'horarios.ver': 'ver horarios', 'horarios.proponer': 'proponer horarios', 'horarios.autorizar': 'autorizar horarios',
+  'metas.definir': 'definir metas', 'horarios.ver': 'ver horarios',
   'usuarios.ver': 'ver cuentas', 'usuarios.administrar': 'crear y editar cuentas', 'usuarios.silenciar': 'silenciar cuentas',
   'usuarios.suspender': 'suspender cuentas', 'permisos.otorgar': 'otorgar permisos', 'historial.ver': 'ver el historial',
   'academico.consultar': 'consultar sus notas', 'academico.calificar': 'calificar en la plataforma escolar', 'academico.administrar': 'administrar la estructura académica',
@@ -30,6 +30,8 @@ function describe(e: Event) {
     'usuario:crear': `creó la cuenta de ${who}${e.detalle ? ' como ' + (roleLabels[e.detalle] ?? e.detalle) : ''}`,
     'usuario:editar': `editó los datos de ${who}`,
     'usuario:restablecer-clave': `restableció la clave de ${who}`,
+    'usuario:asignar-clave': `definió una clave nueva para ${who}`,
+    'usuario:ver-clave': `consultó la clave de ${who}`,
     'usuario:silenciar': `silenció a ${who}`,
     'usuario:quitar-silencio': `quitó el silencio a ${who}`,
     'usuario:suspender': `suspendió a ${who}`,
@@ -43,6 +45,8 @@ function describe(e: Event) {
     'adjudicacion:otorgar': 'otorgó una insignia',
     'periodo:cerrar': `cerró el ${(e.detalle ?? 'periodo').toLowerCase()}`,
     'periodo:reabrir': `reabrió el ${(e.detalle ?? 'periodo').toLowerCase()}`,
+    'horario:agregar-bloque': `agregó al horario ${e.detalle ?? 'un bloque'}`,
+    'horario:quitar-bloque': `quitó del horario ${e.detalle ?? 'un bloque'}`,
   }
   return texts[key] ?? `${e.accion} (${e.entidad})`
 }

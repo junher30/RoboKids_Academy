@@ -17,8 +17,8 @@ export function AdminHome() {
   ]
   const tools: [string, string, string, IconName][] = [
     ['/panel/admin/cuentas', 'Cuentas y permisos', 'Crear cuentas, otorgar permisos, silenciar o suspender.', 'usuarios'],
-    ...(permisos.includes('horarios.proponer') || permisos.includes('horarios.autorizar')
-      ? [['/panel/horarios', 'Horarios', permisos.includes('horarios.autorizar') ? 'Autorizar los cambios de horario propuestos.' : 'Proponer cambios en los horarios de los grupos.', 'horario'] as [string, string, string, IconName]] : []),
+    ...(permisos.includes('academico.administrar')
+      ? [['/panel/escolar/horario-clases', 'Horarios de clase', 'Buscar un grado y registrar su horario.', 'horario'] as [string, string, string, IconName]] : []),
     ...(permisos.includes('historial.ver') ? [['/panel/admin/historial', 'Historial', 'Cambios de notas y acciones de administración.', 'historial'] as [string, string, string, IconName]] : []),
   ]
   return <section className="mt-8" aria-labelledby="admin-titulo">

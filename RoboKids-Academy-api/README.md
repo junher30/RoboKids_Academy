@@ -14,7 +14,8 @@ Cuentas ficticias: `docente@`, `otro@`, `estudiante@`, `admin@` y `deshabilitada
 
 `npm run credentials` (después de `npm run build`) genera una clave aleatoria de 18 caracteres para `admin@example.test` (administrador) y `superadmin@example.test` (superadministrador). Crea la cuenta si no existe, le agrega el rol si le falta y cierra sus sesiones abiertas. Para otras cuentas: `npm run credentials -- correo:rol correo:rol`.
 
-- **En la base** solo se guarda el hash Argon2id de cada clave (`usuario.password_hash`), como con cualquier cuenta.
+- **En la base** se guarda el hash Argon2id de cada clave (`usuario.password_hash`), con el que se verifica el acceso, y una copia cifrada con AES-256-GCM (`usuario.clave_cifrada`) para que la superadministración la consulte en «Cuentas y permisos».
+- **La llave de esa copia** va en `CREDENTIALS_KEY` (genera una con `openssl rand -base64 32`). En desarrollo, si falta, se crea `.llave-credenciales-local` en esta carpeta (permisos `600`, ignorada por git). No la borres: sin ella las copias no se pueden leer. En producción, sin `CREDENTIALS_KEY` no se guardan copias.
 - **La clave en claro** se escribe una sola vez en `.credenciales-locales.txt`, en esta carpeta, con permisos `600` (solo tu usuario lo lee). El archivo está en `.gitignore`. La consola y los registros muestran solo los correos y la ruta, nunca las claves.
 - Volver a ejecutarlo invalida las claves anteriores. Cuando las hayas guardado en tu gestor de contraseñas, borra el archivo.
 - No está pensado para producción: allí cada persona fija su clave con «Cambiar Clave» después de recibir una temporal.
