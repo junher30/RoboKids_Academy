@@ -5,6 +5,9 @@ import type { Account } from '../identity/auth.service.js'
 
 const published = { estado: 'publicado' } as const
 
+/** La guía docente incluye criterios de valoración: solo la recibe quien administra grupos. */
+const guideFor = (account: Account, guide: string | null) => account.permisos.includes('grupos.administrar') ? guide : null
+
 @Controller('kits')
 export class KitsController {
   constructor(@Inject(Database) private readonly db: Database) {}
@@ -22,7 +25,7 @@ export class KitsController {
       },
     })
     return kits.map(({ versiones: [version], ...kit }) => ({
-      ...kit, versionId: version.id, tieneArmado: version.armado !== null,
+      ...kit, guiaDocente: guideFor(account, kit.guiaDocente), versionId: version.id, tieneArmado: version.armado !== null,
       etapas: version.etapas.length, completadas: version.etapas.filter(e => e.progresos.length).length,
     }))
   }
@@ -41,7 +44,7 @@ export class KitsController {
     if (!version) throw new NotFoundException('Este kit no está disponible.')
     const { kit, armados, etapas, ...rest } = version
     return {
-      ...rest, titulo: kit.titulo, descripcion: kit.descripcion, categoria: kit.categoria, nivel: kit.nivel, imagen: kit.imagen, guiaDocente: kit.guiaDocente,
+      ...rest, titulo: kit.titulo, descripcion: kit.descripcion, categoria: kit.categoria, nivel: kit.nivel, imagen: kit.imagen, guiaDocente: guideFor(account, kit.guiaDocente),
       etapas: etapas.map(({ progresos, ...etapa }) => ({ ...etapa, completada: progresos.length > 0 })),
       pasosArmados: armados[0]?.pasos ?? 0,
     }

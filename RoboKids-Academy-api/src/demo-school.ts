@@ -10,7 +10,7 @@ const near = (days: number) => new Date(+today() + days * MS)
 
 const TAREAS: [string, string, string, number, number][] = [
   ['Matemáticas', 'Taller de multiplicación', 'Resuelve los ejercicios 1 a 10 de la página 84. Muestra el procedimiento.', -2, 3],
-  ['Tecnología e Informática', 'Video del compactador', 'Graba un video de un minuto explicando cómo funciona tu compactador.', -5, 6],
+  ['Tecnología e Informática', 'Video del FAN', 'Graba un video de un minuto explicando cómo funciona tu ventilador FAN.', -5, 6],
   ['Lenguaje', 'Mi cuento favorito', 'Escribe un resumen de tu cuento favorito con inicio, nudo y desenlace.', -6, 1],
   ['Ciencias Naturales', 'Germinador de fríjol', 'Registra cada día en tu cuaderno cómo cambia la semilla. Dibuja lo que observas.', -12, 8],
   ['Inglés', 'My family tree', 'Make a family tree with photos or drawings and write the names in English.', -15, -4],

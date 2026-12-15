@@ -22,7 +22,7 @@ export function KitList() {
         <span className={`grid h-52 place-items-center overflow-hidden p-4 ${grounds[i % grounds.length]}`}>
           {kit.imagen
             // eslint-disable-next-line @next/next/no-img-element
-            ? <img src={kit.imagen} alt="" className="max-h-full max-w-full object-contain transition-transform duration-500 group-hover:scale-[1.03] motion-reduce:transition-none" />
+            ? <img src={kit.imagen} alt="" className="h-44 w-full object-contain transition-transform duration-500 group-hover:scale-[1.03] motion-reduce:transition-none" />
             : <KitArt category={kit.categoria} className="h-28 text-azul" />}
         </span>
         <div className="flex flex-1 flex-col gap-3 p-5">

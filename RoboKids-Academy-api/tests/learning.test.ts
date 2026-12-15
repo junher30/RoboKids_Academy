@@ -65,7 +65,9 @@ test('CP-016, CP-017: las etapas llegan en orden e identificadas', async () => {
   assert.deepEqual(data.etapas.map((e: { titulo: string }) => e.titulo), ['A', 'B'])
   assert.ok(data.etapas.every((e: { id: string; contenido: string }) => e.id && e.contenido))
   assert.equal(data.imagen, '/kits/abierto.webp')
-  assert.equal(data.guiaDocente, 'Guía')
+  assert.equal(data.guiaDocente, null)
+  assert.equal((await call('ana', 'GET', '/kits')).data[0].guiaDocente, null)
+  assert.equal((await call('tutor', 'GET', '/kits/versions/' + ids.open)).data.guiaDocente, 'Guía')
 })
 
 test('CP-048, CP-049: el avance de etapa es propio, repetible y reversible', async () => {

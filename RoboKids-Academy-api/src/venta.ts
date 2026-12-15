@@ -73,5 +73,9 @@ try {
     ] })
     await marcar('terminar')
     console.log('Colegio de demostración creado: segundo periodo en curso.')
-  } else console.log('El colegio de demostración ya existía: se repusieron las claves de las cuatro cuentas.')
+  } else {
+    // Los kits se actualizan sin borrar lo que hicieron los visitantes.
+    await seedKits(db)
+    console.log('El colegio de demostración ya existía: se repusieron las claves de las cuatro cuentas.')
+  }
 } finally { await db.$disconnect() }

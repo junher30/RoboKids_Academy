@@ -26,7 +26,7 @@ Cuentas ficticias: `docente@`, `otro@`, `estudiante@`, `admin@` y `deshabilitada
 
 ## Contenido
 
-`content/kits.json` contiene kits **de ejemplo**, sin validación pedagógica. `npm run seed` los publica una sola vez como versión 1.
+`content/kits.json` contiene los cinco proyectos de aula: Pinta Bot, Ant Bot, Crocodrile Bot, FAN y Robot Line. `npm run seed` los publica una sola vez como versión 1 y retira los kits anteriores (`src/demo-kits.ts`): las actividades de ejemplo pasan al kit nuevo con sus entregas y notas, y un kit que otro docente haya asignado queda en borrador.
 
 ## Pendiente
 

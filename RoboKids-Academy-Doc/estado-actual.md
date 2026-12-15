@@ -50,7 +50,7 @@ Hay cuatro roles. Cada rol trae permisos, y la administración puede otorgar per
 
 | Apartado | Cómo funciona |
 |---|---|
-| **Kits** | Catálogo de proyectos de aula (por ejemplo «Robot Race»). Cada kit tiene etapas, materiales, objetivos y guía docente. El avance por etapa se guarda. |
+| **Kits** | Catálogo de proyectos de aula (por ejemplo «Robot Line»). Cada kit tiene etapas, materiales, objetivos y guía docente. El avance por etapa se guarda. |
 | **Armado 3D del kit** | En `/panel/kits/:id/armado`: el estudiante arma el robot pieza por pieza sobre una escena 3D siguiendo las instrucciones; el avance queda guardado. Botones «Abrir armado 3D» y «Practicar en el armado 3D». |
 | **Bloques** | Programación por bloques con escenario y retos; los proyectos se guardan con versiones. |
 | **Python** | Lecciones y editor de Python con intérprete en el navegador. |

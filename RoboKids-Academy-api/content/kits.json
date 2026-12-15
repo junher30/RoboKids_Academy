@@ -1,306 +1,714 @@
 [
  {
-  "codigo": "robot-race",
-  "titulo": "Robot Race",
-  "descripcion": "Construye un robot que se mueve sin ruedas, gracias a la vibración y a dos cepillos.",
-  "categoria": "Robótica",
-  "nivel": "Transición",
-  "imagen": "/kits/robot-race/portada.webp",
-  "objetivos": "Explorar el movimiento y las vibraciones; reconocer las piezas; comparar texturas; crear con distintos materiales y participar en la construcción.",
-  "guiaDocente": "Referentes curriculares (MEN): DBA 13 de transición, exploración y construcción; DBA 14 y 15, pensamiento métrico y clasificación. Los Estándares Básicos de 1.º a 3.º (circuitos sencillos con pilas; comparación de atributos medibles) son horizonte de continuidad, no exigencias de transición.\n\nQué observar: reconoce piezas y su función (señala motor, pilas y cepillos); distingue texturas (agrupa materiales); participa en el armado; reconoce el efecto de la vibración; compara recorridos.\n\nValoración: L (lo manifiesta de manera autónoma), EP (en proceso), CA (con acompañamiento). Si no se observó, deja sin marcar y anota una nueva oportunidad.\n\nSeguridad: la soldadura y la revisión eléctrica son responsabilidad del adulto. No se valora al niño por realizar tareas peligrosas ni únicamente por lograr que el robot funcione.",
+  "codigo": "pinta-bot",
+  "titulo": "Pinta Bot",
+  "descripcion": "Construye un robot con tres marcadores que vibra, baila y deja caminos de colores sobre el papel.",
+  "categoria": "Robótica y arte",
+  "nivel": "Pre-jardín",
+  "imagen": "/kits/pinta-bot/portada.webp",
+  "objetivos": "Explorar colores, reconocer algunas piezas, descubrir el movimiento y crear trazos propios con acompañamiento docente.",
+  "guiaDocente": "Referentes curriculares: Bases Curriculares para la Educación Inicial y Preescolar (MEN, 2017). Propósitos: 1. Identidad y relaciones; 2. Comunicación y expresión; 3. Exploración y comprensión del mundo. Actividades rectoras: juego, arte, literatura y exploración del medio.\n\nSTEAM: ciencia y tecnología (observa la vibración y reconoce el interruptor); ingeniería (participa en el ensamble de piezas seguras); arte (elige colores y crea trazos libres); matemáticas (cuenta hasta tres con apoyo y compara colores).\n\nQué observar: reconoce alguna pieza; explora el movimiento y la vibración; participa en el armado seguro; elige colores y crea trazos; mezcla y explora materiales; relaciona formas y cantidades con apoyo; comunica ideas y comparte.\n\nValoración: L (lo manifiesta), EP (en proceso), CA (con acompañamiento). Es cualitativa y formativa. Si algo no se observa, ofrece otra oportunidad.\n\nAcompañamiento: alterna las fichas con juego corporal, literatura, arte libre y exploración. No exijas terminar todas las fichas en una sesión. Las páginas citadas son las del libro del proyecto, contadas desde la portada.\n\nSeguridad: solo el docente manipula el cautín caliente, siempre sin pila. Mantén piezas pequeñas, cauchas y elementos giratorios bajo control adulto. Usa marcadores lavables no tóxicos, papel amplio y una superficie estable. Revisa el montaje y protege la pieza giratoria antes de encender.",
   "etapas": [
    {
     "tipo": "contextualizacion",
-    "titulo": "El robot bailarín",
-    "contenido": "Escucha el cuento y conversa con tu docente.\n\nLuna preparó una pista para su robot. No tenía ruedas, pero sí dos cepillos. Al encenderlo, comenzó a temblar y a desplazarse. Luna quiso descubrir qué suelo le ayudaría a avanzar.\n\n¿Cómo crees que se mueve? ¿Qué pasará si lo ponemos sobre una tela? Dibuja el lugar donde correrá tu robot.",
-    "imagen": "/kits/robot-race/portada.webp"
+    "titulo": "El robot artista",
+    "contenido": "Una mañana, Luna llegó al salón y encontró una hoja blanca muy grande. Quería pintarla, pero no sabía por dónde empezar. Su docente le mostró un pequeño robot con dos ojos curiosos y tres marcadores. Se llamaba Pinta Bot.\n\nLuna eligió los colores y, con ayuda, preparó al robot. Cuando estuvo listo, lo colocó sobre el papel. ¡Clic! Al encenderlo, Pinta Bot comenzó a temblar y a bailar. Sus marcadores dejaron caminos verdes, amarillos y azules.\n\n—¡Mira, parece un jardín! —dijo Luna. Su amigo Tomás vio un río y otra niña imaginó una mariposa. Todos miraban la misma pintura, pero cada uno descubría algo diferente.\n\nAl apagarlo, el robot quedó quieto. Luna sonrió: no necesitaba dibujar igual que los demás. Había creado una obra especial con sus amigos. Juntos cuidaron los materiales y buscaron un lugar para exponerla.\n\nConversemos: ¿qué hizo Pinta Bot? ¿Qué imaginó Luna? ¿Qué pintarías tú? Dibuja un color o una huella que recuerdes.",
+    "imagen": "/kits/pinta-bot/portada.webp"
    },
    {
     "tipo": "saberes-previos",
-    "titulo": "Mis manos descubren",
-    "contenido": "Toca los materiales que te entrega el docente.\n\nLiso: pega un trozo de cartulina lisa. Suave: pega un poco de algodón. Rugoso: pega papel corrugado."
+    "titulo": "Detectives de colores",
+    "contenido": "Busca objetos grandes del salón con los colores de Pinta Bot.\n\nVerde, amarillo y azul: señala un objeto de cada color. Después dibuja o pega una muestra grande de papel (libro, pág. 4)."
    },
    {
     "tipo": "video",
-    "titulo": "Mi primer cepillo robot",
-    "contenido": "Antes de ver: ¿puede moverse un robot sin ruedas?\n\nMientras observas: mira el cepillo y el movimiento.\n\nDespués de ver: dibuja cómo imaginas que se desplaza.",
-    "video": "https://www.youtube.com/watch?v=9671Q4OXis8"
+    "titulo": "La canción de los colores",
+    "contenido": "Antes de ver: busca un color en tu ropa.\n\nMientras observas: señala los colores que reconozcas.\n\nDespués de ver: elige un color y pinta el círculo (libro, pág. 5).\n\nVideo de Smile and Learn - Español.",
+    "video": "https://www.youtube.com/watch?v=p8UJLmNMp_w"
    },
    {
     "tipo": "video",
-    "titulo": "Robot con un cepillo viejo",
-    "contenido": "Antes de ver: ¿qué hace que el cepillo tiemble?\n\nMientras observas: mira la demostración del robot en movimiento.\n\nDespués de ver: imita el movimiento con tus manos.",
-    "video": "https://www.youtube.com/watch?v=oaZ8GdHX09s"
+    "titulo": "Un robot que pinta",
+    "contenido": "Antes de ver: ¿puede pintar un robot?\n\nMientras observas: mira cómo se mueve el robot de vaso.\n\nDespués de ver: dibuja un trazo como el que viste (libro, pág. 6).\n\nVideo de Aprender es la Papa.",
+    "video": "https://www.youtube.com/watch?v=wc5-MXMr7jI"
    },
    {
     "tipo": "saberes",
-    "titulo": "¿Por qué se mueve?",
-    "contenido": "Las pilas entregan energía eléctrica. El motor gira y la bornera montada en el eje produce vibración. Las cerdas de los cepillos transmiten ese movimiento al suelo.\n\nAsí, Robot Race se desplaza sin ruedas y puede cambiar de dirección.",
-    "imagen": "/kits/robot-race/motor.webp"
+    "titulo": "¿Por qué pinta y se mueve?",
+    "contenido": "Observa el robot y escucha la explicación.\n\nPila AA: entrega energía.\n\nMotor y pieza en L: el giro desequilibrado produce vibración.\n\nInterruptor: enciende y apaga.\n\nMarcadores: dejan trazos en el papel.",
+    "imagen": "/kits/pinta-bot/motor-l.webp"
    },
    {
     "tipo": "componentes",
     "titulo": "Conozco mi kit",
-    "contenido": "Señala las piezas en tu kit apagado. ¿Cuál tiene cerdas?",
-    "imagen": "/kits/robot-race/inventario.webp"
+    "contenido": "Señala las piezas con el robot apagado: los ojos, el interruptor, el portapilas con su pila, el motor, la pieza blanca en L, el soporte verde, la base redonda y los tres marcadores.\n\n¿Qué hace que pinte? La pila da energía, el motor produce movimiento y el marcador deja color. Búscalos junto al docente y cuenta qué hace cada uno (libro, págs. 8 y 28).",
+    "imagen": "/kits/pinta-bot/piezas.webp"
    },
    {
     "tipo": "arte",
-    "titulo": "Arte y motricidad",
-    "contenido": "Mi robot brillante: decora la base del dibujo con escarcha en gel y papel de colores.\n\nEspirales divertidas: repasa las espirales con crayones y forma una con limpiapipas.\n\nPintamos con cepillos: usa un cepillo separado del kit, témpera lavable y papel. Prueba líneas, puntos y huellas."
+    "titulo": "Mi robot de colores",
+    "contenido": "Mi robot de colores: decora el dibujo con crayones y trozos grandes de papel (pág. 9).\n\nLíneas bailarinas: sigue los caminos con tu dedo y después con un crayón (pág. 10).\n\nEl jardín de las huellas: con témpera lavable, completa las flores con tu dedo o una esponja grande (pág. 11).\n\nMi gran Pinta Bot: colorea el cuerpo, los dos ojos y los tres marcadores. ¿Qué color escogiste? Cuéntaselo a tu docente (pág. 16)."
    },
    {
     "tipo": "juego",
-    "titulo": "El baile de las vibraciones",
-    "contenido": "Escucha las señales del docente y mueve tu cuerpo.\n\nVerde: ¡a bailar! Mueve tus manos y pies suavemente. Amarillo: ¡tiembla! Haz movimientos cortitos. Rojo: ¡quietos! Detén el movimiento y respira.\n\nDespués, decora las banderas de salida y meta de tu pista de carreras."
+    "titulo": "La orquesta de los trazos",
+    "contenido": "Escucha a tu docente y dibuja al ritmo de las palmas (pág. 12).\n\nUna palma: haz una marca grande. Dos palmas: haz dos marcas de tu color favorito. Palmas suaves: desliza el crayón libremente mientras suenan.\n\nNo buscamos dibujos perfectos: disfrutamos crear.\n\nPinta Bot dice ¡alto!: cuando el docente diga «pinta», mueve los brazos y haz trazos en el aire. Cuando diga «alto», quédate quieto (pág. 27)."
+   },
+   {
+    "tipo": "logica",
+    "titulo": "Uno, dos, tres colores",
+    "contenido": "Tres marcadores, tres colores: señala cada marcador y cuenta con tu docente: uno, dos, tres. Pinta cada círculo del color de su marcador (pág. 13).\n\nUn color para cada marcador: une cada marcador con la mancha del mismo color (pág. 21).\n\nTres patas que pintan: cuenta los marcadores de cada grupo y estampa una mancha por cada uno (pág. 22).\n\nLa paleta de las formas: círculos azules, cuadrados verdes y triángulos amarillos. Señala la base redonda en el robot real (pág. 23).\n\nGrande y pequeño: colorea los pinceles grandes y rodea los pequeños (pág. 24)."
    },
    {
     "tipo": "construccion",
-    "titulo": "Construyo Robot Race",
-    "contenido": "Sigue el manual con tu docente y practica en el armado 3D.\n\n1. Preparo las piezas: selecciona la base y los dos cepillos. 2. Armo la estructura: ubica los cepillos y decora con espirales. 3. Preparo el movimiento: el adulto fija la bornera y el motor, y suelda sin pilas. 4. Reviso mi robot: el adulto comprueba las uniones. 5. ¡A probar! El adulto coloca las pilas y te acompaña al encender.",
-    "imagen": "/kits/robot-race/base.webp"
+    "titulo": "Construyo Pinta Bot",
+    "contenido": "Realiza las acciones seguras con ayuda de tu docente (pág. 14) y practica en el armado 3D.\n\n1. Preparo las piezas: selecciono la base, los ojos y los tres marcadores.\n\n2. Armo mi robot: ubico los soportes y los marcadores con ayuda; el adulto asegura las cauchas.\n\n3. Instalo el cuerpo: coloco las piezas grandes siguiendo la demostración.\n\n4. Aprendo las conexiones: señalo los cables y observo cómo el docente realiza la soldadura sin pila.\n\n5. ¡A pintar! El adulto revisa la pieza giratoria y coloca la pila. Pruebo con su ayuda.",
+    "imagen": "/kits/pinta-bot/base.webp"
    },
    {
     "tipo": "experimentacion",
-    "titulo": "¿Dónde avanza mejor?",
-    "contenido": "Prueba en el suelo, con el adulto, durante el mismo tiempo.\n\nSobre cartulina lisa y sobre tela, marca si avanzó o avanzó poco o nada. ¿En cuál superficie avanzó más? Cuéntaselo al grupo."
+    "titulo": "¿Qué hace Pinta Bot?",
+    "contenido": "Observa una prueba breve sobre papel grande, con tu docente. ¿Vibra o tiembla? ¿Deja trazos de colores? ¿Gira o cambia de dirección? Pega una pequeña muestra del dibujo del robot (pág. 15).\n\nEncendido y apagado: mira al docente encender y apagar el robot protegido. Pinta trazos alrededor del robot que se mueve y deja limpio el papel del robot quieto (pág. 29).\n\n¿Qué papel deja otra huella? Haz trazos con el mismo crayón en papel liso y en cartón corrugado. ¿En cuál sentiste más relieve? (pág. 30)"
+   },
+   {
+    "tipo": "arte",
+    "titulo": "La magia de mezclar colores",
+    "contenido": "La magia de mezclar: pon una huella de cada color en el círculo grande, mezcla con el dedo o una esponja y observa el color nuevo (pág. 17).\n\nCaminos anchos de pintura: pinta desde el punto hasta la gota con un color distinto en cada recorrido (pág. 18).\n\nPintura con texturas: estampa con esponja, cartón corrugado, tu dedo y papel arrugado. Compara las marcas (pág. 19).\n\nLa lluvia del robot: llena las gotas y dibuja muchos trazos cortos debajo de cada nube (pág. 20).\n\nEl baile en espiral: repasa las vueltas desde el centro hacia afuera e inventa las tuyas (pág. 25).\n\nEl delantal del artista: rasga trozos grandes de papel de colores y pégalos dentro del delantal (pág. 26)."
+   },
+   {
+    "tipo": "lenguaje",
+    "titulo": "Historias con manchas",
+    "contenido": "El cuadro escondido: mira las manchas y conviértelas en algo que imagines: un animal, una flor o lo que tú quieras (pág. 31).\n\nMi robot de papel: colorea las piezas, pide ayuda para recortarlas y pega el cuerpo, los ojos y los tres marcadores (pág. 32).\n\nPrimero, después y al final: escucha de nuevo el cuento y señala qué pasó primero, qué pasó después y qué pasó al final (pág. 33)."
+   },
+   {
+    "tipo": "convivencia",
+    "titulo": "Cuidamos el taller de arte",
+    "contenido": "Colorea las acciones que ayudan a cuidar los materiales: tapar los marcadores, compartir los colores, limpiar la mesa y guardar los materiales.\n\nSeñala cuáles hacemos antes y después de pintar (pág. 34)."
    },
    {
     "tipo": "evidencias",
-    "titulo": "La gran carrera",
-    "contenido": "Antes de comenzar: organicen una salida común en el suelo; el docente delimita el espacio y revisa los robots.\n\nDurante la carrera: observa cómo se desplaza tu robot. No toques el motor ni la pieza giratoria. Apaga al finalizar.\n\nDibuja lo que más te gustó de la carrera."
+    "titulo": "El mural de Pinta Bot",
+    "contenido": "Mi galería de colores: crea una obra con líneas, puntos y manchas. El adulto puede ayudarte a ponerle nombre (pág. 35).\n\nEl mural: con ayuda de tu docente, crea una pintura con el robot. 1. Elige tus colores. 2. Prueba el robot. 3. Comparte tu obra (pág. 36)."
    },
    {
     "tipo": "autoevaluacion",
-    "titulo": "Mi medalla de inventor",
-    "contenido": "Decora tu medalla con papel brillante y colores: «¡Lo intenté! Soy un pequeño inventor».\n\nCuéntale a tu docente: ¿qué construiste? ¿Qué descubriste? ¿Qué te gustaría probar otra vez?"
+    "titulo": "¿Cómo me sentí?",
+    "contenido": "Señala la carita que representa tu experiencia: lo disfruté, necesité ayuda o quiero probar otra vez (pág. 37).\n\nConversemos: ¿qué hiciste? ¿Qué color te gustó?"
    }
   ],
   "materiales": [
    {
-    "nombre": "Base de madera",
+    "nombre": "Base redonda",
     "cantidad": 1,
     "funcion": "Sostiene las piezas",
-    "imagen": "/kits/robot-race/base.webp"
+    "imagen": "/kits/pinta-bot/base.webp"
    },
    {
-    "nombre": "Cepillos",
-    "cantidad": 2,
-    "funcion": "Apoyan el robot y transmiten la vibración al suelo"
+    "nombre": "Soporte verde",
+    "cantidad": 1,
+    "funcion": "Aloja el motor",
+    "imagen": "/kits/pinta-bot/soporte-verde.webp"
+   },
+   {
+    "nombre": "Marcadores",
+    "cantidad": 3,
+    "funcion": "Apoyan al robot y pintan",
+    "imagen": "/kits/pinta-bot/marcadores.webp"
    },
    {
     "nombre": "Motor DC",
     "cantidad": 1,
-    "funcion": "Produce giro",
-    "imagen": "/kits/robot-race/motor.webp",
-    "seguridad": "El adulto fija y suelda el motor, siempre sin pilas."
+    "funcion": "Produce el giro",
+    "imagen": "/kits/pinta-bot/motor.webp",
+    "seguridad": "No toques el motor mientras gira."
    },
    {
-    "nombre": "Bornera",
+    "nombre": "Pieza blanca en L",
     "cantidad": 1,
-    "funcion": "Montada en el eje, ayuda a producir vibración",
-    "seguridad": "No toques la pieza giratoria mientras el robot está encendido."
+    "funcion": "Al girar desequilibrada, genera la vibración",
+    "imagen": "/kits/pinta-bot/pieza-l.webp",
+    "seguridad": "El adulto la protege y la revisa antes de encender."
    },
    {
     "nombre": "Portapilas",
     "cantidad": 1,
-    "funcion": "Sostiene las pilas"
+    "funcion": "Sostiene la pila",
+    "imagen": "/kits/pinta-bot/portapilas.webp"
    },
    {
-    "nombre": "Pilas",
-    "cantidad": 2,
-    "funcion": "Entregan energía",
-    "imagen": "/kits/robot-race/pilas.webp",
-    "seguridad": "Solo el adulto coloca y retira las pilas."
+    "nombre": "Pila AA",
+    "cantidad": 1,
+    "funcion": "Aporta energía",
+    "imagen": "/kits/pinta-bot/pila.webp",
+    "seguridad": "Solo el adulto coloca y retira la pila."
+   },
+   {
+    "nombre": "Interruptor",
+    "cantidad": 1,
+    "funcion": "Controla el encendido",
+    "imagen": "/kits/pinta-bot/interruptor.webp"
    },
    {
     "nombre": "Ojos móviles",
     "cantidad": 2,
-    "funcion": "Decoran"
+    "funcion": "Decoran",
+    "imagen": "/kits/pinta-bot/ojos.webp"
    },
    {
-    "nombre": "Limpiapipas",
+    "nombre": "Soportes metálicos",
     "cantidad": 2,
-    "funcion": "Forman espirales decorativas"
+    "funcion": "Unen los marcadores a la base",
+    "imagen": "/kits/pinta-bot/soportes.webp"
+   },
+   {
+    "nombre": "Cauchas",
+    "cantidad": 5,
+    "funcion": "Sujetan los marcadores",
+    "imagen": "/kits/pinta-bot/cauchas.webp",
+    "seguridad": "Pieza pequeña: siempre con un adulto."
+   },
+   {
+    "nombre": "Tornillos con tuerca",
+    "cantidad": 4,
+    "funcion": "Fijan los soportes",
+    "imagen": "/kits/pinta-bot/tornillos.webp",
+    "seguridad": "Pieza pequeña: siempre con un adulto."
    }
   ],
   "armado": {
    "pasos": [
     {
      "id": "base",
-     "nombre": "Base de madera",
-     "instruccion": "Empieza por la base de madera: sostiene todas las piezas.",
-     "partes": [
-      {
-       "forma": "caja",
-       "tamano": [
-        7,
-        0.5,
-        4
-       ],
-       "posicion": [
-        0,
-        1.55,
-        0
-       ],
-       "rotacion": [
-        0,
-        0,
-        0
-       ],
-       "color": "#E3C08F"
-      }
-     ]
-    },
-    {
-     "id": "cepillo-izq",
-     "nombre": "Cepillo izquierdo",
-     "instruccion": "Ubica un cepillo debajo de la base, con las cerdas hacia el suelo.",
-     "partes": [
-      {
-       "forma": "caja",
-       "tamano": [
-        7.4,
-        0.45,
-        1.1
-       ],
-       "posicion": [
-        0,
-        1.08,
-        1.55
-       ],
-       "rotacion": [
-        0,
-        0,
-        0
-       ],
-       "color": "#2BB3C9"
-      },
-      {
-       "forma": "caja",
-       "tamano": [
-        6.8,
-        0.85,
-        0.9
-       ],
-       "posicion": [
-        0,
-        0.43,
-        1.55
-       ],
-       "rotacion": [
-        0,
-        0,
-        0
-       ],
-       "color": "#EDEDED"
-      }
-     ]
-    },
-    {
-     "id": "cepillo-der",
-     "nombre": "Cepillo derecho",
-     "instruccion": "Ubica el otro cepillo en el lado opuesto.",
-     "partes": [
-      {
-       "forma": "caja",
-       "tamano": [
-        7.4,
-        0.45,
-        1.1
-       ],
-       "posicion": [
-        0,
-        1.08,
-        -1.55
-       ],
-       "rotacion": [
-        0,
-        0,
-        0
-       ],
-       "color": "#2BB3C9"
-      },
-      {
-       "forma": "caja",
-       "tamano": [
-        6.8,
-        0.85,
-        0.9
-       ],
-       "posicion": [
-        0,
-        0.43,
-        -1.55
-       ],
-       "rotacion": [
-        0,
-        0,
-        0
-       ],
-       "color": "#EDEDED"
-      }
-     ]
-    },
-    {
-     "id": "portapilas",
-     "nombre": "Portapilas",
-     "instruccion": "Fija el portapilas sobre la base, todavía sin pilas.",
-     "partes": [
-      {
-       "forma": "caja",
-       "tamano": [
-        3.2,
-        0.5,
-        1.9
-       ],
-       "posicion": [
-        -0.8,
-        2.05,
-        0
-       ],
-       "rotacion": [
-        0,
-        0,
-        0
-       ],
-       "color": "#2A2A2A"
-      }
-     ]
-    },
-    {
-     "id": "motor",
-     "nombre": "Motor DC",
-     "instruccion": "El adulto fija el motor en la parte delantera.",
+     "nombre": "Base redonda",
+     "instruccion": "Empieza por la base azul: sostiene todo el robot.",
      "partes": [
       {
        "forma": "cilindro",
        "tamano": [
-        0.55,
-        1.6
+        2.4,
+        0.2
        ],
        "posicion": [
-        2.2,
-        2.35,
+        0,
+        3,
         0
        ],
        "rotacion": [
         0,
         0,
-        90
+        0
+       ],
+       "color": "#1E9BFF"
+      },
+      {
+       "forma": "cilindro",
+       "tamano": [
+        0.16,
+        0.6
+       ],
+       "posicion": [
+        1.3,
+        2.6,
+        0
+       ],
+       "rotacion": [
+        0,
+        0,
+        0
+       ],
+       "color": "#1E9BFF"
+      },
+      {
+       "forma": "cilindro",
+       "tamano": [
+        0.16,
+        0.6
+       ],
+       "posicion": [
+        -1.3,
+        2.6,
+        0
+       ],
+       "rotacion": [
+        0,
+        0,
+        0
+       ],
+       "color": "#1E9BFF"
+      },
+      {
+       "forma": "cilindro",
+       "tamano": [
+        0.16,
+        0.6
+       ],
+       "posicion": [
+        0.6,
+        2.6,
+        1.2
+       ],
+       "rotacion": [
+        0,
+        0,
+        0
+       ],
+       "color": "#1E9BFF"
+      },
+      {
+       "forma": "cilindro",
+       "tamano": [
+        0.16,
+        0.6
+       ],
+       "posicion": [
+        -0.6,
+        2.6,
+        1.2
+       ],
+       "rotacion": [
+        0,
+        0,
+        0
+       ],
+       "color": "#1E9BFF"
+      },
+      {
+       "forma": "cilindro",
+       "tamano": [
+        0.16,
+        0.6
+       ],
+       "posicion": [
+        0,
+        2.6,
+        -1.3
+       ],
+       "rotacion": [
+        0,
+        0,
+        0
+       ],
+       "color": "#1E9BFF"
+      }
+     ]
+    },
+    {
+     "id": "soportes",
+     "nombre": "Soportes",
+     "instruccion": "Con ayuda, pon los soportes en el borde de la base.",
+     "partes": [
+      {
+       "forma": "caja",
+       "tamano": [
+        0.35,
+        1.7,
+        0.1
+       ],
+       "posicion": [
+        -1.95,
+        2.35,
+        1.1
+       ],
+       "rotacion": [
+        0,
+        -60,
+        0
        ],
        "color": "#B8BCC2"
       },
       {
        "forma": "caja",
        "tamano": [
-        0.3,
-        0.5,
-        0.6
+        0.35,
+        1.7,
+        0.1
        ],
        "posicion": [
-        1.35,
+        1.95,
         2.35,
+        1.1
+       ],
+       "rotacion": [
+        0,
+        60,
+        0
+       ],
+       "color": "#B8BCC2"
+      },
+      {
+       "forma": "caja",
+       "tamano": [
+        0.35,
+        1.7,
+        0.1
+       ],
+       "posicion": [
+        0,
+        2.35,
+        -2.35
+       ],
+       "rotacion": [
+        0,
+        0,
+        0
+       ],
+       "color": "#B8BCC2"
+      }
+     ]
+    },
+    {
+     "id": "marcador-verde",
+     "nombre": "Marcador verde",
+     "instruccion": "Coloca el marcador verde, con la punta hacia el papel.",
+     "partes": [
+      {
+       "forma": "cilindro",
+       "tamano": [
+        0.32,
+        2.6
+       ],
+       "posicion": [
+        -2.3,
+        2.3,
+        1.35
+       ],
+       "rotacion": [
+        0,
+        0,
+        0
+       ],
+       "color": "#1FA045"
+      },
+      {
+       "forma": "cilindro",
+       "tamano": [
+        0.2,
+        0.95
+       ],
+       "posicion": [
+        -2.3,
+        0.55,
+        1.35
+       ],
+       "rotacion": [
+        0,
+        0,
+        0
+       ],
+       "color": "#F5F5F5"
+      },
+      {
+       "forma": "esfera",
+       "tamano": [
+        0.26
+       ],
+       "posicion": [
+        -2.3,
+        3.68,
+        1.35
+       ],
+       "rotacion": [
+        0,
+        0,
+        0
+       ],
+       "color": "#F5F5F5"
+      }
+     ]
+    },
+    {
+     "id": "marcador-amarillo",
+     "nombre": "Marcador amarillo",
+     "instruccion": "Coloca el marcador amarillo en el otro lado.",
+     "partes": [
+      {
+       "forma": "cilindro",
+       "tamano": [
+        0.32,
+        2.6
+       ],
+       "posicion": [
+        2.3,
+        2.3,
+        1.35
+       ],
+       "rotacion": [
+        0,
+        0,
+        0
+       ],
+       "color": "#F9C80E"
+      },
+      {
+       "forma": "cilindro",
+       "tamano": [
+        0.2,
+        0.95
+       ],
+       "posicion": [
+        2.3,
+        0.55,
+        1.35
+       ],
+       "rotacion": [
+        0,
+        0,
+        0
+       ],
+       "color": "#F5F5F5"
+      },
+      {
+       "forma": "esfera",
+       "tamano": [
+        0.26
+       ],
+       "posicion": [
+        2.3,
+        3.68,
+        1.35
+       ],
+       "rotacion": [
+        0,
+        0,
+        0
+       ],
+       "color": "#F5F5F5"
+      }
+     ]
+    },
+    {
+     "id": "marcador-azul",
+     "nombre": "Marcador azul",
+     "instruccion": "El marcador azul va atrás. ¡Ya son tres!",
+     "partes": [
+      {
+       "forma": "cilindro",
+       "tamano": [
+        0.32,
+        2.6
+       ],
+       "posicion": [
+        0,
+        2.3,
+        -2.75
+       ],
+       "rotacion": [
+        0,
+        0,
+        0
+       ],
+       "color": "#1976D2"
+      },
+      {
+       "forma": "cilindro",
+       "tamano": [
+        0.2,
+        0.95
+       ],
+       "posicion": [
+        0,
+        0.55,
+        -2.75
+       ],
+       "rotacion": [
+        0,
+        0,
+        0
+       ],
+       "color": "#F5F5F5"
+      },
+      {
+       "forma": "esfera",
+       "tamano": [
+        0.26
+       ],
+       "posicion": [
+        0,
+        3.68,
+        -2.75
+       ],
+       "rotacion": [
+        0,
+        0,
+        0
+       ],
+       "color": "#F5F5F5"
+      }
+     ]
+    },
+    {
+     "id": "cauchas",
+     "nombre": "Cauchas",
+     "instruccion": "El adulto asegura los marcadores con las cauchas.",
+     "partes": [
+      {
+       "forma": "toro",
+       "tamano": [
+        0.36,
+        0.07
+       ],
+       "posicion": [
+        -2.3,
+        1.7,
+        1.35
+       ],
+       "rotacion": [
+        90,
+        0,
+        0
+       ],
+       "color": "#C98B2B"
+      },
+      {
+       "forma": "toro",
+       "tamano": [
+        0.36,
+        0.07
+       ],
+       "posicion": [
+        -2.3,
+        2.8,
+        1.35
+       ],
+       "rotacion": [
+        90,
+        0,
+        0
+       ],
+       "color": "#C98B2B"
+      },
+      {
+       "forma": "toro",
+       "tamano": [
+        0.36,
+        0.07
+       ],
+       "posicion": [
+        2.3,
+        1.7,
+        1.35
+       ],
+       "rotacion": [
+        90,
+        0,
+        0
+       ],
+       "color": "#C98B2B"
+      },
+      {
+       "forma": "toro",
+       "tamano": [
+        0.36,
+        0.07
+       ],
+       "posicion": [
+        2.3,
+        2.8,
+        1.35
+       ],
+       "rotacion": [
+        90,
+        0,
+        0
+       ],
+       "color": "#C98B2B"
+      },
+      {
+       "forma": "toro",
+       "tamano": [
+        0.36,
+        0.07
+       ],
+       "posicion": [
+        0,
+        1.7,
+        -2.75
+       ],
+       "rotacion": [
+        90,
+        0,
+        0
+       ],
+       "color": "#C98B2B"
+      },
+      {
+       "forma": "toro",
+       "tamano": [
+        0.36,
+        0.07
+       ],
+       "posicion": [
+        0,
+        2.8,
+        -2.75
+       ],
+       "rotacion": [
+        90,
+        0,
+        0
+       ],
+       "color": "#C98B2B"
+      }
+     ]
+    },
+    {
+     "id": "soporte-verde",
+     "nombre": "Soporte verde",
+     "instruccion": "Coloca el soporte verde en el centro: será el cuerpo.",
+     "partes": [
+      {
+       "forma": "caja",
+       "tamano": [
+        2,
+        1.9,
+        1.7
+       ],
+       "posicion": [
+        0,
+        4.05,
+        0
+       ],
+       "rotacion": [
+        0,
+        0,
+        0
+       ],
+       "color": "#6CC81E"
+      }
+     ]
+    },
+    {
+     "id": "motor",
+     "nombre": "Motor DC",
+     "instruccion": "El motor va dentro del soporte verde, con el eje hacia arriba.",
+     "partes": [
+      {
+       "forma": "cilindro",
+       "tamano": [
+        0.55,
+        0.5
+       ],
+       "posicion": [
+        0,
+        5.2,
+        0
+       ],
+       "rotacion": [
+        0,
+        0,
+        0
+       ],
+       "color": "#B8BCC2"
+      },
+      {
+       "forma": "cilindro",
+       "tamano": [
+        0.08,
+        0.7
+       ],
+       "posicion": [
+        0,
+        5.75,
         0
        ],
        "rotacion": [
@@ -313,646 +721,21 @@
      ]
     },
     {
-     "id": "bornera",
-     "nombre": "Bornera",
-     "instruccion": "La bornera va en el eje del motor: al girar, hace vibrar el robot.",
-     "partes": [
-      {
-       "forma": "cilindro",
-       "tamano": [
-        0.06,
-        0.5
-       ],
-       "posicion": [
-        3.15,
-        2.35,
-        0
-       ],
-       "rotacion": [
-        0,
-        0,
-        90
-       ],
-       "color": "#B8BCC2"
-      },
-      {
-       "forma": "caja",
-       "tamano": [
-        0.6,
-        0.5,
-        0.9
-       ],
-       "posicion": [
-        3.55,
-        2.35,
-        0.25
-       ],
-       "rotacion": [
-        0,
-        0,
-        0
-       ],
-       "color": "#2F6FD6"
-      }
-     ]
-    },
-    {
-     "id": "ojos",
-     "nombre": "Ojos móviles",
-     "instruccion": "Pega los ojos en la parte delantera.",
-     "partes": [
-      {
-       "forma": "esfera",
-       "tamano": [
-        0.42
-       ],
-       "posicion": [
-        2.9,
-        2.15,
-        1.35
-       ],
-       "rotacion": [
-        0,
-        0,
-        0
-       ],
-       "color": "#FFFFFF"
-      },
-      {
-       "forma": "esfera",
-       "tamano": [
-        0.42
-       ],
-       "posicion": [
-        2.9,
-        2.15,
-        -1.35
-       ],
-       "rotacion": [
-        0,
-        0,
-        0
-       ],
-       "color": "#FFFFFF"
-      },
-      {
-       "forma": "esfera",
-       "tamano": [
-        0.18
-       ],
-       "posicion": [
-        3.25,
-        2.2,
-        1.35
-       ],
-       "rotacion": [
-        0,
-        0,
-        0
-       ],
-       "color": "#2A2A2A"
-      },
-      {
-       "forma": "esfera",
-       "tamano": [
-        0.18
-       ],
-       "posicion": [
-        3.25,
-        2.2,
-        -1.35
-       ],
-       "rotacion": [
-        0,
-        0,
-        0
-       ],
-       "color": "#2A2A2A"
-      }
-     ]
-    },
-    {
-     "id": "limpiapipas",
-     "nombre": "Espirales",
-     "instruccion": "Forma espirales con los limpiapipas y decora la parte trasera.",
-     "partes": [
-      {
-       "forma": "toro",
-       "tamano": [
-        0.55,
-        0.16
-       ],
-       "posicion": [
-        -3,
-        2.35,
-        1.3
-       ],
-       "rotacion": [
-        90,
-        0,
-        0
-       ],
-       "color": "#F06292"
-      },
-      {
-       "forma": "toro",
-       "tamano": [
-        0.55,
-        0.16
-       ],
-       "posicion": [
-        -3,
-        2.35,
-        -1.3
-       ],
-       "rotacion": [
-        90,
-        0,
-        0
-       ],
-       "color": "#F06292"
-      }
-     ]
-    },
-    {
-     "id": "pilas",
-     "nombre": "Pilas",
-     "instruccion": "Al final, con el adulto, se colocan las pilas para probar.",
-     "partes": [
-      {
-       "forma": "cilindro",
-       "tamano": [
-        0.36,
-        2.6
-       ],
-       "posicion": [
-        -0.8,
-        2.62,
-        -0.42
-       ],
-       "rotacion": [
-        0,
-        0,
-        90
-       ],
-       "color": "#3DAA45"
-      },
-      {
-       "forma": "cilindro",
-       "tamano": [
-        0.36,
-        2.6
-       ],
-       "posicion": [
-        -0.8,
-        2.62,
-        0.42
-       ],
-       "rotacion": [
-        0,
-        0,
-        90
-       ],
-       "color": "#3DAA45"
-      }
-     ]
-    }
-   ]
-  }
- },
- {
-  "codigo": "compactor",
-  "titulo": "Compactor",
-  "descripcion": "Construye una compactadora que avanza gracias a un circuito eléctrico y un motorreductor.",
-  "categoria": "Robótica",
-  "nivel": "Primaria (1.º a 3.º)",
-  "imagen": "/kits/compactor/portada.webp",
-  "objetivos": "Reconocer la utilidad de las máquinas simples y complejas; identificar los componentes eléctricos y mecánicos; diferenciar un motor de un motorreductor; construir y probar el modelo; medir distancias y explicar los resultados.",
-  "guiaDocente": "Referentes curriculares (MEN, Estándares Básicos de Competencias, 2006): Ciencias Naturales, «Construyo circuitos eléctricos simples con pilas» (p. 133); Matemáticas, «Realizo y describo procesos de medición con patrones arbitrarios y algunos estandarizados» (p. 81).\n\nQué observar: nombra pilas, cables, interruptor y motorreductor; distingue motor y motorreductor; participa en el armado y cuida las piezas; predice, prueba y mide desde la misma salida en centímetros; presenta el modelo y explica lo ocurrido, incluso si no se desplaza.\n\nValoración: L (logrado con autonomía), EP (en proceso), CA (con apoyo frecuente).\n\nSeguridad: el estudiante hace el montaje mecánico; el adulto hace las soldaduras y maneja la silicona caliente. No tocar ejes ni ruedas en movimiento; desconectar la alimentación antes de ajustar el circuito.",
-  "etapas": [
-   {
-    "tipo": "contextualizacion",
-    "titulo": "La misión del camino",
-    "contenido": "Alma y Leo dibujaron un camino para su obra de juguete. La profe puso el Compactor detrás de una línea de cinta. Alma señaló el rodillo delantero y preguntó: ¿qué piezas harán avanzar al robot?\n\nLeo encendió el Compactor y vio girar las ruedas verdes. Alma descubrió que las pilas suministran energía al motorreductor y los ejes transmiten el giro a las ruedas.\n\nAhora es tu turno: dibuja cómo imaginas tu Compactor en el camino.",
-    "imagen": "/kits/compactor/portada.webp"
-   },
-   {
-    "tipo": "saberes-previos",
-    "titulo": "Saberes previos",
-    "contenido": "Energía y conexiones: ¿qué juguetes de tu casa funcionan con pilas? ¿Qué pasa si un cable se desconecta?\n\nRuedas y ejes: ¿dónde se apoyan las ruedas de un carrito? ¿Qué pieza gira con ellas?\n\nForma y función: compara las ruedas verdes y el rodillo delantero. ¿En qué se parecen y qué tarea cumple cada uno?"
-   },
-   {
-    "tipo": "video",
-    "titulo": "Un rodillo para el camino",
-    "contenido": "Antes de ver: ¿qué podríamos usar para alisar un camino de juguete?\n\nMientras observas: identifica el rodillo de la compactadora.\n\nDespués de ver: compara el rodillo de la máquina con el de tu modelo.",
-    "video": "https://www.youtube.com/watch?v=tEiW734HevU"
-   },
-   {
-    "tipo": "video",
-    "titulo": "Máquinas simples y complejas",
-    "contenido": "Antes de ver: ¿qué juguete conoces que tenga ruedas?\n\nMientras observas: imita con la mano el giro de la rueda o la bicicleta.\n\nDespués de ver: explica la diferencia entre una máquina simple y una compleja.",
-    "video": "https://www.youtube.com/watch?v=Ak3M5tFro_I"
-   },
-   {
-    "tipo": "video",
-    "titulo": "Motor y motorreductor",
-    "contenido": "Antes de ver: ¿qué diferencia esperas entre un motor solo y uno con engranajes?\n\nMientras observas: mira la caja reductora (desde el minuto 1:12).\n\nDespués de ver: explica por qué al Compactor le conviene girar más despacio y con más fuerza.",
-    "video": "https://www.youtube.com/watch?v=sFv9Su5vvm8"
-   },
-   {
-    "tipo": "saberes",
-    "titulo": "¿Cómo funciona mi robot?",
-    "contenido": "Energía y circuito: dos pilas AA suministran energía; el interruptor cierra o abre el circuito.\n\nMotor y motorreductor: el motor convierte energía eléctrica en giro; el motorreductor reduce la velocidad y aumenta la fuerza.\n\nRuedas, rodillo y estructura: los ejes transmiten el giro a las ruedas verdes; un tarro plástico representa el rodillo.\n\nEl recorrido de la energía: pilas, circuito, motorreductor, ejes, ruedas y movimiento. ¿Qué pasaría si el circuito queda abierto?"
-   },
-   {
-    "tipo": "componentes",
-    "titulo": "Repaso de los componentes",
-    "contenido": "Identifica cada pieza en tu kit antes de iniciar el montaje. Revisa la lista de materiales y para qué sirve cada una."
-   },
-   {
-    "tipo": "construccion",
-    "titulo": "¡Manos a la obra!",
-    "contenido": "Organiza e identifica las piezas. Arma la estructura, los soportes, ejes, ruedas y rodillo siguiendo el manual. Fija el motorreductor y el portapilas; con las pilas retiradas, identifica las conexiones. Revisa el montaje con el docente e instala las pilas según la polaridad. Enciende, observa y apaga antes de ajustar.\n\nPractica primero en el armado 3D."
-   },
-   {
-    "tipo": "experimentacion",
-    "titulo": "Mi prueba de movimiento",
-    "contenido": "Marca la salida en una superficie plana. Enciende tu modelo durante tres segundos y apágalo. Mide en centímetros desde la salida. Repite desde la misma posición, con las mismas pilas.\n\n¿Recorrió la misma distancia en los dos intentos? Si no avanzó, registra 0 cm y explica si las ruedas giraron."
-   },
-   {
-    "tipo": "evidencias",
-    "titulo": "Guía del estudiante",
-    "contenido": "Dibuja el Compactor y señala las pilas, el interruptor, el motorreductor y las ruedas verdes; usa flechas para las conexiones y el movimiento.\n\nResponde: ¿qué diferencia hay entre un motor y un motorreductor? ¿Qué pieza representa el rodillo de una compactadora real?"
-   },
-   {
-    "tipo": "autoevaluacion",
-    "titulo": "¿Qué aprendí con mi Compactor?",
-    "contenido": "Marca lo logrado, en proceso o con ayuda: identificar componentes, explicar el circuito, diferenciar motor y motorreductor, construir y probar, medir y registrar, cuidar el material.\n\n¿Qué te gustó más? ¿Dónde podría usarse una máquina parecida?"
-   }
-  ],
-  "materiales": [
-   {
-    "nombre": "Tarro plástico",
-    "cantidad": 1,
-    "funcion": "Representa el rodillo; se fija con cinta a los soportes"
-   },
-   {
-    "nombre": "Barra amarilla grande",
-    "cantidad": 1,
-    "funcion": "Sostiene el conjunto delantero"
-   },
-   {
-    "nombre": "Piezas amarillas pequeñas",
-    "cantidad": 2,
-    "funcion": "Sostienen los ejes delanteros"
-   },
-   {
-    "nombre": "Placas azules",
-    "cantidad": 2,
-    "funcion": "Unen la estructura; una sostiene el portapilas"
-   },
-   {
-    "nombre": "Ruedas verdes",
-    "cantidad": 2,
-    "funcion": "Impulsan el modelo"
-   },
-   {
-    "nombre": "Motorreductor",
-    "cantidad": 1,
-    "funcion": "Produce un giro más lento y con mayor fuerza",
-    "seguridad": "No toques ejes ni ruedas en movimiento."
-   },
-   {
-    "nombre": "Portapilas con cables",
-    "cantidad": 1,
-    "funcion": "Sostiene y conecta las pilas"
-   },
-   {
-    "nombre": "Pilas AA",
-    "cantidad": 2,
-    "funcion": "Suministran energía; se instalan según + y −"
-   },
-   {
-    "nombre": "Interruptor",
-    "cantidad": 1,
-    "funcion": "Abre y cierra el circuito",
-    "seguridad": "Desconecta la alimentación antes de ajustar el circuito."
-   },
-   {
-    "nombre": "Tornillería, ejes, uniones en L y cinta doble cara",
-    "cantidad": 1,
-    "funcion": "Fijan piezas y transmiten el giro",
-    "seguridad": "El adulto hace las soldaduras y maneja la silicona caliente."
-   }
-  ],
-  "armado": {
-   "pasos": [
-    {
-     "id": "placa",
-     "nombre": "Placa azul",
-     "instruccion": "Empieza por la placa azul: une la estructura.",
-     "partes": [
-      {
-       "forma": "caja",
-       "tamano": [
-        5,
-        0.35,
-        3.2
-       ],
-       "posicion": [
-        -0.6,
-        1.75,
-        0
-       ],
-       "rotacion": [
-        0,
-        0,
-        0
-       ],
-       "color": "#1E6FD9"
-      }
-     ]
-    },
-    {
-     "id": "motorreductor",
-     "nombre": "Motorreductor",
-     "instruccion": "Fija el motorreductor debajo de la placa, en la parte trasera.",
-     "partes": [
-      {
-       "forma": "caja",
-       "tamano": [
-        2,
-        1,
-        1.2
-       ],
-       "posicion": [
-        -1.6,
-        1.05,
-        0
-       ],
-       "rotacion": [
-        0,
-        0,
-        0
-       ],
-       "color": "#F5D33B"
-      },
-      {
-       "forma": "cilindro",
-       "tamano": [
-        0.42,
-        1.1
-       ],
-       "posicion": [
-        -0.3,
-        1.05,
-        0
-       ],
-       "rotacion": [
-        0,
-        0,
-        90
-       ],
-       "color": "#B8BCC2"
-      }
-     ]
-    },
-    {
-     "id": "rueda-izq",
-     "nombre": "Rueda verde izquierda",
-     "instruccion": "Monta una rueda verde en el eje de salida del motorreductor.",
-     "partes": [
-      {
-       "forma": "cilindro",
-       "tamano": [
-        1.05,
-        0.55
-       ],
-       "posicion": [
-        -1.6,
-        1.05,
-        1.95
-       ],
-       "rotacion": [
-        90,
-        0,
-        0
-       ],
-       "color": "#3BB54A"
-      },
-      {
-       "forma": "cilindro",
-       "tamano": [
-        0.35,
-        0.6
-       ],
-       "posicion": [
-        -1.6,
-        1.05,
-        1.95
-       ],
-       "rotacion": [
-        90,
-        0,
-        0
-       ],
-       "color": "#F5F5F5"
-      }
-     ]
-    },
-    {
-     "id": "rueda-der",
-     "nombre": "Rueda verde derecha",
-     "instruccion": "Monta la otra rueda verde en el lado opuesto.",
-     "partes": [
-      {
-       "forma": "cilindro",
-       "tamano": [
-        1.05,
-        0.55
-       ],
-       "posicion": [
-        -1.6,
-        1.05,
-        -1.95
-       ],
-       "rotacion": [
-        90,
-        0,
-        0
-       ],
-       "color": "#3BB54A"
-      },
-      {
-       "forma": "cilindro",
-       "tamano": [
-        0.35,
-        0.6
-       ],
-       "posicion": [
-        -1.6,
-        1.05,
-        -1.95
-       ],
-       "rotacion": [
-        90,
-        0,
-        0
-       ],
-       "color": "#F5F5F5"
-      }
-     ]
-    },
-    {
-     "id": "barra",
-     "nombre": "Barra amarilla",
-     "instruccion": "Une la barra amarilla al frente con las uniones en L.",
-     "partes": [
-      {
-       "forma": "caja",
-       "tamano": [
-        0.5,
-        0.5,
-        5
-       ],
-       "posicion": [
-        2.2,
-        1.75,
-        0
-       ],
-       "rotacion": [
-        0,
-        0,
-        0
-       ],
-       "color": "#F6C21C"
-      },
-      {
-       "forma": "caja",
-       "tamano": [
-        0.9,
-        0.3,
-        0.5
-       ],
-       "posicion": [
-        1.85,
-        1.75,
-        1.6
-       ],
-       "rotacion": [
-        0,
-        0,
-        0
-       ],
-       "color": "#F6C21C"
-      },
-      {
-       "forma": "caja",
-       "tamano": [
-        0.9,
-        0.3,
-        0.5
-       ],
-       "posicion": [
-        1.85,
-        1.75,
-        -1.6
-       ],
-       "rotacion": [
-        0,
-        0,
-        0
-       ],
-       "color": "#F6C21C"
-      }
-     ]
-    },
-    {
-     "id": "soportes",
-     "nombre": "Soportes del rodillo",
-     "instruccion": "Coloca las piezas amarillas pequeñas que sostienen los ejes delanteros.",
-     "partes": [
-      {
-       "forma": "caja",
-       "tamano": [
-        0.5,
-        1.3,
-        0.35
-       ],
-       "posicion": [
-        2.9,
-        1.2,
-        2.25
-       ],
-       "rotacion": [
-        0,
-        0,
-        0
-       ],
-       "color": "#F6C21C"
-      },
-      {
-       "forma": "caja",
-       "tamano": [
-        0.5,
-        1.3,
-        0.35
-       ],
-       "posicion": [
-        2.9,
-        1.2,
-        -2.25
-       ],
-       "rotacion": [
-        0,
-        0,
-        0
-       ],
-       "color": "#F6C21C"
-      }
-     ]
-    },
-    {
-     "id": "rodillo",
-     "nombre": "Rodillo",
-     "instruccion": "El tarro plástico es el rodillo: fíjalo entre los soportes.",
-     "partes": [
-      {
-       "forma": "cilindro",
-       "tamano": [
-        1.1,
-        3.9
-       ],
-       "posicion": [
-        3.4,
-        1.12,
-        0
-       ],
-       "rotacion": [
-        90,
-        0,
-        0
-       ],
-       "color": "#D7262E"
-      }
-     ]
-    },
-    {
      "id": "portapilas",
      "nombre": "Portapilas",
-     "instruccion": "Fija el portapilas sobre la placa azul, sin pilas.",
+     "instruccion": "Ubica el portapilas detrás del cuerpo, todavía sin pila.",
      "partes": [
       {
        "forma": "caja",
        "tamano": [
-        2.6,
+        2.3,
         0.5,
-        1.6
+        0.8
        ],
        "posicion": [
-        -1.1,
-        2.18,
-        0
+        0,
+        3.35,
+        -1.4
        ],
        "rotacion": [
         0,
@@ -966,69 +749,189 @@
     {
      "id": "interruptor",
      "nombre": "Interruptor",
-     "instruccion": "Coloca el interruptor del circuito, al alcance de la mano.",
+     "instruccion": "El interruptor va adelante: enciende y apaga.",
      "partes": [
       {
        "forma": "caja",
        "tamano": [
-        0.7,
-        0.35,
+        0.9,
+        0.4,
         0.6
        ],
        "posicion": [
-        0.8,
-        2.1,
-        0.9
+        0,
+        3.3,
+        1.6
        ],
        "rotacion": [
         0,
         0,
         0
        ],
-       "color": "#E53935"
-      }
-     ]
-    },
-    {
-     "id": "pilas",
-     "nombre": "Pilas AA",
-     "instruccion": "Con el docente, instala las pilas según + y −.",
-     "partes": [
-      {
-       "forma": "cilindro",
-       "tamano": [
-        0.36,
-        2.6
-       ],
-       "posicion": [
-        -1.1,
-        2.66,
-        -0.42
-       ],
-       "rotacion": [
-        0,
-        0,
-        90
-       ],
-       "color": "#3DAA45"
+       "color": "#2A2A2A"
       },
       {
        "forma": "cilindro",
        "tamano": [
-        0.36,
-        2.6
+        0.18,
+        0.25
        ],
        "posicion": [
-        -1.1,
-        2.66,
-        0.42
+        0,
+        3.6,
+        1.6
+       ],
+       "rotacion": [
+        0,
+        0,
+        0
+       ],
+       "color": "#444444"
+      }
+     ]
+    },
+    {
+     "id": "pieza-l",
+     "nombre": "Pieza en L",
+     "instruccion": "El adulto pone la pieza en L en el eje: al girar, hace vibrar al robot.",
+     "partes": [
+      {
+       "forma": "caja",
+       "tamano": [
+        0.35,
+        0.7,
+        0.35
+       ],
+       "posicion": [
+        0,
+        6.2,
+        0
+       ],
+       "rotacion": [
+        0,
+        0,
+        0
+       ],
+       "color": "#F5F5F5"
+      },
+      {
+       "forma": "caja",
+       "tamano": [
+        0.8,
+        0.32,
+        0.35
+       ],
+       "posicion": [
+        0.25,
+        6.6,
+        0
+       ],
+       "rotacion": [
+        0,
+        0,
+        0
+       ],
+       "color": "#F5F5F5"
+      }
+     ]
+    },
+    {
+     "id": "ojos",
+     "nombre": "Ojos móviles",
+     "instruccion": "Pega los dos ojos en el cuerpo.",
+     "partes": [
+      {
+       "forma": "esfera",
+       "tamano": [
+        0.4
+       ],
+       "posicion": [
+        -0.48,
+        4.4,
+        0.85
+       ],
+       "rotacion": [
+        0,
+        0,
+        0
+       ],
+       "color": "#FFFFFF"
+      },
+      {
+       "forma": "esfera",
+       "tamano": [
+        0.4
+       ],
+       "posicion": [
+        0.48,
+        4.4,
+        0.85
+       ],
+       "rotacion": [
+        0,
+        0,
+        0
+       ],
+       "color": "#FFFFFF"
+      },
+      {
+       "forma": "esfera",
+       "tamano": [
+        0.2
+       ],
+       "posicion": [
+        -0.48,
+        4.34,
+        1.14
+       ],
+       "rotacion": [
+        0,
+        0,
+        0
+       ],
+       "color": "#2A2A2A"
+      },
+      {
+       "forma": "esfera",
+       "tamano": [
+        0.2
+       ],
+       "posicion": [
+        0.48,
+        4.34,
+        1.14
+       ],
+       "rotacion": [
+        0,
+        0,
+        0
+       ],
+       "color": "#2A2A2A"
+      }
+     ]
+    },
+    {
+     "id": "pila",
+     "nombre": "Pila AA",
+     "instruccion": "Al final, el adulto coloca la pila. ¡A pintar!",
+     "partes": [
+      {
+       "forma": "cilindro",
+       "tamano": [
+        0.32,
+        1.9
+       ],
+       "posicion": [
+        0,
+        3.72,
+        -1.4
        ],
        "rotacion": [
         0,
         0,
         90
        ],
-       "color": "#3DAA45"
+       "color": "#F57C1F"
       }
      ]
     }
@@ -1036,112 +939,1079 @@
   }
  },
  {
-  "codigo": "crocodrile-bot",
-  "titulo": "Crocodrile Bot",
-  "descripcion": "Construye un cocodrilo de madera que se mueve al girar una manivela, sin pilas ni motor.",
-  "categoria": "Mecanismos",
+  "codigo": "ant-bot",
+  "titulo": "Ant Bot",
+  "descripcion": "Construye un robot inspirado en las hormigas, con ojos grandes, cuatro ruedas y ejes en forma de Z.",
+  "categoria": "Robótica",
   "nivel": "Transición",
-  "imagen": "/kits/crocodrile-bot/portada.webp",
-  "objetivos": "Reconocer características del cocodrilo; descubrir causa y efecto; clasificar formas y tamaños; continuar patrones y contar elementos; participar en la construcción con cuidado.",
-  "guiaDocente": "Referentes curriculares (MEN, DBA Transición V.1, 2016): DBA 11, solución de situaciones; DBA 12, causa y consecuencia (relaciona el giro de la manivela con el movimiento); DBA 15, comparación y patrones; DBA 16, cantidad y correspondencia. Los Estándares Básicos de Competencias son continuidad hacia primaria, no exigencias de transición.\n\nQué observar: distingue el ser vivo del modelo mecánico; relaciona acción y movimiento; participa en el ensamblaje; clasifica por tamaño y continúa patrones; cuenta uno a uno.\n\nValoración: lo manifiesta, en proceso, con acompañamiento. Si el robot no funciona, valora la predicción, la observación y las propuestas.\n\nSeguridad: el adulto lija, manipula herramientas y controla piezas pequeñas; verifica que las uniones estén firmes pero móviles y evita puntos de atrapamiento.",
+  "imagen": "/kits/ant-bot/portada.webp",
+  "objetivos": "Observar las hormigas y distinguirlas de un robot; reconocer componentes y su función; contar, agrupar y continuar secuencias; participar en el montaje, formular predicciones y observar el movimiento; comunicar hallazgos y cooperar con el equipo.",
+  "guiaDocente": "Referentes curriculares: Bases Curriculares para la Educación Inicial y Preescolar (MEN, 2017) y DBA de Transición V.1. DBA 2, 5 y 6: cuidado del entorno y acuerdos. DBA 7 a 10: representación, sonidos, imágenes y grafías propias. DBA 11 y 12: solución de problemas, causas y consecuencias. DBA 13 y 14: objetos, herramientas, espacio y medida. DBA 15 y 16: patrones, cantidades y correspondencia.\n\nQué observar: diferencia hormiga y robot; reconoce el efecto del interruptor; participa de forma segura; cuenta y establece correspondencias; completa patrones y compara; traza rutas y compara recorridos; comunica ideas y crea producciones; coopera y cuida el entorno.\n\nValoración: LM (lo manifiesta de manera autónoma), EP (en proceso), CA (con acompañamiento). Los DBA orientan experiencias; no son una lista rígida de requisitos.\n\nOrganización: combina una ficha, un juego y una conversación en cada encuentro. No se exige terminar todas las fichas en una sola sesión. Las páginas citadas son las del libro del proyecto.\n\nSeguridad: el docente manipula el cautín, el estaño, las herramientas de corte y las piezas pequeñas, y retira las pilas durante las conexiones. Prueba en suelo despejado; no se tocan ruedas ni ejes en movimiento. Para contar usa dibujos o fichas grandes de papel, no semillas reales.",
   "etapas": [
    {
     "tipo": "contextualizacion",
-    "titulo": "El cocodrilo del río",
-    "contenido": "Coco vive cerca del río y mueve sus patas y su cola. Un día los niños imaginaron un cocodrilo de madera que pudiera moverse al girar una manivela.\n\n¿Qué partes del cuerpo tiene Coco? ¿Qué necesita un animal para vivir? ¿Y nuestro modelo para moverse? Dibuja el hogar de Coco.",
-    "imagen": "/kits/crocodrile-bot/portada.webp"
+    "titulo": "La misión de Lina y Ant Bot",
+    "contenido": "Una mañana, Lina salió al jardín de la escuela. Entre las hojas encontró una fila de hormigas que llevaba pequeños trozos de comida. Se agachó a observarlas sin tocarlas. Una hormiga llevaba una semilla y otra rodeaba una ramita que le cerraba el paso.\n\nLina llamó a Mateo: «¡Mira cómo trabajan juntas! ¿Podríamos construir un compañero que también se moviera?». En el salón, la docente les mostró una base azul, ruedas, pilas y un motorreductor. Los niños eligieron las piezas y prepararon dos ojos grandes para su invento. Lo llamaron Ant Bot.\n\nCuando lo encendieron, sus ejes en forma de Z comenzaron a girar. El robot se movía de una manera muy graciosa. No tenía seis patas como la hormiga del jardín: tenía cuatro ruedas. Tampoco necesitaba comida; necesitaba energía de las pilas.\n\nMateo propuso crear un camino de papel hasta un hormiguero imaginario. Lina colocó hojas dibujadas a los lados. En el primer intento, Ant Bot cambió de dirección. Entonces el grupo decidió observar otra vez y mover los obstáculos antes de probar de nuevo. Todos celebraron sus descubrimientos, aunque el robot no llegó exactamente a la meta.\n\nAl terminar, regresaron al jardín. Las hormigas seguían su camino. Lina comprendió que podía aprender de la naturaleza y crear inventos sin molestar a los seres vivos.\n\nConversemos: ¿qué encontró Lina? ¿Qué diferencia hay entre una hormiga y Ant Bot? ¿Cómo ayudarías al equipo a preparar otro camino?",
+    "imagen": "/kits/ant-bot/portada.webp"
    },
    {
     "tipo": "saberes-previos",
-    "titulo": "¿Qué sabemos?",
-    "contenido": "¿Cómo se mueve? Imita con tus brazos el movimiento de un cocodrilo. ¿Tiene patas o ruedas?\n\n¿Qué puede girar? Busca un objeto redondo en el aula y describe cómo gira.\n\n¿Qué ocurrirá? Mira el modelo: ¿qué crees que sucede cuando giramos la manivela?"
+    "titulo": "Detectives del jardín",
+    "contenido": "Observa el dibujo de la hormiga y la fotografía del robot. Conversa antes de construir (pág. 4).\n\n¿Cuál es un ser vivo? ¿Cómo lo sabes? ¿Qué tiene el robot en lugar de patas? ¿Qué crees que necesita Ant Bot para moverse?"
    },
    {
     "tipo": "video",
-    "titulo": "Los cocodrilos",
-    "contenido": "Antes de ver: ¿dónde vive un cocodrilo?\n\nMientras observas: señala las patas, la cola y el hocico.\n\nDespués de ver: dibuja agua o tierra cerca del animal.",
-    "video": "https://www.youtube.com/watch?v=k_nZn4VIo_Q"
+    "titulo": "Las hormigas y su hogar",
+    "contenido": "Antes de ver: ¿dónde has visto hormigas? Cuéntalo.\n\nMientras observas: mira sus seis patas, sus dos antenas y el lugar donde viven.\n\nDespués de ver: colorea la hormiga y encierra sus dos antenas (pág. 5).\n\nVideo de MunDoPekes.",
+    "video": "https://www.youtube.com/watch?v=apBpLxauMBg"
    },
    {
     "tipo": "video",
-    "titulo": "Engranajes que giran",
-    "contenido": "Antes de ver: ¿qué pasa si giro una rueda dentada?\n\nMientras observas: mira cómo una pieza transmite el giro a otra.\n\nDespués de ver: mueve dos engranajes grandes con el docente.",
-    "video": "https://www.youtube.com/watch?v=jmf8IOtAuvM"
-   },
-   {
-    "tipo": "video",
-    "titulo": "Patrones de colores",
-    "contenido": "Antes de ver: ¿qué color viene después?\n\nMientras observas: mira la repetición de dos colores.\n\nDespués de ver: continúa el patrón amarillo, verde, amarillo, verde.",
-    "video": "https://www.youtube.com/watch?v=wcIkDPuMATw"
+    "titulo": "Ruedas que giran",
+    "contenido": "Antes de ver: busca un objeto del salón que pueda rodar.\n\nMientras observas: mira cómo se usa la rueda en el modelo.\n\nDespués de ver: colorea las cuatro ruedas de Ant Bot y dibuja otro objeto con ruedas (pág. 6).",
+    "video": "https://www.youtube.com/watch?v=tSjJgw8pJHc"
    },
    {
     "tipo": "saberes",
-    "titulo": "Así se mueve mi robot",
-    "contenido": "Manivela: tu mano hace girar la palanca. Eje: la barra transmite el giro. Engranajes: sus dientes se acoplan y transmiten el movimiento. Poleas y uniones: el giro mueve las piezas articuladas del cuerpo.",
-    "imagen": "/kits/crocodrile-bot/mecanismo.webp"
+    "titulo": "¿Cómo se mueve Ant Bot?",
+    "contenido": "Pilas y portapilas: las dos pilas proporcionan energía; el portapilas las sostiene y contiene el interruptor.\n\nInterruptor: abre o cierra el circuito para detener o iniciar el movimiento.\n\nMotorreductor: el motor genera giro; los engranajes reducen su velocidad y aumentan la fuerza.\n\nEjes en Z y eje largo: los ejes en Z transmiten el giro; el eje largo sostiene las otras ruedas.\n\nPoleas y neumáticos: juntos forman las cuatro ruedas.",
+    "imagen": "/kits/ant-bot/motorreductor.webp"
    },
    {
     "tipo": "componentes",
-    "titulo": "Conozco las piezas",
-    "contenido": "Observa las piezas del kit y cuéntalas. ¿Cuáles son engranajes grandes y cuáles pequeños?",
-    "imagen": "/kits/crocodrile-bot/piezas.webp"
+    "titulo": "Conozco mi kit",
+    "contenido": "Encuentra cada pieza en tu kit apagado (pág. 8).\n\n¿Qué pieza falta? Observa el modelo completo y dibuja en cada robot la pieza que no está (pág. 25).",
+    "imagen": "/kits/ant-bot/piezas.webp"
+   },
+   {
+    "tipo": "exploracion",
+    "titulo": "Dos formas de moverse",
+    "contenido": "Cuenta las patas de la hormiga y las ruedas del robot. La hormiga necesita alimento y es un ser vivo; Ant Bot necesita pilas y es una creación tecnológica (pág. 9).\n\nLo que necesita cada uno: une cada imagen con lo que necesita para vivir o funcionar: alimento, agua, pilas o interruptor (pág. 30).\n\nGuardianes del jardín: encierra las acciones que cuidan a las hormigas y tacha las que las lastiman (pág. 38)."
+   },
+   {
+    "tipo": "logica",
+    "titulo": "Semillas, hojas y números",
+    "contenido": "El camino de las hojas: continúa los cuatro patrones e inventa el tuyo con hojas, semillas o ruedas (pág. 10).\n\nLa despensa del hormiguero: une cada hormiga con una sola semilla. ¿Cuántas sobran? (pág. 11)\n\nLa lupa del explorador: busca 6 hormigas, 5 hojas y 4 semillas (pág. 19).\n\nCada número tiene su hormiga: cuenta del 1 al 5 y dibuja una semilla para cada una (pág. 20).\n\nLa cosecha: completa canastas de 6, 8 y 10 semillas (pág. 21).\n\nDos equipos de hormigas: ¿qué grupo tiene más? (pág. 22)\n\nDe pequeña a grande: ordena las cuatro hormigas (pág. 23).\n\nEl robot de las formas: cuenta círculos, triángulos, cuadrados y rectángulos (pág. 24)."
    },
    {
     "tipo": "arte",
-    "titulo": "Escamas, dientes y patrones",
-    "contenido": "Escamas de colores: decora el cocodrilo con bolitas de papel seda (verde, amarillo, morado).\n\nDientes de triángulo: recorta y pega los dientes en la boca; cuéntalos.\n\nEl collar de patrones: verde-amarillo, naranja-morado, verde-verde-amarillo.\n\nHuellas y tamaños: estampa cuatro huellas de Coco y une cada engranaje con su pareja del mismo tamaño."
+    "titulo": "Mi hormiguero de papel",
+    "contenido": "Mi hormiguero: rasga papel café y verde, pégalo y dibuja hormigas en los túneles (pág. 13).\n\nLa hormiga gigante: decora las tres partes del cuerpo con puntos, rayas y espirales (pág. 16).\n\nAnt Bot para colorear: pinta las ruedas, las pilas, los ojos y el motor, y dibuja un jardín alrededor (pág. 17).\n\nLa otra mitad del jardín: completa el lado derecho de cada dibujo (pág. 26).\n\nUn rompecabezas de hormiga y mi Ant Bot de papel: colorea, recorta con tijeras de punta redonda y pega (págs. 35 y 36)."
    },
    {
     "tipo": "construccion",
-    "titulo": "Construyo mi cocodrilo",
-    "contenido": "Sigue el manual ilustrado con ayuda del docente y practica en el armado 3D.\n\n1. Base y engranajes (pasos 1 a 11). 2. Cuerpo y articulaciones (pasos 12 a 27). 3. Une los mecanismos: el adulto asegura ejes, pernos y ajustadores (pasos 28 a 36). 4. Decora y prueba girando la manivela despacio (pasos 37 a 41).",
-    "imagen": "/kits/crocodrile-bot/base.webp"
+    "titulo": "Construyo Ant Bot",
+    "contenido": "Elige, señala y participa en las acciones seguras. Tu docente suelda, usa las herramientas y maneja las piezas pequeñas.\n\nAntes de armar el robot real, practica en el armado 3D: base, motorreductor, ejes, ruedas, portapilas y ojos.\n\nCuando esté listo, el docente revisa la polaridad y la estabilidad, y coloca las pilas.",
+    "imagen": "/kits/ant-bot/ejes.webp"
    },
    {
     "tipo": "experimentacion",
-    "titulo": "Giro y observo",
-    "contenido": "El modelo permanece sobre una mesa estable. Gira solo la manivela.\n\nSin girar la manivela, ¿el cuerpo se mueve? Girando despacio, ¿se mueve? Cuando dejo de girar, ¿se detiene?\n\nExplica oralmente qué hace que el cocodrilo se mueva."
+    "titulo": "¿Cómo camina mi Ant Bot?",
+    "contenido": "Antes de encender: ¿avanzará en línea recta o cambiará de dirección? Dibuja tu predicción. Prueba dos veces desde la misma salida y compara los recorridos con tiras de papel (pág. 14).\n\n¿Rueda o se desliza? Prueba con una rueda de juguete, un bloque, una pelota y una caja (pág. 31).\n\nEl interruptor mágico: verde cuando se mueve, rojo cuando se detiene (pág. 32).\n\n¿Hasta dónde llega? Colorea una casilla por cada tira de papel que mida el recorrido (pág. 33)."
+   },
+   {
+    "tipo": "juego",
+    "titulo": "La misión de las semillas",
+    "contenido": "En equipo, preparen una ruta imaginaria: cada niño coloca una hoja de papel al borde del recorrido y entre todos eligen una salida y una meta (pág. 15).\n\nUn sendero al hormiguero: repasa el camino de puntos, colorea las huellas y evita las piedras (pág. 12).\n\nLa marcha de las hormigas: une cada hormiga con su hoja (pág. 18).\n\nEl mapa del mensajero: guía a la hormiga por las dos hojas hasta el hormiguero (pág. 34).\n\nLa colonia trabaja unida: una persona busca, otra transporta y otra organiza. Cambien de papel (pág. 37)."
+   },
+   {
+    "tipo": "lenguaje",
+    "titulo": "La H de hormiga",
+    "contenido": "La H de hormiga: escucha, hormiga comienza con la letra H, que no suena. Decora la H grande y repasa las letras (pág. 27).\n\nPalabras con palmas: HOR-MI-GA, HO-JA, SE-MI-LLA, RUE-DA. Da una palmada por cada sílaba (pág. 28).\n\nTres escenas de la aventura: numera las escenas del 1 al 3 y cuenta qué sucede en cada una (pág. 29)."
    },
    {
     "tipo": "evidencias",
-    "titulo": "Mi descubrimiento",
-    "contenido": "Dibuja el robot y muestra con una flecha la parte que giras.\n\nCuéntale al docente: ¿qué pieza giraste? ¿Qué pasó con el cuerpo? ¿Qué diferencia hay entre un cocodrilo real y este modelo?"
+    "titulo": "Mi invento inspirado en la naturaleza",
+    "contenido": "Imagina un nuevo robot inspirado en un animal. Dibuja su cuerpo, la pieza que lo mueve y el lugar donde lo usarías (pág. 39).\n\nPonle un nombre y cuéntale al grupo para qué sirve y cómo se mueve."
    },
    {
     "tipo": "autoevaluacion",
-    "titulo": "Así aprendí",
-    "contenido": "Marca la carita que representa cómo te sentiste: reconozco las partes del cocodrilo, sé qué hace mover al modelo, completo patrones de colores, cuento y comparo piezas, cuido los materiales y participo."
+    "titulo": "Mis descubrimientos",
+    "contenido": "Marca una carita en cada fila: lo logré, con ayuda o practicaré (pág. 40).\n\nDistingo una hormiga de Ant Bot. Cuento y reparto semillas. Completo patrones y caminos. Explico qué hace el interruptor. Creo dibujos y modelos. Comparto materiales y cuido el jardín.\n\nDibuja tu descubrimiento favorito."
    }
   ],
   "materiales": [
    {
-    "nombre": "Madera y lija",
+    "nombre": "Soporte plástico azul",
     "cantidad": 1,
-    "funcion": "Forman el cuerpo y la base; la lija suaviza bordes",
-    "imagen": "/kits/crocodrile-bot/cuerpo.webp",
-    "seguridad": "El adulto lija y revisa bordes y astillas."
+    "funcion": "Es la base del robot",
+    "imagen": "/kits/ant-bot/base.webp"
    },
    {
-    "nombre": "Engranajes grandes y pequeños",
-    "cantidad": 4,
+    "nombre": "Motorreductor",
+    "cantidad": 1,
+    "funcion": "Genera el giro",
+    "imagen": "/kits/ant-bot/motorreductor.webp"
+   },
+   {
+    "nombre": "Portapilas con interruptor",
+    "cantidad": 1,
+    "funcion": "Sostiene las pilas y enciende o apaga",
+    "imagen": "/kits/ant-bot/portapilas.webp"
+   },
+   {
+    "nombre": "Pilas alcalinas",
+    "cantidad": 2,
+    "funcion": "Dan energía",
+    "imagen": "/kits/ant-bot/pilas.webp",
+    "seguridad": "Solo el adulto coloca y retira las pilas."
+   },
+   {
+    "nombre": "Ejes metálicos en Z",
+    "cantidad": 2,
     "funcion": "Transmiten el giro",
-    "imagen": "/kits/crocodrile-bot/base.webp"
+    "imagen": "/kits/ant-bot/ejes.webp",
+    "seguridad": "No los toques mientras giran."
    },
    {
-    "nombre": "Ejes metálicos y poleas",
+    "nombre": "Eje metálico largo",
     "cantidad": 1,
-    "funcion": "Permiten y transmiten movimientos"
+    "funcion": "Apoya las otras dos ruedas",
+    "imagen": "/kits/ant-bot/eje-largo.webp"
    },
    {
-    "nombre": "Piezas en T, pernos, tornillos y sujetadores",
+    "nombre": "Poleas",
+    "cantidad": 4,
+    "funcion": "Forman las ruedas",
+    "imagen": "/kits/ant-bot/poleas.webp"
+   },
+   {
+    "nombre": "Neumáticos",
+    "cantidad": 4,
+    "funcion": "Recubren las poleas",
+    "imagen": "/kits/ant-bot/neumaticos.webp"
+   },
+   {
+    "nombre": "Soporte metálico en U",
     "cantidad": 1,
-    "funcion": "Unen las piezas y permiten articulaciones",
-    "seguridad": "Mantén tornillos y ejes fuera del alcance sin supervisión."
+    "funcion": "Sostiene el eje",
+    "imagen": "/kits/ant-bot/soporte-metal.webp"
+   },
+   {
+    "nombre": "Soporte plástico en U",
+    "cantidad": 1,
+    "funcion": "Fija el motor",
+    "imagen": "/kits/ant-bot/soporte-u.webp"
+   },
+   {
+    "nombre": "Bolas de icopor",
+    "cantidad": 2,
+    "funcion": "Son la base de los ojos",
+    "imagen": "/kits/ant-bot/icopor.webp"
+   },
+   {
+    "nombre": "Ojos móviles",
+    "cantidad": 2,
+    "funcion": "Decoran",
+    "imagen": "/kits/ant-bot/ojos.webp"
+   },
+   {
+    "nombre": "Limpiapipas",
+    "cantidad": 1,
+    "funcion": "Decora y sostiene los ojos",
+    "imagen": "/kits/ant-bot/limpiapipas.webp"
+   },
+   {
+    "nombre": "Bolsa de tornillos y ajustadores",
+    "cantidad": 1,
+    "funcion": "Unen las piezas",
+    "imagen": "/kits/ant-bot/tornillos.webp",
+    "seguridad": "Piezas pequeñas: las maneja el adulto."
+   }
+  ],
+  "armado": {
+   "pasos": [
+    {
+     "id": "base",
+     "nombre": "Soporte azul",
+     "instruccion": "Empieza por el soporte azul: es la base del robot.",
+     "partes": [
+      {
+       "forma": "caja",
+       "tamano": [
+        2.6,
+        0.2,
+        4
+       ],
+       "posicion": [
+        0,
+        2.2,
+        0
+       ],
+       "rotacion": [
+        0,
+        0,
+        0
+       ],
+       "color": "#1FA3DC"
+      }
+     ]
+    },
+    {
+     "id": "soporte-u",
+     "nombre": "Soporte plástico en U",
+     "instruccion": "El soporte en U va debajo de la base y fija el motor.",
+     "partes": [
+      {
+       "forma": "caja",
+       "tamano": [
+        0.15,
+        1.1,
+        0.8
+       ],
+       "posicion": [
+        -0.68,
+        1.6,
+        0.7
+       ],
+       "rotacion": [
+        0,
+        0,
+        0
+       ],
+       "color": "#1FA3DC"
+      },
+      {
+       "forma": "caja",
+       "tamano": [
+        0.15,
+        1.1,
+        0.8
+       ],
+       "posicion": [
+        0.68,
+        1.6,
+        0.7
+       ],
+       "rotacion": [
+        0,
+        0,
+        0
+       ],
+       "color": "#1FA3DC"
+      }
+     ]
+    },
+    {
+     "id": "motorreductor",
+     "nombre": "Motorreductor",
+     "instruccion": "Coloca el motorreductor amarillo dentro del soporte.",
+     "partes": [
+      {
+       "forma": "caja",
+       "tamano": [
+        1.1,
+        0.9,
+        2
+       ],
+       "posicion": [
+        0,
+        1.62,
+        1.3
+       ],
+       "rotacion": [
+        0,
+        0,
+        0
+       ],
+       "color": "#F5D33B"
+      },
+      {
+       "forma": "cilindro",
+       "tamano": [
+        0.42,
+        0.9
+       ],
+       "posicion": [
+        0,
+        1.62,
+        -0.1
+       ],
+       "rotacion": [
+        90,
+        0,
+        0
+       ],
+       "color": "#B8BCC2"
+      }
+     ]
+    },
+    {
+     "id": "soporte-metal",
+     "nombre": "Soporte metálico en U",
+     "instruccion": "El soporte metálico va atrás y sostiene el eje largo.",
+     "partes": [
+      {
+       "forma": "caja",
+       "tamano": [
+        0.1,
+        1.5,
+        0.6
+       ],
+       "posicion": [
+        -0.9,
+        1.4,
+        -1.5
+       ],
+       "rotacion": [
+        0,
+        0,
+        0
+       ],
+       "color": "#8A8F96"
+      },
+      {
+       "forma": "caja",
+       "tamano": [
+        0.1,
+        1.5,
+        0.6
+       ],
+       "posicion": [
+        0.9,
+        1.4,
+        -1.5
+       ],
+       "rotacion": [
+        0,
+        0,
+        0
+       ],
+       "color": "#8A8F96"
+      }
+     ]
+    },
+    {
+     "id": "eje-largo",
+     "nombre": "Eje largo",
+     "instruccion": "Pasa el eje largo por el soporte metálico.",
+     "partes": [
+      {
+       "forma": "cilindro",
+       "tamano": [
+        0.08,
+        5
+       ],
+       "posicion": [
+        0,
+        0.9,
+        -1.5
+       ],
+       "rotacion": [
+        0,
+        0,
+        90
+       ],
+       "color": "#B8BCC2"
+      }
+     ]
+    },
+    {
+     "id": "ejes-z",
+     "nombre": "Ejes en Z",
+     "instruccion": "Los ejes en Z salen del motorreductor, uno a cada lado.",
+     "partes": [
+      {
+       "forma": "cilindro",
+       "tamano": [
+        0.08,
+        1
+       ],
+       "posicion": [
+        -1.05,
+        1.62,
+        1.8
+       ],
+       "rotacion": [
+        0,
+        0,
+        90
+       ],
+       "color": "#B8BCC2"
+      },
+      {
+       "forma": "cilindro",
+       "tamano": [
+        0.08,
+        0.8
+       ],
+       "posicion": [
+        -1.5,
+        1.26,
+        1.8
+       ],
+       "rotacion": [
+        0,
+        0,
+        0
+       ],
+       "color": "#B8BCC2"
+      },
+      {
+       "forma": "cilindro",
+       "tamano": [
+        0.08,
+        1
+       ],
+       "posicion": [
+        -2,
+        0.9,
+        1.8
+       ],
+       "rotacion": [
+        0,
+        0,
+        90
+       ],
+       "color": "#B8BCC2"
+      },
+      {
+       "forma": "cilindro",
+       "tamano": [
+        0.08,
+        1
+       ],
+       "posicion": [
+        1.05,
+        1.62,
+        1.8
+       ],
+       "rotacion": [
+        0,
+        0,
+        90
+       ],
+       "color": "#B8BCC2"
+      },
+      {
+       "forma": "cilindro",
+       "tamano": [
+        0.08,
+        0.8
+       ],
+       "posicion": [
+        1.5,
+        1.26,
+        1.8
+       ],
+       "rotacion": [
+        0,
+        0,
+        0
+       ],
+       "color": "#B8BCC2"
+      },
+      {
+       "forma": "cilindro",
+       "tamano": [
+        0.08,
+        1
+       ],
+       "posicion": [
+        2,
+        0.9,
+        1.8
+       ],
+       "rotacion": [
+        0,
+        0,
+        90
+       ],
+       "color": "#B8BCC2"
+      }
+     ]
+    },
+    {
+     "id": "ruedas-atras",
+     "nombre": "Ruedas de atrás",
+     "instruccion": "Une cada polea con su neumático y ponlas en el eje largo.",
+     "partes": [
+      {
+       "forma": "cilindro",
+       "tamano": [
+        0.72,
+        0.16
+       ],
+       "posicion": [
+        -2.45,
+        0.9,
+        -1.5
+       ],
+       "rotacion": [
+        0,
+        0,
+        90
+       ],
+       "color": "#F5F5F5"
+      },
+      {
+       "forma": "toro",
+       "tamano": [
+        0.8,
+        0.1
+       ],
+       "posicion": [
+        -2.45,
+        0.9,
+        -1.5
+       ],
+       "rotacion": [
+        0,
+        90,
+        0
+       ],
+       "color": "#2A2A2A"
+      },
+      {
+       "forma": "cilindro",
+       "tamano": [
+        0.72,
+        0.16
+       ],
+       "posicion": [
+        2.45,
+        0.9,
+        -1.5
+       ],
+       "rotacion": [
+        0,
+        0,
+        90
+       ],
+       "color": "#F5F5F5"
+      },
+      {
+       "forma": "toro",
+       "tamano": [
+        0.8,
+        0.1
+       ],
+       "posicion": [
+        2.45,
+        0.9,
+        -1.5
+       ],
+       "rotacion": [
+        0,
+        90,
+        0
+       ],
+       "color": "#2A2A2A"
+      }
+     ]
+    },
+    {
+     "id": "ruedas-adelante",
+     "nombre": "Ruedas de adelante",
+     "instruccion": "Pon las otras dos ruedas en los ejes en Z. ¡Ya son cuatro!",
+     "partes": [
+      {
+       "forma": "cilindro",
+       "tamano": [
+        0.72,
+        0.16
+       ],
+       "posicion": [
+        -2.45,
+        0.9,
+        1.8
+       ],
+       "rotacion": [
+        0,
+        0,
+        90
+       ],
+       "color": "#F5F5F5"
+      },
+      {
+       "forma": "toro",
+       "tamano": [
+        0.8,
+        0.1
+       ],
+       "posicion": [
+        -2.45,
+        0.9,
+        1.8
+       ],
+       "rotacion": [
+        0,
+        90,
+        0
+       ],
+       "color": "#2A2A2A"
+      },
+      {
+       "forma": "cilindro",
+       "tamano": [
+        0.72,
+        0.16
+       ],
+       "posicion": [
+        2.45,
+        0.9,
+        1.8
+       ],
+       "rotacion": [
+        0,
+        0,
+        90
+       ],
+       "color": "#F5F5F5"
+      },
+      {
+       "forma": "toro",
+       "tamano": [
+        0.8,
+        0.1
+       ],
+       "posicion": [
+        2.45,
+        0.9,
+        1.8
+       ],
+       "rotacion": [
+        0,
+        90,
+        0
+       ],
+       "color": "#2A2A2A"
+      }
+     ]
+    },
+    {
+     "id": "portapilas",
+     "nombre": "Portapilas",
+     "instruccion": "Fija el portapilas sobre la base, todavía sin pilas.",
+     "partes": [
+      {
+       "forma": "caja",
+       "tamano": [
+        2.2,
+        0.6,
+        3
+       ],
+       "posicion": [
+        0,
+        2.6,
+        -0.4
+       ],
+       "rotacion": [
+        0,
+        0,
+        0
+       ],
+       "color": "#2A2A2A"
+      }
+     ]
+    },
+    {
+     "id": "limpiapipas",
+     "nombre": "Limpiapipas",
+     "instruccion": "Forma dos espirales con el limpiapipas: sostienen los ojos.",
+     "partes": [
+      {
+       "forma": "cilindro",
+       "tamano": [
+        0.14,
+        1.6
+       ],
+       "posicion": [
+        -0.95,
+        3.3,
+        1.75
+       ],
+       "rotacion": [
+        0,
+        0,
+        0
+       ],
+       "color": "#1D3FB5"
+      },
+      {
+       "forma": "toro",
+       "tamano": [
+        0.4,
+        0.14
+       ],
+       "posicion": [
+        -0.95,
+        2.45,
+        2.05
+       ],
+       "rotacion": [
+        0,
+        0,
+        0
+       ],
+       "color": "#1D3FB5"
+      },
+      {
+       "forma": "cilindro",
+       "tamano": [
+        0.14,
+        1.6
+       ],
+       "posicion": [
+        0.95,
+        3.3,
+        1.75
+       ],
+       "rotacion": [
+        0,
+        0,
+        0
+       ],
+       "color": "#1D3FB5"
+      },
+      {
+       "forma": "toro",
+       "tamano": [
+        0.4,
+        0.14
+       ],
+       "posicion": [
+        0.95,
+        2.45,
+        2.05
+       ],
+       "rotacion": [
+        0,
+        0,
+        0
+       ],
+       "color": "#1D3FB5"
+      },
+      {
+       "forma": "cilindro",
+       "tamano": [
+        0.14,
+        1.9
+       ],
+       "posicion": [
+        0,
+        2.1,
+        2.15
+       ],
+       "rotacion": [
+        0,
+        0,
+        90
+       ],
+       "color": "#1D3FB5"
+      }
+     ]
+    },
+    {
+     "id": "icopor",
+     "nombre": "Bolas de icopor",
+     "instruccion": "Las bolas de icopor son la base de los ojos.",
+     "partes": [
+      {
+       "forma": "esfera",
+       "tamano": [
+        0.9
+       ],
+       "posicion": [
+        -1,
+        4.6,
+        1.5
+       ],
+       "rotacion": [
+        0,
+        0,
+        0
+       ],
+       "color": "#F5F5F5"
+      },
+      {
+       "forma": "esfera",
+       "tamano": [
+        0.9
+       ],
+       "posicion": [
+        1,
+        4.6,
+        1.5
+       ],
+       "rotacion": [
+        0,
+        0,
+        0
+       ],
+       "color": "#F5F5F5"
+      }
+     ]
+    },
+    {
+     "id": "ojos",
+     "nombre": "Ojos móviles",
+     "instruccion": "Pega los ojos grandes. ¡Ant Bot ya puede mirar!",
+     "partes": [
+      {
+       "forma": "esfera",
+       "tamano": [
+        0.55
+       ],
+       "posicion": [
+        -1,
+        4.7,
+        2.05
+       ],
+       "rotacion": [
+        0,
+        0,
+        0
+       ],
+       "color": "#FFFFFF"
+      },
+      {
+       "forma": "esfera",
+       "tamano": [
+        0.55
+       ],
+       "posicion": [
+        1,
+        4.7,
+        2.05
+       ],
+       "rotacion": [
+        0,
+        0,
+        0
+       ],
+       "color": "#FFFFFF"
+      },
+      {
+       "forma": "esfera",
+       "tamano": [
+        0.3
+       ],
+       "posicion": [
+        -1,
+        4.65,
+        2.4
+       ],
+       "rotacion": [
+        0,
+        0,
+        0
+       ],
+       "color": "#2A2A2A"
+      },
+      {
+       "forma": "esfera",
+       "tamano": [
+        0.3
+       ],
+       "posicion": [
+        1,
+        4.65,
+        2.4
+       ],
+       "rotacion": [
+        0,
+        0,
+        0
+       ],
+       "color": "#2A2A2A"
+      }
+     ]
+    },
+    {
+     "id": "pilas",
+     "nombre": "Pilas",
+     "instruccion": "Al final, el adulto coloca las dos pilas.",
+     "partes": [
+      {
+       "forma": "cilindro",
+       "tamano": [
+        0.42,
+        2.6
+       ],
+       "posicion": [
+        -0.48,
+        3.05,
+        -0.4
+       ],
+       "rotacion": [
+        90,
+        0,
+        0
+       ],
+       "color": "#D9772B"
+      },
+      {
+       "forma": "cilindro",
+       "tamano": [
+        0.42,
+        2.6
+       ],
+       "posicion": [
+        0.48,
+        3.05,
+        -0.4
+       ],
+       "rotacion": [
+        90,
+        0,
+        0
+       ],
+       "color": "#D9772B"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "codigo": "crocodrile-bot-v3",
+  "titulo": "Crocodrile Bot",
+  "descripcion": "Construye un cocodrilo de madera que mueve su cuerpo al girar una manivela, sin pilas.",
+  "categoria": "Mecanismos",
+  "nivel": "Transición",
+  "imagen": "/kits/crocodrile-bot-v3/portada.webp",
+  "objetivos": "Explorar el movimiento con las manos y el cuerpo; reconocer formas y materiales; contar, comparar y crear patrones; expresar ideas, cooperar y cuidar los objetos.",
+  "guiaDocente": "Referentes curriculares: Bases Curriculares de Educación Inicial y Preescolar y DBA de Transición V.1. Identidad y convivencia: DBA 2, 3 y 5. Comunicación y representación: DBA 7, 8 y 9. Exploración y comprensión: DBA 12, 14, 15 y 16.\n\nSTEAM: ciencia (causas y efectos del giro, materiales); tecnología (manivela, engranajes, ejes y uniones); ingeniería (cómo trabajan juntas las partes); arte (estampación, rasgado, títere); matemáticas (conteo, formas, patrones y secuencias).\n\nQué observar: reconoce piezas y movimiento; predice y contrasta al girar y parar; clasifica, cuenta, compara y reconoce patrones; sigue recorridos y secuencias; expresa ideas y emociones con arte y lenguaje; coopera y cuida los materiales.\n\nValoración: L (lo manifiesta), EP (en proceso), CA (con acompañamiento). Describe lo que el niño logró, lo que está explorando y un apoyo siguiente. No exijas escritura convencional.\n\nOrganización: estaciones y encuentros flexibles; elige pocas fichas por sesión. Las páginas citadas son las del libro del proyecto.\n\nSeguridad: no se requieren pilas ni soldadura. El adulto controla tornillos, pernos, ejes, lija y herramientas. Coloca el modelo sobre una mesa estable y da turnos de giro solo si puedes evitar atrapamientos. Detén el modelo antes de ajustar o decorar.",
+  "etapas": [
+   {
+    "tipo": "contextualizacion",
+    "titulo": "Luna y Drilo en el río de las ideas",
+    "contenido": "Un visitante especial\n\nEn un rincón de la selva, una niña llamada Luna encontró a Drilo, un cocodrilo de madera. Tenía dientes triangulares, una cola larga y unas piezas redondas de color naranja. Drilo no podía nadar como los cocodrilos reales, pero soñaba con bailar en una fiesta de animales.\n\nEl secreto de la manivela\n\nLuna vio una pequeña manivela al lado de la base. Con ayuda de su maestro, la giró despacio. Las piezas naranjas giraron y el cuerpo de Drilo empezó a moverse. Cuando dejó de girar, Drilo se quedó quieto. «¡Mis manos le dan movimiento!», dijo Luna.\n\nUna fiesta para todos\n\nLuna invitó a sus amigos a imitar el movimiento de Drilo. Unos movían los brazos, otros contaban las vueltas y otros dibujaban el río. Todos respetaron su turno. Drilo descubrió que aprender juntos era la mejor fiesta.\n\n¿Qué hizo Luna para que Drilo se moviera?",
+    "imagen": "/kits/crocodrile-bot-v3/portada.webp"
+   },
+   {
+    "tipo": "saberes-previos",
+    "titulo": "¿Qué sabes de los cocodrilos?",
+    "contenido": "Conversa con tu docente. Señala o encierra la respuesta (pág. 4).\n\n¿Dónde vive un cocodrilo real: en un río, en una casa o en una nube? ¿Qué parte del cocodrilo es larga? Dibuja cómo imaginas que se mueve un robot."
+   },
+   {
+    "tipo": "video",
+    "titulo": "Un cocodrilo de verdad",
+    "contenido": "Antes de ver: imita con tus manos una boca de cocodrilo. ¿Qué partes crees que tiene?\n\nMientras observas: con el docente, mira la piel, las patas y la cola. Pausa el video para señalar el lugar donde vive.\n\nDespués de ver: colorea el cocodrilo, dibuja escamas en su cuerpo y una orilla de río (pág. 5).\n\nVideo de Happy Learning Español.",
+    "video": "https://www.youtube.com/watch?v=k_nZn4VIo_Q"
+   },
+   {
+    "tipo": "video",
+    "titulo": "¡Ruedas con dientes!",
+    "contenido": "Antes de ver: observa un círculo y una rueda con dientes. ¿En qué se parecen? ¿En qué son diferentes?\n\nMientras observas: mira cómo una rueda dentada mueve a otra.\n\nDespués de ver: traza con tu dedo un círculo alrededor de cada engranaje. Colorea uno naranja y otro amarillo (pág. 6).\n\nVideo de Nathan Maternelle.",
+    "video": "https://www.youtube.com/watch?v=jmf8IOtAuvM"
+   },
+   {
+    "tipo": "saberes",
+    "titulo": "El giro se convierte en movimiento",
+    "contenido": "Mira el modelo mientras el docente mueve la manivela lentamente (pág. 7).\n\n1. Mi mano gira la manivela. 2. Las ruedas dentadas transmiten el giro. 3. El cuerpo se mueve con las uniones.\n\n¡Sin pilas! La fuerza de nuestra mano produce el movimiento. La base permanece apoyada; el cuerpo imita el movimiento de un cocodrilo.",
+    "imagen": "/kits/crocodrile-bot-v3/mecanismo.webp"
+   },
+   {
+    "tipo": "componentes",
+    "titulo": "Las piezas de mi cocodrilo",
+    "contenido": "Señala las piezas en el modelo, sin tocar el mecanismo en movimiento (págs. 8 y 9).\n\nPiezas de madera: forman la base, el cuerpo y la decoración. Engranajes y ejes: transmiten el giro. Poleas y pernos: ayudan a transformar el giro en movimiento de las uniones.\n\nEl cuerpo articulado cambia de posición. La manivela y el soporte en L permiten iniciar el giro con la mano.",
+    "imagen": "/kits/crocodrile-bot-v3/piezas.webp"
+   },
+   {
+    "tipo": "arte",
+    "titulo": "Escamas, cola y títere",
+    "contenido": "Escamas con estampas: con una esponja, un corcho ancho o tu dedo, estampa pintura lavable dentro del cuerpo. Usa dos colores (pág. 10).\n\nLa cola: rasga papel verde o amarillo y pégalo dentro de la cola. ¿Quedó liso o rugoso? (pág. 13)\n\nTítere, una boca que habla: dobla una hoja por la mitad, dibuja una cara y ábrela y ciérrala. Haz que cuente cómo funciona Crocodrile Bot (pág. 18).\n\nEl hogar de un cocodrilo: crea un paisaje con papel azul para el río y verde para la orilla (pág. 34)."
+   },
+   {
+    "tipo": "logica",
+    "titulo": "Patrones, dientes y piedras",
+    "contenido": "La fila de las escamas: completa los patrones e inventa uno con dos formas (pág. 11).\n\nDientes para tres cocodrilos: dibuja un diente en cada espacio y encierra el número correcto (pág. 12).\n\nEl tesoro de las piedras: cuenta las piedras y colorea el número (pág. 22).\n\nLa familia: encierra el cocodrilo más largo de cada fila (pág. 23).\n\nSombras y parejas: une cada figura con su pareja y cada pieza con su silueta (págs. 21 y 24).\n\nEl otro lado de la hoja: dibuja las marcas que faltan (pág. 25).\n\n¿Cuántas fichas mide? Cuenta los cuadrados que ocupa cada dibujo (pág. 30).\n\nMás, menos o igual: compara los grupos de engranajes (pág. 31)."
+   },
+   {
+    "tipo": "exploracion",
+    "titulo": "El taller de las texturas",
+    "contenido": "Con el docente, toca un bloque de madera liso, un trozo de tela, una esponja y cartón corrugado. ¿Cómo se siente? Dibuja dos materiales en el grupo que mejor los describa: liso o rugoso (pág. 15).\n\n¿Qué material forma el cuerpo del robot? Señálalo.\n\n¿Qué cosas giran? Encierra las piezas que dan vueltas alrededor de un eje. ¿Cuál debemos girar para que se mueva el robot? (pág. 32)"
+   },
+   {
+    "tipo": "construccion",
+    "titulo": "Construyo mi cocodrilo",
+    "contenido": "Observa, propone y participa con tu docente; practica en el armado 3D.\n\nEl adulto revisa el montaje y controla los tornillos, los pernos, los ejes y la lija. Este proyecto no usa pilas ni soldadura.\n\nEmpieza por la base y los engranajes, sigue con las uniones y termina con el cuerpo, la cabeza y la cola.",
+    "imagen": "/kits/crocodrile-bot-v3/base.webp"
+   },
+   {
+    "tipo": "experimentacion",
+    "titulo": "Giro y pausa",
+    "contenido": "En una mesa firme, observa al docente girar suavemente la manivela. Mantén los dedos lejos de engranajes y uniones.\n\nAntes: si dejamos de girar, ¿seguirá moviéndose o se detendrá? Después marca lo que viste: sin girar, al girar despacio y al detener la mano (pág. 16).\n\nUna vuelta, dos vueltas: cuenta las vueltas del docente y dibuja una flecha que muestre el movimiento de la manivela (pág. 33)."
+   },
+   {
+    "tipo": "juego",
+    "titulo": "Somos engranajes",
+    "contenido": "En parejas, de pie y con espacio, hagan de cuenta que son ruedas dentadas. Gira: mueve los brazos en círculos pequeños. Cambia: hazlos en sentido contrario. Pausa: quédate quieto como una estatua (pág. 17).\n\nHuellas en la selva: sigue las huellas hasta el refugio y para cuando el docente diga «Cocodrilo quieto» (pág. 14).\n\nCaminos de agua y tierra: repasa cada línea punteada (pág. 20).\n\nTarjetas del explorador: busca las parejas iguales, por turnos (pág. 36).\n\nEl ritmo de la selva: círculo, palma; triángulo, golpe suave en las piernas; cuadrado, silencio (pág. 37)."
+   },
+   {
+    "tipo": "lenguaje",
+    "titulo": "Palabras que suenan",
+    "contenido": "CO-CO-DRI-LO: da cuatro palmadas, repasa las letras C grandes y encierra las que encuentres (pág. 27).\n\nPalmas de palabras: CO-CO, CO-CO-DRI-LO, CO-LA, MA-NI-VE-LA (pág. 28).\n\nCuenta con imágenes: ordena las tres escenas y cuenta qué pasó primero, después y al final (pág. 19).\n\n¿Qué cambió? Encierra lo que falta en el segundo dibujo (pág. 29).\n\nEl rompecabezas: recorta las cuatro tarjetas con ayuda y descubre el dibujo (pág. 26)."
+   },
+   {
+    "tipo": "convivencia",
+    "titulo": "Las caritas de Coco",
+    "contenido": "Escucha las situaciones y dibuja la expresión: lo invitan a jugar; una pieza se suelta y no puede moverse; sus amigos le ayudan a arreglarlo (pág. 35).\n\n¿Qué puedes hacer cuando algo no sale como esperabas? Pide ayuda y vuelve a intentarlo.\n\nVotamos por nuestra actividad: pintar, contar o girar con el docente. Colorea un círculo por cada voto (pág. 38)."
+   },
+   {
+    "tipo": "evidencias",
+    "titulo": "La exposición y mi gran descubrimiento",
+    "contenido": "La exposición: en grupo, inventen un cartel con el modelo y una flecha hacia la manivela. Una persona muestra las piezas, otra cuenta cómo se mueve y otra explica cómo cuidarlo (pág. 39).\n\nMi gran descubrimiento: dibuja el robot y muestra la parte que giramos. ¿Qué se mueve al girar? ¿Qué ocurre cuando paramos? ¿Qué diferencia hay entre el robot y un cocodrilo real? (pág. 40)"
+   },
+   {
+    "tipo": "autoevaluacion",
+    "titulo": "Así me sentí aprendiendo",
+    "contenido": "Colorea una carita por cada fila: lo hice, practico o con ayuda (pág. 41).\n\nReconocí sus partes. Descubrí qué hace que se mueva. Conté y completé patrones. Creé con mis manos. Respeté mi turno y cuidé el robot.\n\nDibuja lo que más te gustó."
+   }
+  ],
+  "materiales": [
+   {
+    "nombre": "Juego de piezas de madera",
+    "cantidad": 1,
+    "funcion": "Forman la base, el cuerpo y la decoración",
+    "imagen": "/kits/crocodrile-bot-v3/cuerpo.webp"
+   },
+   {
+    "nombre": "Engranajes grandes",
+    "cantidad": 2,
+    "funcion": "Transmiten el giro",
+    "imagen": "/kits/crocodrile-bot-v3/engranajes.webp"
+   },
+   {
+    "nombre": "Piñones",
+    "cantidad": 2,
+    "funcion": "Sus dientes mueven los engranajes grandes",
+    "imagen": "/kits/crocodrile-bot-v3/pinones.webp"
+   },
+   {
+    "nombre": "Poleas",
+    "cantidad": 4,
+    "funcion": "Con los pernos, transforman el giro en movimiento",
+    "imagen": "/kits/crocodrile-bot-v3/poleas.webp"
+   },
+   {
+    "nombre": "Eje metálico largo",
+    "cantidad": 1,
+    "funcion": "Lleva el giro de la manivela a los engranajes",
+    "imagen": "/kits/crocodrile-bot-v3/eje.webp"
    },
    {
     "nombre": "Soporte en L",
     "cantidad": 1,
-    "funcion": "Forma parte de la manivela"
+    "funcion": "Forma la manivela",
+    "imagen": "/kits/crocodrile-bot-v3/soporte-l.webp",
+    "seguridad": "El docente controla los turnos de giro."
+   },
+   {
+    "nombre": "Bolsa de tornillos, pernos y sujetadores",
+    "cantidad": 1,
+    "funcion": "Mantienen unidas las piezas",
+    "imagen": "/kits/crocodrile-bot-v3/tornillos.webp",
+    "seguridad": "Piezas pequeñas: las maneja el adulto."
+   },
+   {
+    "nombre": "Lija",
+    "cantidad": 1,
+    "funcion": "Suaviza la madera",
+    "imagen": "/kits/crocodrile-bot-v3/lija.webp",
+    "seguridad": "Solo la usa el adulto."
    }
   ],
   "armado": {
@@ -1149,18 +2019,18 @@
     {
      "id": "base",
      "nombre": "Base de madera",
-     "instruccion": "Empieza por la base: sostiene todo el mecanismo.",
+     "instruccion": "Empieza por la base: se queda quieta y sostiene todo.",
      "partes": [
       {
        "forma": "caja",
        "tamano": [
-        8,
-        0.4,
-        2.6
+        8.4,
+        0.25,
+        2.4
        ],
        "posicion": [
         0,
-        0.2,
+        0.125,
         0
        ],
        "rotacion": [
@@ -1175,18 +2045,18 @@
     {
      "id": "soportes",
      "nombre": "Soportes",
-     "instruccion": "Encaja los dos soportes verticales en la base.",
+     "instruccion": "Encaja los cuatro soportes de madera en la base.",
      "partes": [
       {
        "forma": "caja",
        "tamano": [
-        0.3,
-        2.4,
-        2.4
+        0.2,
+        2.3,
+        1
        ],
        "posicion": [
-        -2.3,
-        1.6,
+        -2.4,
+        1.4,
         0
        ],
        "rotacion": [
@@ -1199,13 +2069,51 @@
       {
        "forma": "caja",
        "tamano": [
-        0.3,
-        2.4,
-        2.4
+        0.2,
+        2.3,
+        1
        ],
        "posicion": [
+        -1.4,
+        1.4,
+        0
+       ],
+       "rotacion": [
+        0,
+        0,
+        0
+       ],
+       "color": "#E3C08F"
+      },
+      {
+       "forma": "caja",
+       "tamano": [
+        0.2,
         2.3,
-        1.6,
+        1
+       ],
+       "posicion": [
+        1.4,
+        1.4,
+        0
+       ],
+       "rotacion": [
+        0,
+        0,
+        0
+       ],
+       "color": "#E3C08F"
+      },
+      {
+       "forma": "caja",
+       "tamano": [
+        0.2,
+        2.3,
+        1
+       ],
+       "posicion": [
+        2.4,
+        1.4,
         0
        ],
        "rotacion": [
@@ -1218,77 +2126,26 @@
      ]
     },
     {
-     "id": "eje",
-     "nombre": "Eje metálico",
-     "instruccion": "Pasa el eje metálico entre los soportes: transmitirá el giro.",
-     "partes": [
-      {
-       "forma": "cilindro",
-       "tamano": [
-        0.1,
-        3.6
-       ],
-       "posicion": [
-        -0.4,
-        1.4,
-        0
-       ],
-       "rotacion": [
-        90,
-        0,
-        0
-       ],
-       "color": "#B8BCC2"
-      }
-     ]
-    },
-    {
-     "id": "engranaje-grande",
-     "nombre": "Engranaje grande",
-     "instruccion": "Monta el engranaje grande en el eje.",
+     "id": "engranajes",
+     "nombre": "Engranajes grandes",
+     "instruccion": "Pon cada engranaje naranja entre dos soportes, con su eje corto.",
      "partes": [
       {
        "forma": "engranaje",
        "tamano": [
-        0.95,
-        0.22,
-        22
+        0.85,
+        0.25,
+        28
        ],
        "posicion": [
-        -0.4,
-        1.4,
-        1.05
-       ],
-       "rotacion": [
-        90,
-        0,
+        -1.9,
+        1.1,
         0
        ],
-       "color": "#F57C1F"
-      }
-     ]
-    },
-    {
-     "id": "engranaje-pequeno",
-     "nombre": "Engranaje pequeño",
-     "instruccion": "Acopla el engranaje pequeño: sus dientes encajan con los del grande.",
-     "partes": [
-      {
-       "forma": "engranaje",
-       "tamano": [
-        0.55,
-        0.22,
-        13
-       ],
-       "posicion": [
-        1.12,
-        1.4,
-        1.05
-       ],
        "rotacion": [
-        90,
         0,
-        0
+        0,
+        90
        ],
        "color": "#F57C1F"
       },
@@ -1296,38 +2153,268 @@
        "forma": "cilindro",
        "tamano": [
         0.08,
-        2.6
+        2.1
        ],
        "posicion": [
-        1.12,
-        1.4,
+        -1.9,
+        1.1,
         0
        ],
        "rotacion": [
-        90,
         0,
+        0,
+        90
+       ],
+       "color": "#B8BCC2"
+      },
+      {
+       "forma": "engranaje",
+       "tamano": [
+        0.85,
+        0.25,
+        28
+       ],
+       "posicion": [
+        1.9,
+        1.1,
         0
+       ],
+       "rotacion": [
+        0,
+        0,
+        90
+       ],
+       "color": "#F57C1F"
+      },
+      {
+       "forma": "cilindro",
+       "tamano": [
+        0.08,
+        2.1
+       ],
+       "posicion": [
+        1.9,
+        1.1,
+        0
+       ],
+       "rotacion": [
+        0,
+        0,
+        90
        ],
        "color": "#B8BCC2"
       }
      ]
     },
     {
+     "id": "poleas",
+     "nombre": "Poleas",
+     "instruccion": "Las cuatro poleas van en las puntas de los ejes cortos.",
+     "partes": [
+      {
+       "forma": "cilindro",
+       "tamano": [
+        0.7,
+        0.15
+       ],
+       "posicion": [
+        -2.8,
+        1.1,
+        0
+       ],
+       "rotacion": [
+        0,
+        0,
+        90
+       ],
+       "color": "#D5D9DD"
+      },
+      {
+       "forma": "cilindro",
+       "tamano": [
+        0.7,
+        0.15
+       ],
+       "posicion": [
+        -1,
+        1.1,
+        0
+       ],
+       "rotacion": [
+        0,
+        0,
+        90
+       ],
+       "color": "#D5D9DD"
+      },
+      {
+       "forma": "cilindro",
+       "tamano": [
+        0.7,
+        0.15
+       ],
+       "posicion": [
+        1,
+        1.1,
+        0
+       ],
+       "rotacion": [
+        0,
+        0,
+        90
+       ],
+       "color": "#D5D9DD"
+      },
+      {
+       "forma": "cilindro",
+       "tamano": [
+        0.7,
+        0.15
+       ],
+       "posicion": [
+        2.8,
+        1.1,
+        0
+       ],
+       "rotacion": [
+        0,
+        0,
+        90
+       ],
+       "color": "#D5D9DD"
+      }
+     ]
+    },
+    {
+     "id": "eje-largo",
+     "nombre": "Eje largo",
+     "instruccion": "Pasa el eje largo por la parte de arriba de los soportes.",
+     "partes": [
+      {
+       "forma": "cilindro",
+       "tamano": [
+        0.08,
+        8.2
+       ],
+       "posicion": [
+        0.7,
+        2.15,
+        0
+       ],
+       "rotacion": [
+        0,
+        0,
+        90
+       ],
+       "color": "#B8BCC2"
+      }
+     ]
+    },
+    {
+     "id": "pinones",
+     "nombre": "Piñones",
+     "instruccion": "Los piñones van en el eje largo: sus dientes encajan con los engranajes.",
+     "partes": [
+      {
+       "forma": "engranaje",
+       "tamano": [
+        0.3,
+        0.4,
+        9
+       ],
+       "posicion": [
+        -1.9,
+        2.15,
+        0
+       ],
+       "rotacion": [
+        0,
+        0,
+        90
+       ],
+       "color": "#F57C1F"
+      },
+      {
+       "forma": "engranaje",
+       "tamano": [
+        0.3,
+        0.4,
+        9
+       ],
+       "posicion": [
+        1.9,
+        2.15,
+        0
+       ],
+       "rotacion": [
+        0,
+        0,
+        90
+       ],
+       "color": "#F57C1F"
+      }
+     ]
+    },
+    {
      "id": "manivela",
      "nombre": "Manivela",
-     "instruccion": "Coloca la manivela: tu mano hará girar todo el mecanismo.",
+     "instruccion": "Coloca la manivela en la punta del eje: aquí gira tu mano.",
      "partes": [
       {
        "forma": "caja",
        "tamano": [
-        0.25,
+        0.3,
         1.1,
-        0.25
+        0.3
        ],
        "posicion": [
-        -0.4,
-        1.0,
-        1.9
+        4.7,
+        1.75,
+        0
+       ],
+       "rotacion": [
+        0,
+        0,
+        0
+       ],
+       "color": "#F5F5F5"
+      },
+      {
+       "forma": "cilindro",
+       "tamano": [
+        0.1,
+        0.9
+       ],
+       "posicion": [
+        5.2,
+        1.35,
+        0
+       ],
+       "rotacion": [
+        0,
+        0,
+        90
+       ],
+       "color": "#B8BCC2"
+      }
+     ]
+    },
+    {
+     "id": "uniones",
+     "nombre": "Uniones",
+     "instruccion": "Las uniones salen de las poleas y suben hacia el cuerpo.",
+     "partes": [
+      {
+       "forma": "caja",
+       "tamano": [
+        0.14,
+        2.1,
+        0.24
+       ],
+       "posicion": [
+        -2.95,
+        2.1,
+        0.55
        ],
        "rotacion": [
         0,
@@ -1337,85 +2424,162 @@
        "color": "#C9A36B"
       },
       {
-       "forma": "cilindro",
-       "tamano": [
-        0.14,
-        0.7
-       ],
-       "posicion": [
-        -0.4,
-        0.5,
-        2.2
-       ],
-       "rotacion": [
-        90,
-        0,
-        0
-       ],
-       "color": "#FFFFFF"
-      }
-     ]
-    },
-    {
-     "id": "bielas",
-     "nombre": "Uniones",
-     "instruccion": "Las uniones conectan el mecanismo con el cuerpo.",
-     "partes": [
-      {
        "forma": "caja",
        "tamano": [
-        0.18,
-        1.9,
-        0.18
+        0.14,
+        2.1,
+        0.24
        ],
        "posicion": [
-        -1.4,
-        2.75,
-        0
+        -0.85,
+        2.1,
+        0.55
        ],
        "rotacion": [
         0,
         0,
         0
        ],
-       "color": "#B8BCC2"
+       "color": "#C9A36B"
       },
       {
        "forma": "caja",
        "tamano": [
-        0.18,
-        1.9,
-        0.18
+        0.14,
+        2.1,
+        0.24
        ],
        "posicion": [
-        1.4,
-        2.75,
-        0
+        0.85,
+        2.1,
+        0.55
        ],
        "rotacion": [
         0,
         0,
         0
        ],
-       "color": "#B8BCC2"
+       "color": "#C9A36B"
+      },
+      {
+       "forma": "caja",
+       "tamano": [
+        0.14,
+        2.1,
+        0.24
+       ],
+       "posicion": [
+        2.95,
+        2.1,
+        0.55
+       ],
+       "rotacion": [
+        0,
+        0,
+        0
+       ],
+       "color": "#C9A36B"
+      },
+      {
+       "forma": "caja",
+       "tamano": [
+        2.4,
+        0.2,
+        0.9
+       ],
+       "posicion": [
+        -1.9,
+        3.2,
+        0.3
+       ],
+       "rotacion": [
+        0,
+        0,
+        0
+       ],
+       "color": "#E3C08F"
+      },
+      {
+       "forma": "caja",
+       "tamano": [
+        2.4,
+        0.2,
+        0.9
+       ],
+       "posicion": [
+        1.9,
+        3.2,
+        0.3
+       ],
+       "rotacion": [
+        0,
+        0,
+        0
+       ],
+       "color": "#E3C08F"
+      }
+     ]
+    },
+    {
+     "id": "postes",
+     "nombre": "Postes",
+     "instruccion": "Los dos postes sostienen el cuerpo.",
+     "partes": [
+      {
+       "forma": "caja",
+       "tamano": [
+        0.5,
+        1.5,
+        0.2
+       ],
+       "posicion": [
+        -1.9,
+        4,
+        0.1
+       ],
+       "rotacion": [
+        0,
+        0,
+        0
+       ],
+       "color": "#E3C08F"
+      },
+      {
+       "forma": "caja",
+       "tamano": [
+        0.5,
+        1.5,
+        0.2
+       ],
+       "posicion": [
+        1.9,
+        4,
+        0.1
+       ],
+       "rotacion": [
+        0,
+        0,
+        0
+       ],
+       "color": "#E3C08F"
       }
      ]
     },
     {
      "id": "cuerpo",
      "nombre": "Cuerpo",
-     "instruccion": "Coloca el cuerpo del cocodrilo sobre las uniones.",
+     "instruccion": "Coloca la pieza central del cuerpo.",
      "partes": [
       {
        "forma": "caja",
        "tamano": [
-        5.4,
-        0.3,
-        1.3
+        3.2,
+        0.22,
+        1.2
        ],
        "posicion": [
         0,
-        3.8,
+        4.95,
         0
        ],
        "rotacion": [
@@ -1430,86 +2594,2584 @@
     {
      "id": "cabeza",
      "nombre": "Cabeza",
-     "instruccion": "Encaja la cabeza en el frente.",
+     "instruccion": "Une la cabeza con sus patas de adelante y los ojos.",
      "partes": [
       {
        "forma": "caja",
        "tamano": [
-        2.2,
-        0.28,
-        0.95
+        3.6,
+        0.22,
+        1.15
        ],
        "posicion": [
-        3.6,
-        3.95,
+        -3,
+        4.72,
         0
        ],
        "rotacion": [
         0,
         0,
-        8
+        7
        ],
        "color": "#E3C08F"
       },
       {
-       "forma": "esfera",
+       "forma": "caja",
        "tamano": [
-        0.2
+        0.4,
+        0.2,
+        2.2
        ],
        "posicion": [
-        3.3,
-        4.25,
-        0.3
+        -1.9,
+        4.78,
+        0
        ],
        "rotacion": [
         0,
         0,
         0
        ],
-       "color": "#FFFFFF"
+       "color": "#E3C08F"
       },
       {
-       "forma": "esfera",
+       "forma": "caja",
        "tamano": [
+        0.35,
+        0.4,
         0.2
        ],
        "posicion": [
-        3.3,
-        4.25,
-        -0.3
+        -3,
+        5.02,
+        0.38
        ],
        "rotacion": [
         0,
         0,
         0
        ],
-       "color": "#FFFFFF"
+       "color": "#C9A36B"
+      },
+      {
+       "forma": "caja",
+       "tamano": [
+        0.35,
+        0.4,
+        0.2
+       ],
+       "posicion": [
+        -3,
+        5.02,
+        -0.38
+       ],
+       "rotacion": [
+        0,
+        0,
+        0
+       ],
+       "color": "#C9A36B"
       }
      ]
     },
     {
      "id": "cola",
      "nombre": "Cola",
-     "instruccion": "Termina con la cola, en la parte trasera.",
+     "instruccion": "Une la cola y las patas de atrás.",
      "partes": [
       {
        "forma": "caja",
        "tamano": [
-        2.6,
-        0.25,
-        0.6
+        2.2,
+        0.22,
+        1
        ],
        "posicion": [
-        -3.8,
-        3.65,
+        2.4,
+        4.8,
         0
        ],
        "rotacion": [
         0,
         0,
-        -8
+        -7
        ],
        "color": "#E3C08F"
+      },
+      {
+       "forma": "caja",
+       "tamano": [
+        2,
+        0.2,
+        0.5
+       ],
+       "posicion": [
+        4.3,
+        4.5,
+        0
+       ],
+       "rotacion": [
+        0,
+        0,
+        -10
+       ],
+       "color": "#E3C08F"
+      },
+      {
+       "forma": "caja",
+       "tamano": [
+        0.4,
+        0.2,
+        2.2
+       ],
+       "posicion": [
+        1.9,
+        4.78,
+        0
+       ],
+       "rotacion": [
+        0,
+        0,
+        0
+       ],
+       "color": "#E3C08F"
+      }
+     ]
+    },
+    {
+     "id": "escamas",
+     "nombre": "Dientes y escamas",
+     "instruccion": "Decora con las escamas y los dientes triangulares.",
+     "partes": [
+      {
+       "forma": "caja",
+       "tamano": [
+        0.34,
+        0.34,
+        0.1
+       ],
+       "posicion": [
+        -1.1,
+        5.1,
+        0.28
+       ],
+       "rotacion": [
+        0,
+        0,
+        45
+       ],
+       "color": "#B98A50"
+      },
+      {
+       "forma": "caja",
+       "tamano": [
+        0.34,
+        0.34,
+        0.1
+       ],
+       "posicion": [
+        -1.1,
+        5.1,
+        -0.28
+       ],
+       "rotacion": [
+        0,
+        0,
+        45
+       ],
+       "color": "#B98A50"
+      },
+      {
+       "forma": "caja",
+       "tamano": [
+        0.34,
+        0.34,
+        0.1
+       ],
+       "posicion": [
+        -0.1,
+        5.1,
+        0.28
+       ],
+       "rotacion": [
+        0,
+        0,
+        45
+       ],
+       "color": "#B98A50"
+      },
+      {
+       "forma": "caja",
+       "tamano": [
+        0.34,
+        0.34,
+        0.1
+       ],
+       "posicion": [
+        -0.1,
+        5.1,
+        -0.28
+       ],
+       "rotacion": [
+        0,
+        0,
+        45
+       ],
+       "color": "#B98A50"
+      },
+      {
+       "forma": "caja",
+       "tamano": [
+        0.34,
+        0.34,
+        0.1
+       ],
+       "posicion": [
+        0.9,
+        5.1,
+        0.28
+       ],
+       "rotacion": [
+        0,
+        0,
+        45
+       ],
+       "color": "#B98A50"
+      },
+      {
+       "forma": "caja",
+       "tamano": [
+        0.34,
+        0.34,
+        0.1
+       ],
+       "posicion": [
+        0.9,
+        5.1,
+        -0.28
+       ],
+       "rotacion": [
+        0,
+        0,
+        45
+       ],
+       "color": "#B98A50"
+      },
+      {
+       "forma": "caja",
+       "tamano": [
+        0.34,
+        0.34,
+        0.1
+       ],
+       "posicion": [
+        2.1,
+        4.98,
+        0
+       ],
+       "rotacion": [
+        0,
+        0,
+        45
+       ],
+       "color": "#B98A50"
+      },
+      {
+       "forma": "caja",
+       "tamano": [
+        0.34,
+        0.34,
+        0.1
+       ],
+       "posicion": [
+        3.1,
+        4.85,
+        0
+       ],
+       "rotacion": [
+        0,
+        0,
+        45
+       ],
+       "color": "#B98A50"
+      },
+      {
+       "forma": "caja",
+       "tamano": [
+        0.34,
+        0.34,
+        0.1
+       ],
+       "posicion": [
+        4,
+        4.68,
+        0
+       ],
+       "rotacion": [
+        0,
+        0,
+        45
+       ],
+       "color": "#B98A50"
+      },
+      {
+       "forma": "caja",
+       "tamano": [
+        0.22,
+        0.22,
+        0.08
+       ],
+       "posicion": [
+        -4.55,
+        4.42,
+        0.5
+       ],
+       "rotacion": [
+        0,
+        0,
+        45
+       ],
+       "color": "#B98A50"
+      },
+      {
+       "forma": "caja",
+       "tamano": [
+        0.22,
+        0.22,
+        0.08
+       ],
+       "posicion": [
+        -4.55,
+        4.42,
+        -0.5
+       ],
+       "rotacion": [
+        0,
+        0,
+        45
+       ],
+       "color": "#B98A50"
+      },
+      {
+       "forma": "caja",
+       "tamano": [
+        0.22,
+        0.22,
+        0.08
+       ],
+       "posicion": [
+        -4.2,
+        4.463,
+        0.5
+       ],
+       "rotacion": [
+        0,
+        0,
+        45
+       ],
+       "color": "#B98A50"
+      },
+      {
+       "forma": "caja",
+       "tamano": [
+        0.22,
+        0.22,
+        0.08
+       ],
+       "posicion": [
+        -4.2,
+        4.463,
+        -0.5
+       ],
+       "rotacion": [
+        0,
+        0,
+        45
+       ],
+       "color": "#B98A50"
+      },
+      {
+       "forma": "caja",
+       "tamano": [
+        0.22,
+        0.22,
+        0.08
+       ],
+       "posicion": [
+        -3.8499999999999996,
+        4.506,
+        0.5
+       ],
+       "rotacion": [
+        0,
+        0,
+        45
+       ],
+       "color": "#B98A50"
+      },
+      {
+       "forma": "caja",
+       "tamano": [
+        0.22,
+        0.22,
+        0.08
+       ],
+       "posicion": [
+        -3.8499999999999996,
+        4.506,
+        -0.5
+       ],
+       "rotacion": [
+        0,
+        0,
+        45
+       ],
+       "color": "#B98A50"
+      },
+      {
+       "forma": "caja",
+       "tamano": [
+        0.22,
+        0.22,
+        0.08
+       ],
+       "posicion": [
+        -3.5,
+        4.5489999999999995,
+        0.5
+       ],
+       "rotacion": [
+        0,
+        0,
+        45
+       ],
+       "color": "#B98A50"
+      },
+      {
+       "forma": "caja",
+       "tamano": [
+        0.22,
+        0.22,
+        0.08
+       ],
+       "posicion": [
+        -3.5,
+        4.5489999999999995,
+        -0.5
+       ],
+       "rotacion": [
+        0,
+        0,
+        45
+       ],
+       "color": "#B98A50"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "codigo": "fan",
+  "titulo": "FAN",
+  "descripcion": "Construye un ventilador de mesa con bajalenguas, un palo de balso, un motor y una hélice, e investiga cómo se mueve el aire.",
+  "categoria": "Electricidad",
+  "nivel": "Tercero",
+  "imagen": "/kits/fan/portada.webp",
+  "objetivos": "Explicar el funcionamiento de un circuito sencillo; reconocer la transformación de energía; investigar el aire y el sonido; medir y representar resultados; proponer mejoras seguras al diseño.",
+  "guiaDocente": "Referentes curriculares (MEN): Ciencias Naturales, DBA 3 de tercero (vibraciones y sonido) y EBC de 1.º a 3.º (movimientos, circuitos sencillos con pilas, aparatos). Matemáticas, DBA 10 de tercero (tablas de frecuencia y gráficos) y EBC de 1.º a 3.º. Las formas y fuentes de energía son una ampliación contextual, no un DBA específico de tercero.\n\nQué observar: identifica piezas y circuito; distingue formas y fuentes de energía; explica la transformación de energía; predice y contrasta resultados; compara vibraciones y sonido; mide, registra e interpreta datos; resuelve problemas y reconoce formas; propone mejoras y actúa con seguridad.\n\nValoración: L (logrado), EP (en proceso), CA (con acompañamiento). Se valoran las explicaciones y las estrategias, no solamente que el prototipo funcione. Permite respuestas orales, escritas o con dibujos.\n\nLas páginas citadas son las del libro del proyecto.\n\nSeguridad: el adulto controla el cautín, la soldadura, las herramientas y las conexiones, y retira las pilas antes de modificar el montaje. Solo pilas, nunca la red eléctrica. Fija el FAN y protege la hélice; si no es posible, no lo enciendas. Manos, cabello y objetos sueltos lejos de la zona de giro. La prueba con agua se hace lejos de cualquier circuito.",
+  "etapas": [
+   {
+    "tipo": "contextualizacion",
+    "titulo": "El taller de las ideas frescas",
+    "contenido": "En una tarde calurosa, Sara y Mateo estaban organizando los materiales del salón. Las hojas de sus cuadernos permanecían quietas y todos deseaban sentir un poco de brisa. Sara levantó un cartón y lo agitó. Las cintas de papel que colgaban de la ventana empezaron a moverse. Mateo preguntó: «Si el aire no se ve, ¿cómo sabemos que está ahí?».\n\nLa profesora les presentó un pequeño ventilador llamado FAN. Tenía una base de madera, un motor, una hélice naranja y un interruptor. Antes de encenderlo, los niños observaron sus partes y dibujaron cómo imaginaban que viajaría la energía desde las pilas hasta el motor.\n\nCuando la profesora puso en marcha el ventilador, las cintas comenzaron a bailar. Cerca del FAN se movían más; lejos, apenas se agitaban. Sara propuso medir la distancia y Mateo quiso registrar cuántas cintas se movían. Decidieron hacer tres pruebas y conservar las mismas condiciones.\n\nAl terminar, descubrieron que inventar no consiste solamente en unir piezas: también significa hacer preguntas, probar ideas, cuidar a los demás y explicar lo que sucede. Su pequeño taller se convirtió en un laboratorio de descubrimientos.\n\n¿Qué pregunta inició la investigación? ¿Por qué decidieron repetir las pruebas?",
+    "imagen": "/kits/fan/portada.webp"
+   },
+   {
+    "tipo": "saberes-previos",
+    "titulo": "Detectives del aire",
+    "contenido": "Escribe tus ideas antes de realizar los experimentos (pág. 4).\n\n1. Si no vemos el aire, ¿cómo podemos saber que existe? 2. ¿Qué aparatos de tu casa tienen un motor? 3. ¿Qué crees que ocurre cuando abres el interruptor? 4. Dibuja un objeto que se mueve con el viento."
+   },
+   {
+    "tipo": "video",
+    "titulo": "¿Qué es el aire?",
+    "contenido": "Antes de ver: ¿puede el aire ocupar un espacio aunque no lo veamos?\n\nMientras observas: mira qué sucede con la servilleta y el vaso invertido.\n\nDespués de ver: explica por qué el agua no ocupa todo el vaso cuando queda aire atrapado (pág. 5).\n\nVideo de Plaza Cielo Tierra.",
+    "video": "https://www.youtube.com/watch?v=IxzMY0ul2CI"
+   },
+   {
+    "tipo": "video",
+    "titulo": "La electricidad",
+    "contenido": "Antes de ver: ¿de dónde obtiene energía un ventilador de pilas?\n\nMientras observas: identifica la fuente de energía y el camino cerrado del circuito.\n\nDespués de ver: dibuja un circuito sencillo y explica para qué sirve el interruptor (pág. 6).\n\nVideo de Smile and Learn.",
+    "video": "https://www.youtube.com/watch?v=31TbYa4vH3Y"
+   },
+   {
+    "tipo": "video",
+    "titulo": "Misión: conocer la energía",
+    "contenido": "Antes de ver: dibuja en tu cuaderno un objeto que necesite energía para funcionar.\n\nMientras observas: anota dos fuentes renovables y una no renovable. Identifica una forma de energía que observes en el FAN.\n\nDespués de ver: ¿qué diferencia hay entre una fuente y una forma de energía? (pág. 22)\n\nVideo de Smile and Learn en español.",
+    "video": "https://www.youtube.com/watch?v=NAPAMIpGB-s"
+   },
+   {
+    "tipo": "saberes",
+    "titulo": "Del circuito a la brisa",
+    "contenido": "Energía química: las pilas la almacenan y proporcionan energía eléctrica al circuito.\n\nCircuito eléctrico: los cables conectan los componentes. Si el circuito está cerrado, puede circular corriente.\n\nMotor DC: transforma parte de la energía eléctrica en movimiento de rotación.\n\nHélice: al girar, empuja el aire y genera una corriente. También puede producir sonido (pág. 7).",
+    "imagen": "/kits/fan/circuito.webp"
+   },
+   {
+    "tipo": "componentes",
+    "titulo": "Conozco las piezas",
+    "contenido": "Observa las fotografías y relaciona los materiales con su función (pág. 8).\n\nLos bajalenguas forman una base estable y el palo de balso sostiene el motor a cierta altura. El portapilas y las pilas alimentan el circuito. Los cables conducen la corriente y el interruptor lo abre o lo cierra. El motor hace girar el eje y la hélice desplaza el aire.",
+    "imagen": "/kits/fan/vista-trasera.webp"
+   },
+   {
+    "tipo": "saberes",
+    "titulo": "La energía está en todas partes",
+    "contenido": "Formas de energía: química, eléctrica, mecánica, luminosa, térmica y sonora. Escribe otro ejemplo de cada una (pág. 17) y une cada situación con la energía que se destaca (pág. 18).\n\nFuentes renovables y no renovables: escribe R o N para el sol, el petróleo, el viento, el carbón, el agua en movimiento y el gas natural (pág. 19).\n\nEl viaje de la energía en FAN: completa las cuatro estaciones con química, eléctrica, movimiento de rotación y aire en movimiento (pág. 20).\n\nVentilador o aerogenerador: uno recibe electricidad y mueve el aire; el otro recibe viento y produce electricidad (pág. 21).\n\n¿El ventilador enfría el aire? Lo mueve y nos ayuda a sentirnos más frescos, pero no funciona como un refrigerador (pág. 29)."
+   },
+   {
+    "tipo": "construccion",
+    "titulo": "Construyo el FAN",
+    "contenido": "Con orientación de tu docente, identifica las piezas, propone y participa en las acciones seguras. Practica antes en el armado 3D.\n\nCircuito abierto o cerrado: ¿en cuál gira el motor? (pág. 11) Detectives del circuito: marca si el motor puede girar y escribe cómo corregir los que no funcionan (pág. 23).\n\nMateriales que conducen: clasifica conductores y aislantes. ¿Por qué el cable tiene metal por dentro y plástico por fuera? (pág. 24)\n\nDiseña una base estable: dibújala desde arriba y desde un lado. ¿Qué cambiarías y por qué? (pág. 12)",
+    "imagen": "/kits/fan/base.webp"
+   },
+   {
+    "tipo": "experimentacion",
+    "titulo": "El aire ocupa espacio",
+    "contenido": "Mi hipótesis: ¿qué ocurrirá si el vaso entra boca abajo en el agua con una servilleta en su interior? Con ayuda docente, compruébalo. Mantén el FAN y las pilas lejos del agua (pág. 9).\n\nEl aire empuja: con un abanico de papel, prueba una tarjeta de cara ancha y otra de borde, tres veces cada una (pág. 25).\n\n¿Por dónde sopla el aire? Dibuja flechas que indiquen hacia dónde se mueve (pág. 26).\n\nUn escudo contra la brisa: ¿qué cambia en la tira de papel al poner una barrera de cartón? (pág. 28)"
+   },
+   {
+    "tipo": "experimentacion",
+    "titulo": "El sonido también se mueve",
+    "contenido": "Regla vibrante: con ayuda, haz vibrar el extremo libre de una regla flexible. ¿Qué parte vibra? ¿Qué escuchaste?\n\nEscucho el FAN: desde dos lugares señalados, compara si el sonido se percibe fuerte o débil (pág. 10).\n\nEl sonido atraviesa materiales: escucha sin barrera y con cartón, tela y espuma. Mantén la misma distancia y el mismo volumen. ¿Con cuál material fue más suave? (pág. 30)"
+   },
+   {
+    "tipo": "experimentacion",
+    "titulo": "Laboratorio de la brisa",
+    "contenido": "¿Cómo cambia el movimiento de las cintas cuando aumenta la distancia?\n\nEl docente fija el FAN y protege la hélice. Coloca un soporte con 5 cintas de papel fuera de la zona de giro, a 30, 50 y 70 cm. Cuenta cuántas cintas se mueven durante 10 segundos y repite dos veces por distancia (pág. 13).\n\nLos datos de mi equipo: representa los totales en la gráfica. ¿Qué diferencia hay entre el mayor y el menor? (pág. 14)"
+   },
+   {
+    "tipo": "matematicas",
+    "titulo": "El presupuesto del inventor",
+    "contenido": "1. Cada equipo usa 6 bajalenguas para la base. ¿Cuántos necesitan 8 equipos? 2. Hay 45 bajalenguas y se reparten 6 por equipo. ¿Cuántos equipos reciben su base y cuántos sobran? 3. Una prueba dura 10 segundos. ¿Cuánto duran 6 pruebas? 4. Una base mide 12 cm de largo y 8 cm de ancho. ¿Cuál es su perímetro? (pág. 15)\n\nEl reloj del ahorro: calcula cuánto tiempo queda encendido el FAN en cada ejemplo (pág. 31).\n\nEncuesta: completa la gráfica de barras de 24 estudiantes (pág. 32).\n\nAspas con formas y simetría: completa la mitad derecha del dibujo (pág. 33)."
+   },
+   {
+    "tipo": "juego",
+    "titulo": "Juegos de la energía",
+    "contenido": "Sopa de letras: encuentra 18 palabras en horizontal, vertical o diagonal (pág. 16).\n\nCrucigrama de la energía: resuelve las siete pistas y descubre la palabra vertical (pág. 34).\n\nUn molinillo sin electricidad: constrúyelo con una hoja aparte; el docente corta y fija el centro. ¿En qué se diferencia del FAN? (pág. 27)"
+   },
+   {
+    "tipo": "evidencias",
+    "titulo": "Un FAN para mi escuela",
+    "contenido": "Inspectores del ahorro: marca la acción que ayuda a ahorrar energía o a cuidar los materiales y escribe una regla para tu salón (pág. 35).\n\nUn FAN para mi escuela: diseña una solución para mover aire en un lugar del colegio. Señala el motor, la base, la protección y el interruptor (pág. 36).\n\nMi informe de inventor: explica cómo se transforma la energía, qué resultados obtuviste y qué relación encontraste entre vibración y sonido (pág. 37)."
+   },
+   {
+    "tipo": "autoevaluacion",
+    "titulo": "Reflexiono sobre mi aprendizaje",
+    "contenido": "Marca una opción en cada fila: lo logré, en proceso o con ayuda (pág. 38).\n\nIdentifico las piezas. Distingo formas y fuentes de energía. Explico la transformación de energía. Reconozco circuitos abiertos y cerrados. Comparo el aire y el sonido con evidencias. Resuelvo problemas y leo gráficas. Propongo acciones de ahorro y seguridad.\n\nLo que más me sorprendió fue… Mi próximo reto será…"
+   }
+  ],
+  "materiales": [
+   {
+    "nombre": "Bajalenguas",
+    "cantidad": 6,
+    "funcion": "Forman una base estable",
+    "imagen": "/kits/fan/bajalenguas.webp"
+   },
+   {
+    "nombre": "Palo de balso",
+    "cantidad": 1,
+    "funcion": "Sostiene el motor a cierta altura",
+    "imagen": "/kits/fan/base.webp"
+   },
+   {
+    "nombre": "Motor DC",
+    "cantidad": 1,
+    "funcion": "Hace girar el eje",
+    "imagen": "/kits/fan/motor.webp",
+    "seguridad": "El adulto suelda las conexiones, siempre sin pilas."
+   },
+   {
+    "nombre": "Hélice",
+    "cantidad": 1,
+    "funcion": "Desplaza el aire",
+    "imagen": "/kits/fan/helice.webp",
+    "seguridad": "Mantén manos y cabello lejos de la zona de giro."
+   },
+   {
+    "nombre": "Portapilas",
+    "cantidad": 1,
+    "funcion": "Sostiene las pilas",
+    "imagen": "/kits/fan/portapilas.webp"
+   },
+   {
+    "nombre": "Pilas",
+    "cantidad": 2,
+    "funcion": "Alimentan el circuito",
+    "seguridad": "Solo pilas compatibles con el kit; nunca la red eléctrica."
+   },
+   {
+    "nombre": "Interruptor",
+    "cantidad": 1,
+    "funcion": "Abre o cierra el circuito",
+    "imagen": "/kits/fan/interruptor.webp"
+   },
+   {
+    "nombre": "Juego de cables",
+    "cantidad": 1,
+    "funcion": "Conducen la corriente",
+    "imagen": "/kits/fan/circuito.webp"
+   }
+  ],
+  "armado": {
+   "pasos": [
+    {
+     "id": "bajalenguas",
+     "nombre": "Bajalenguas",
+     "instruccion": "Une los seis bajalenguas: forman una base estable.",
+     "partes": [
+      {
+       "forma": "caja",
+       "tamano": [
+        6,
+        0.2,
+        0.94
+       ],
+       "posicion": [
+        0,
+        0.1,
+        -2.6
+       ],
+       "rotacion": [
+        0,
+        0,
+        0
+       ],
+       "color": "#EACB9E"
+      },
+      {
+       "forma": "cilindro",
+       "tamano": [
+        0.47,
+        0.2
+       ],
+       "posicion": [
+        -3,
+        0.1,
+        -2.6
+       ],
+       "rotacion": [
+        0,
+        0,
+        0
+       ],
+       "color": "#EACB9E"
+      },
+      {
+       "forma": "cilindro",
+       "tamano": [
+        0.47,
+        0.2
+       ],
+       "posicion": [
+        3,
+        0.1,
+        -2.6
+       ],
+       "rotacion": [
+        0,
+        0,
+        0
+       ],
+       "color": "#EACB9E"
+      },
+      {
+       "forma": "caja",
+       "tamano": [
+        6,
+        0.2,
+        0.94
+       ],
+       "posicion": [
+        0,
+        0.1,
+        -1.56
+       ],
+       "rotacion": [
+        0,
+        0,
+        0
+       ],
+       "color": "#E3C08F"
+      },
+      {
+       "forma": "cilindro",
+       "tamano": [
+        0.47,
+        0.2
+       ],
+       "posicion": [
+        -3,
+        0.1,
+        -1.56
+       ],
+       "rotacion": [
+        0,
+        0,
+        0
+       ],
+       "color": "#E3C08F"
+      },
+      {
+       "forma": "cilindro",
+       "tamano": [
+        0.47,
+        0.2
+       ],
+       "posicion": [
+        3,
+        0.1,
+        -1.56
+       ],
+       "rotacion": [
+        0,
+        0,
+        0
+       ],
+       "color": "#E3C08F"
+      },
+      {
+       "forma": "caja",
+       "tamano": [
+        6,
+        0.2,
+        0.94
+       ],
+       "posicion": [
+        0,
+        0.1,
+        -0.52
+       ],
+       "rotacion": [
+        0,
+        0,
+        0
+       ],
+       "color": "#EACB9E"
+      },
+      {
+       "forma": "cilindro",
+       "tamano": [
+        0.47,
+        0.2
+       ],
+       "posicion": [
+        -3,
+        0.1,
+        -0.52
+       ],
+       "rotacion": [
+        0,
+        0,
+        0
+       ],
+       "color": "#EACB9E"
+      },
+      {
+       "forma": "cilindro",
+       "tamano": [
+        0.47,
+        0.2
+       ],
+       "posicion": [
+        3,
+        0.1,
+        -0.52
+       ],
+       "rotacion": [
+        0,
+        0,
+        0
+       ],
+       "color": "#EACB9E"
+      },
+      {
+       "forma": "caja",
+       "tamano": [
+        6,
+        0.2,
+        0.94
+       ],
+       "posicion": [
+        0,
+        0.1,
+        0.52
+       ],
+       "rotacion": [
+        0,
+        0,
+        0
+       ],
+       "color": "#E3C08F"
+      },
+      {
+       "forma": "cilindro",
+       "tamano": [
+        0.47,
+        0.2
+       ],
+       "posicion": [
+        -3,
+        0.1,
+        0.52
+       ],
+       "rotacion": [
+        0,
+        0,
+        0
+       ],
+       "color": "#E3C08F"
+      },
+      {
+       "forma": "cilindro",
+       "tamano": [
+        0.47,
+        0.2
+       ],
+       "posicion": [
+        3,
+        0.1,
+        0.52
+       ],
+       "rotacion": [
+        0,
+        0,
+        0
+       ],
+       "color": "#E3C08F"
+      },
+      {
+       "forma": "caja",
+       "tamano": [
+        6,
+        0.2,
+        0.94
+       ],
+       "posicion": [
+        0,
+        0.1,
+        1.56
+       ],
+       "rotacion": [
+        0,
+        0,
+        0
+       ],
+       "color": "#EACB9E"
+      },
+      {
+       "forma": "cilindro",
+       "tamano": [
+        0.47,
+        0.2
+       ],
+       "posicion": [
+        -3,
+        0.1,
+        1.56
+       ],
+       "rotacion": [
+        0,
+        0,
+        0
+       ],
+       "color": "#EACB9E"
+      },
+      {
+       "forma": "cilindro",
+       "tamano": [
+        0.47,
+        0.2
+       ],
+       "posicion": [
+        3,
+        0.1,
+        1.56
+       ],
+       "rotacion": [
+        0,
+        0,
+        0
+       ],
+       "color": "#EACB9E"
+      },
+      {
+       "forma": "caja",
+       "tamano": [
+        6,
+        0.2,
+        0.94
+       ],
+       "posicion": [
+        0,
+        0.1,
+        2.6
+       ],
+       "rotacion": [
+        0,
+        0,
+        0
+       ],
+       "color": "#E3C08F"
+      },
+      {
+       "forma": "cilindro",
+       "tamano": [
+        0.47,
+        0.2
+       ],
+       "posicion": [
+        -3,
+        0.1,
+        2.6
+       ],
+       "rotacion": [
+        0,
+        0,
+        0
+       ],
+       "color": "#E3C08F"
+      },
+      {
+       "forma": "cilindro",
+       "tamano": [
+        0.47,
+        0.2
+       ],
+       "posicion": [
+        3,
+        0.1,
+        2.6
+       ],
+       "rotacion": [
+        0,
+        0,
+        0
+       ],
+       "color": "#E3C08F"
+      }
+     ]
+    },
+    {
+     "id": "balso",
+     "nombre": "Palo de balso",
+     "instruccion": "Fija el palo de balso de pie, en el centro de la base.",
+     "partes": [
+      {
+       "forma": "caja",
+       "tamano": [
+        0.8,
+        5,
+        0.8
+       ],
+       "posicion": [
+        0,
+        2.7,
+        0
+       ],
+       "rotacion": [
+        0,
+        0,
+        0
+       ],
+       "color": "#D9BC84"
+      }
+     ]
+    },
+    {
+     "id": "portapilas",
+     "nombre": "Portapilas",
+     "instruccion": "Ubica el portapilas sobre la base, todavía sin pilas.",
+     "partes": [
+      {
+       "forma": "caja",
+       "tamano": [
+        4.4,
+        0.45,
+        0.85
+       ],
+       "posicion": [
+        0,
+        0.43,
+        -1.7
+       ],
+       "rotacion": [
+        0,
+        0,
+        0
+       ],
+       "color": "#2A2A2A"
+      }
+     ]
+    },
+    {
+     "id": "interruptor",
+     "nombre": "Interruptor",
+     "instruccion": "Pon el interruptor en el palo: abre o cierra el circuito.",
+     "partes": [
+      {
+       "forma": "caja",
+       "tamano": [
+        0.35,
+        0.8,
+        0.5
+       ],
+       "posicion": [
+        -0.57,
+        3.3,
+        0
+       ],
+       "rotacion": [
+        0,
+        0,
+        0
+       ],
+       "color": "#2A2A2A"
+      },
+      {
+       "forma": "caja",
+       "tamano": [
+        0.12,
+        0.4,
+        0.26
+       ],
+       "posicion": [
+        -0.78,
+        3.34,
+        0
+       ],
+       "rotacion": [
+        0,
+        0,
+        10
+       ],
+       "color": "#555555"
+      }
+     ]
+    },
+    {
+     "id": "motor",
+     "nombre": "Motor DC",
+     "instruccion": "El motor va arriba del palo, con el eje hacia adelante.",
+     "partes": [
+      {
+       "forma": "cilindro",
+       "tamano": [
+        0.5,
+        1.3
+       ],
+       "posicion": [
+        0,
+        5.7,
+        0.1
+       ],
+       "rotacion": [
+        90,
+        0,
+        0
+       ],
+       "color": "#B8BCC2"
+      },
+      {
+       "forma": "cilindro",
+       "tamano": [
+        0.07,
+        0.5
+       ],
+       "posicion": [
+        0,
+        5.7,
+        0.95
+       ],
+       "rotacion": [
+        90,
+        0,
+        0
+       ],
+       "color": "#8A8F96"
+      },
+      {
+       "forma": "cilindro",
+       "tamano": [
+        0.48,
+        0.15
+       ],
+       "posicion": [
+        0,
+        5.7,
+        -0.6
+       ],
+       "rotacion": [
+        90,
+        0,
+        0
+       ],
+       "color": "#B3261E"
+      }
+     ]
+    },
+    {
+     "id": "cables",
+     "nombre": "Cables",
+     "instruccion": "El adulto une los cables: llevan la corriente de las pilas al motor.",
+     "partes": [
+      {
+       "forma": "cilindro",
+       "tamano": [
+        0.05,
+        4.9
+       ],
+       "posicion": [
+        0.2,
+        3,
+        -0.45
+       ],
+       "rotacion": [
+        0,
+        0,
+        0
+       ],
+       "color": "#D7262E"
+      },
+      {
+       "forma": "cilindro",
+       "tamano": [
+        0.05,
+        4.9
+       ],
+       "posicion": [
+        -0.2,
+        3,
+        -0.45
+       ],
+       "rotacion": [
+        0,
+        0,
+        0
+       ],
+       "color": "#2A2A2A"
+      },
+      {
+       "forma": "cilindro",
+       "tamano": [
+        0.05,
+        1.2
+       ],
+       "posicion": [
+        0.2,
+        0.6,
+        -1
+       ],
+       "rotacion": [
+        90,
+        0,
+        0
+       ],
+       "color": "#D7262E"
+      },
+      {
+       "forma": "cilindro",
+       "tamano": [
+        0.05,
+        1.2
+       ],
+       "posicion": [
+        -0.2,
+        0.6,
+        -1
+       ],
+       "rotacion": [
+        90,
+        0,
+        0
+       ],
+       "color": "#2A2A2A"
+      }
+     ]
+    },
+    {
+     "id": "helice",
+     "nombre": "Hélice",
+     "instruccion": "Coloca la hélice en el eje del motor. ¡Lista para mover el aire!",
+     "partes": [
+      {
+       "forma": "cilindro",
+       "tamano": [
+        0.42,
+        0.4
+       ],
+       "posicion": [
+        0,
+        5.7,
+        1.25
+       ],
+       "rotacion": [
+        90,
+        0,
+        0
+       ],
+       "color": "#E8481C"
+      },
+      {
+       "forma": "caja",
+       "tamano": [
+        1,
+        1.8,
+        0.09
+       ],
+       "posicion": [
+        0,
+        7,
+        1.25
+       ],
+       "rotacion": [
+        0,
+        25,
+        0
+       ],
+       "color": "#E8481C"
+      },
+      {
+       "forma": "caja",
+       "tamano": [
+        1,
+        1.8,
+        0.09
+       ],
+       "posicion": [
+        0,
+        4.4,
+        1.25
+       ],
+       "rotacion": [
+        0,
+        -25,
+        180
+       ],
+       "color": "#E8481C"
+      },
+      {
+       "forma": "caja",
+       "tamano": [
+        1,
+        1.8,
+        0.09
+       ],
+       "posicion": [
+        -1.3,
+        5.7,
+        1.25
+       ],
+       "rotacion": [
+        -25,
+        0,
+        90
+       ],
+       "color": "#E8481C"
+      },
+      {
+       "forma": "caja",
+       "tamano": [
+        1,
+        1.8,
+        0.09
+       ],
+       "posicion": [
+        1.3,
+        5.7,
+        1.25
+       ],
+       "rotacion": [
+        25,
+        0,
+        270
+       ],
+       "color": "#E8481C"
+      }
+     ]
+    },
+    {
+     "id": "pilas",
+     "nombre": "Pilas",
+     "instruccion": "Al final, con tu docente, coloca las pilas según + y −.",
+     "partes": [
+      {
+       "forma": "cilindro",
+       "tamano": [
+        0.33,
+        2
+       ],
+       "posicion": [
+        -1.05,
+        0.82,
+        -1.7
+       ],
+       "rotacion": [
+        0,
+        0,
+        90
+       ],
+       "color": "#3DAA45"
+      },
+      {
+       "forma": "cilindro",
+       "tamano": [
+        0.33,
+        2
+       ],
+       "posicion": [
+        1.05,
+        0.82,
+        -1.7
+       ],
+       "rotacion": [
+        0,
+        0,
+        90
+       ],
+       "color": "#3DAA45"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "codigo": "robot-line",
+  "titulo": "Robot Line",
+  "descripcion": "Arma un vehículo que detecta el contraste de una pista con sensores de luz y sigue la línea negra por sí mismo.",
+  "categoria": "Electrónica",
+  "nivel": "Quinto",
+  "imagen": "/kits/robot-line/portada.webp",
+  "objetivos": "Explicar la función de los sensores, el circuito y los motores; distinguir conductores y aislantes; formular hipótesis y controlar variables; medir, interpretar datos y argumentar mejoras.",
+  "guiaDocente": "Referentes curriculares (MEN): Ciencias Naturales, DBA 1 y 2 de quinto (circuito básico; conductores y aislantes) y EBC de 4.º a 5.º. Matemáticas, DBA 10 y 11 de quinto (organizar y comparar datos; media y mediana) y EBC de 4.º a 5.º.\n\nRuta sugerida: exploración y cuento; videos y componentes; circuito y experimentos; diseño de pista y pruebas; análisis de datos; socialización y valoración. Trabajen en equipos con roles rotativos: investigador, responsable de pista, registrador y portavoz.\n\nQué observar: explica circuito y sensores; distingue conductores y aislantes; relaciona energía y movimiento; formula hipótesis y controla variables; mide y registra datos con unidades; grafica e interpreta resultados; diseña mejoras y actúa con seguridad.\n\nValoración: L (logrado), EP (en proceso), CA (con acompañamiento). Valora la explicación y la calidad de las pruebas incluso si el robot no logra la meta.\n\nLas páginas citadas son las del libro del proyecto.\n\nSeguridad: el docente demuestra y controla el cautín, el estaño y las herramientas calientes, con ventilación y sin pilas instaladas. Revisa polaridad, conexiones y sujeción antes de encender. Apaga y retira las pilas antes de los ajustes físicos. Evita cortocircuitos y detén la prueba si hay calor anormal, olor o daño.",
+  "etapas": [
+   {
+    "tipo": "contextualizacion",
+    "titulo": "La misión del camino perdido",
+    "contenido": "Una entrega urgente\n\nEn la feria de ciencia de la escuela, Valentina y Samuel recibieron una misión: llevar una tarjeta de mensajes hasta la estación de reciclaje sin tocar el vehículo durante el recorrido. Dibujaron una ruta negra sobre una cartulina blanca y bautizaron al robot Explorador. En la primera salida, avanzó por la recta, pero se desvió al llegar a una curva. Samuel pensó que necesitaba pilas nuevas; Valentina sospechó que el sensor no distinguía bien el camino.\n\nEl secreto de la luz\n\nSu docente les mostró que las superficies claras suelen devolver más luz que las oscuras. Los pequeños ojos del robot, llamados fotorresistencias, cambian su resistencia eléctrica según la luz recibida. Un circuito compara señales y controla los motores. El equipo decidió investigar si el contraste y el ancho de la pista afectaban el recorrido. Prepararon dos pistas iguales, excepto por el ancho de la línea, y anotaron cada resultado.\n\nEl descubrimiento\n\nAl comparar los intentos, descubrieron que una sola carrera no era suficiente. Una pista funcionaba mejor, pero todavía había errores. Dibujaron curvas suaves, explicaron sus datos y compartieron su propuesta con otros equipos. La misión terminó con un mensaje: un inventor no necesita acertar siempre; necesita observar, preguntar y aprender de sus pruebas.\n\n¿Qué hipótesis propuso cada personaje? ¿Por qué repitieron las pruebas?",
+    "imagen": "/kits/robot-line/portada.webp"
+   },
+   {
+    "tipo": "saberes-previos",
+    "titulo": "Antes de encender",
+    "contenido": "Pregunta orientadora: ¿cómo podemos lograr que Robot Line siga una línea negra con precisión, incluso cuando la pista cambia de dirección?\n\nEscribe tus ideas iniciales; podrás revisarlas después del laboratorio (pág. 4). 1. ¿Cómo puede un robot detectar una línea sin tener ojos humanos? 2. ¿Qué ocurre si se desconecta una pila de un circuito? 3. ¿Qué diferencia esperas entre una superficie blanca y una negra al iluminarlas? 4. Dibuja una posible pista y señala dónde sería más difícil seguirla."
+   },
+   {
+    "tipo": "video",
+    "titulo": "Electricidad en acción",
+    "contenido": "Antes de ver: nombra dos aparatos que funcionen con pilas. Predice qué materiales podrían dejar pasar la corriente.\n\nMientras observas: identifica la fuente, los cables, el receptor, un material conductor y otro aislante.\n\nDespués de ver: ¿por qué los cables de un robot tienen metal por dentro y plástico por fuera? (pág. 5)\n\nVideo de Smile and Learn - Español.",
+    "video": "https://www.youtube.com/watch?v=a4mY3YMNLz8"
+   },
+   {
+    "tipo": "video",
+    "titulo": "La luz nos guía",
+    "contenido": "Antes de ver: piensa en una linterna que ilumina una pared blanca y una cartulina negra. ¿Cuál devolverá más luz?\n\nMientras observas: identifica una fuente de luz y explica qué significa reflexión. Distínguela de la refracción.\n\nDespués de ver: dibuja una fuente luminosa, una superficie clara y una oscura, con flechas para la luz incidente y la reflejada (pág. 6).\n\nVideo de Smile and Learn - Español.",
+    "video": "https://www.youtube.com/watch?v=0nSxod9Yg3Y"
+   },
+   {
+    "tipo": "saberes",
+    "titulo": "Los ojos de Robot Line",
+    "contenido": "La luz reflejada por la pista proporciona información al circuito (pág. 7).\n\nSensor de luz (LDR): la fotorresistencia disminuye su resistencia cuando recibe más luz y la aumenta cuando recibe menos. El color, la iluminación y la distancia pueden cambiar la lectura.\n\nComparación y respuesta: el LM393 compara las señales con referencias ajustables. Los transistores ayudan a controlar los motores; al cambiar el movimiento relativo de las ruedas, el robot puede corregir su dirección.\n\n¿Por qué una pista con poco contraste podría dificultar el seguimiento?",
+    "imagen": "/kits/robot-line/fotorresistencia.webp"
+   },
+   {
+    "tipo": "componentes",
+    "titulo": "Conozco mi kit",
+    "contenido": "Identifica las piezas con el circuito apagado.\n\nMovimiento: motorreductores, portapilas, pilas, placa impresa, poleas, neumáticos y tornillería (pág. 8).\n\nElectrónica: LED, fotorresistencias, comparador LM393, portaintegrado y transistores (pág. 9).\n\nControl: capacitores, pulsador, reostatos y resistencias (pág. 10).\n\n¿Qué piezas intervienen en la detección de luz y cuáles en el movimiento? Cada pieza tiene una misión: une cada componente con su función (pág. 21).",
+    "imagen": "/kits/robot-line/placa.webp"
+   },
+   {
+    "tipo": "saberes",
+    "titulo": "Del circuito al movimiento",
+    "contenido": "Un circuito cerrado permite la circulación de corriente. Un circuito abierto interrumpe el camino. Dibuja el circuito con el interruptor cerrado y señala la fuente, el conductor y el receptor (pág. 11).\n\nLa energía cambia de forma: las pilas almacenan energía química y suministran energía eléctrica; los motores producen movimiento, los LED producen luz y también se libera calor (pág. 20).\n\nDe la señal a la respuesta: las pilas entregan energía, los LED iluminan la pista, las fotorresistencias reciben la luz reflejada, el comparador la compara con una referencia, los motores modifican el giro y el robot cambia su trayectoria (pág. 23).\n\nPienso como Robot Line: si la línea está a la izquierda, corrige a la izquierda; si está a la derecha, a la derecha; si está centrada, avanza (pág. 22)."
+   },
+   {
+    "tipo": "construccion",
+    "titulo": "Construyo Robot Line",
+    "contenido": "Identifica los componentes, organiza las piezas y propone las conexiones. Practica antes en el armado 3D.\n\nLa soldadura une los terminales de forma mecánica y eléctrica: la demuestra y la controla tu docente, sin pilas instaladas.\n\nAntes de encender, revisen juntos la polaridad, las conexiones, la sujeción y la pista. No toques terminales ni piezas móviles durante el funcionamiento.",
+    "imagen": "/kits/robot-line/motorreductor.webp"
+   },
+   {
+    "tipo": "experimentacion",
+    "titulo": "Laboratorio de conductividad",
+    "contenido": "¿Qué materiales permiten cerrar un circuito de prueba? El docente prepara un comprobador de baja tensión. Con el circuito apagado, coloca una muestra; el docente habilita la corriente brevemente y el equipo observa. Nunca se unen directamente los polos de las pilas.\n\nPredice y clasifica: clip metálico, papel aluminio, palito de madera seco, plástico y goma de borrar (pág. 12)."
+   },
+   {
+    "tipo": "experimentacion",
+    "titulo": "Laboratorio de luz y contraste",
+    "contenido": "Usa cartulinas blanca, gris y negra mates, una linterna y un luxómetro. Mantén iguales la distancia, el ángulo y la iluminación. Registra tres intentos por superficie; si no hay luxómetro, usa la escala baja, media o alta (pág. 13).\n\n¿Cuál reflejó más luz? ¿Coincidió con tu predicción? ¿Qué condición mantuviste constante y por qué?\n\nEl agarre de las ruedas: suelta una rueda en una rampa y mide cuánto rueda sobre cartulina lisa y sobre tela (pág. 24)."
+   },
+   {
+    "tipo": "experimentacion",
+    "titulo": "Reto de precisión en pista",
+    "contenido": "¿Cómo influye el ancho de la línea negra en el recorrido?\n\nPrepara dos rutas de 100 cm con igual forma, fondo blanco y curvas suaves: una con línea de 2 cm (A) y otra de 4 cm (B). Conserva el mismo robot, pilas, iluminación, salida y calibración. Alterna A y B tres veces y mide la distancia recorrida hasta la meta o hasta el primer abandono de la línea (pág. 14).\n\n¿Qué prueba es más justa? Compara los tres equipos y explica por qué solo se cambia una variable (pág. 28)."
+   },
+   {
+    "tipo": "matematicas",
+    "titulo": "De los datos a las decisiones",
+    "contenido": "Representa los seis resultados con barras de dos colores. Calcula la media y la mediana de cada pista (pág. 15). Ejemplo con 20, 40 y 90 cm: la media es (20 + 40 + 90) ÷ 3 = 50 cm y la mediana es 40 cm.\n\nLa carrera de Robot Line: resuelve los problemas de los tres equipos (pág. 16).\n\n¿Qué tan precisa es la pista? Escribe la fracción de éxito y el porcentaje de cada una (pág. 25).\n\nUna vuelta de la rueda: si recorre 18 cm por vuelta, ¿cuánto avanza en 7 vueltas? ¿Cuántas necesita para 180 cm? (pág. 26)"
+   },
+   {
+    "tipo": "diseno",
+    "titulo": "Diseña una pista inteligente",
+    "contenido": "Cada cuadrado representa 10 cm. Dibuja una ruta continua de salida a meta, con dos curvas suaves y al menos dos rectas. Evita cruces (pág. 17).\n\nEl plano del recorrido: une la salida con la meta sin cruzar el obstáculo y marca dos estaciones de observación (pág. 27).\n\nRobot Line al servicio de todos: elige una necesidad de la escuela y diseña una solución. Recuerda: el robot solo sigue líneas (pág. 29)."
+   },
+   {
+    "tipo": "juego",
+    "titulo": "Detectives del circuito",
+    "contenido": "Une cada situación con una causa posible (pág. 18): no enciende ningún LED ni motor; se desvía en una línea gris sobre fondo blanco; un motor gira pero la rueda se atasca; se desvía aun con una pista de alto contraste. ¿Qué revisarías primero con el docente?\n\nCódigo secreto: encuentra los 12 conceptos, elige tres y explica su relación con el robot (pág. 19)."
+   },
+   {
+    "tipo": "evidencias",
+    "titulo": "Mi informe de inventor",
+    "contenido": "Presenta tu explicación al equipo con datos reales de tus pruebas (pág. 30).\n\n1. Dibuja Robot Line y etiqueta la fuente de energía, los sensores, el comparador, los motores y las ruedas. 2. Explica cómo la luz puede producir un cambio de dirección. 3. Escribe una conclusión con al menos dos datos. 4. ¿Qué mejora propones? ¿Cómo comprobarías si funciona?"
+   },
+   {
+    "tipo": "autoevaluacion",
+    "titulo": "¿Qué aprendí?",
+    "contenido": "Marca una opción por fila: lo logré, en proceso o con apoyo (pág. 31).\n\nExplicar la función de los sensores y motores. Reconocer un circuito y distinguir conductores. Formular hipótesis y controlar una variable. Medir y registrar con unidades. Interpretar gráficos, media y mediana. Diseñar mejoras y actuar con seguridad.\n\nMi mayor descubrimiento fue… En el siguiente proyecto quiero mejorar…"
+   }
+  ],
+  "materiales": [
+   {
+    "nombre": "Placa impresa",
+    "cantidad": 1,
+    "funcion": "Sostiene y conecta los componentes mediante pistas conductoras",
+    "imagen": "/kits/robot-line/placa.webp"
+   },
+   {
+    "nombre": "Motorreductores",
+    "cantidad": 2,
+    "funcion": "Transforman energía eléctrica en giro",
+    "imagen": "/kits/robot-line/motorreductor.webp"
+   },
+   {
+    "nombre": "Poleas con neumático",
+    "cantidad": 2,
+    "funcion": "Forman las ruedas motrices",
+    "imagen": "/kits/robot-line/ruedas.webp"
+   },
+   {
+    "nombre": "Portapilas AA",
+    "cantidad": 1,
+    "funcion": "Sujeta las pilas y conecta la alimentación",
+    "imagen": "/kits/robot-line/portapilas.webp"
+   },
+   {
+    "nombre": "Pilas alcalinas AA",
+    "cantidad": 2,
+    "funcion": "Suministran energía eléctrica",
+    "imagen": "/kits/robot-line/pilas.webp",
+    "seguridad": "Nunca unas directamente sus polos."
+   },
+   {
+    "nombre": "LED blancos",
+    "cantidad": 2,
+    "funcion": "Iluminan la superficie para la detección",
+    "imagen": "/kits/robot-line/led-blanco.webp"
+   },
+   {
+    "nombre": "LED rojos",
+    "cantidad": 2,
+    "funcion": "Indican estados del circuito",
+    "imagen": "/kits/robot-line/led-rojo.webp"
+   },
+   {
+    "nombre": "Fotorresistencias",
+    "cantidad": 2,
+    "funcion": "Detectan variaciones de luz reflejada",
+    "imagen": "/kits/robot-line/fotorresistencia.webp"
+   },
+   {
+    "nombre": "Comparador LM393",
+    "cantidad": 1,
+    "funcion": "Compara señales con referencias",
+    "imagen": "/kits/robot-line/comparador.webp"
+   },
+   {
+    "nombre": "Portaintegrado",
+    "cantidad": 1,
+    "funcion": "Sujeta el comparador",
+    "imagen": "/kits/robot-line/portaintegrado.webp"
+   },
+   {
+    "nombre": "Transistores S8550",
+    "cantidad": 2,
+    "funcion": "Controlan el paso de corriente",
+    "imagen": "/kits/robot-line/transistor.webp"
+   },
+   {
+    "nombre": "Capacitores 100 µF",
+    "cantidad": 2,
+    "funcion": "Almacenan carga y estabilizan señales",
+    "imagen": "/kits/robot-line/capacitores.webp"
+   },
+   {
+    "nombre": "Pulsador",
+    "cantidad": 1,
+    "funcion": "Acciona el circuito",
+    "imagen": "/kits/robot-line/pulsador.webp"
+   },
+   {
+    "nombre": "Reostatos",
+    "cantidad": 2,
+    "funcion": "Ajustan la sensibilidad del seguimiento",
+    "imagen": "/kits/robot-line/reostato.webp"
+   },
+   {
+    "nombre": "Resistencias",
+    "cantidad": 10,
+    "funcion": "Limitan la corriente",
+    "imagen": "/kits/robot-line/resistencias.webp",
+    "seguridad": "El docente suelda los componentes, siempre sin pilas."
+   },
+   {
+    "nombre": "Juego de tornillería",
+    "cantidad": 1,
+    "funcion": "Fija las piezas y forma el apoyo delantero",
+    "imagen": "/kits/robot-line/tornilleria.webp"
+   }
+  ],
+  "armado": {
+   "pasos": [
+    {
+     "id": "placa",
+     "nombre": "Placa impresa",
+     "instruccion": "Empieza por la placa verde: conecta todos los componentes.",
+     "partes": [
+      {
+       "forma": "caja",
+       "tamano": [
+        5,
+        0.14,
+        3.2
+       ],
+       "posicion": [
+        -0.5,
+        2,
+        0
+       ],
+       "rotacion": [
+        0,
+        0,
+        0
+       ],
+       "color": "#17694A"
+      },
+      {
+       "forma": "cilindro",
+       "tamano": [
+        1.6,
+        0.14
+       ],
+       "posicion": [
+        2,
+        2,
+        0
+       ],
+       "rotacion": [
+        0,
+        0,
+        0
+       ],
+       "color": "#17694A"
+      }
+     ]
+    },
+    {
+     "id": "resistencias",
+     "nombre": "Resistencias y capacitores",
+     "instruccion": "Ubica las resistencias y los dos capacitores. Tu docente los suelda sin pilas.",
+     "partes": [
+      {
+       "forma": "cilindro",
+       "tamano": [
+        0.07,
+        0.45
+       ],
+       "posicion": [
+        0.9,
+        2.13,
+        -0.75
+       ],
+       "rotacion": [
+        0,
+        0,
+        90
+       ],
+       "color": "#3A9BDC"
+      },
+      {
+       "forma": "cilindro",
+       "tamano": [
+        0.07,
+        0.45
+       ],
+       "posicion": [
+        0.9,
+        2.13,
+        -0.25
+       ],
+       "rotacion": [
+        0,
+        0,
+        90
+       ],
+       "color": "#3A9BDC"
+      },
+      {
+       "forma": "cilindro",
+       "tamano": [
+        0.07,
+        0.45
+       ],
+       "posicion": [
+        0.9,
+        2.13,
+        0.25
+       ],
+       "rotacion": [
+        0,
+        0,
+        90
+       ],
+       "color": "#3A9BDC"
+      },
+      {
+       "forma": "cilindro",
+       "tamano": [
+        0.07,
+        0.45
+       ],
+       "posicion": [
+        1.5,
+        2.13,
+        -0.75
+       ],
+       "rotacion": [
+        0,
+        0,
+        90
+       ],
+       "color": "#3A9BDC"
+      },
+      {
+       "forma": "cilindro",
+       "tamano": [
+        0.07,
+        0.45
+       ],
+       "posicion": [
+        1.5,
+        2.13,
+        -0.25
+       ],
+       "rotacion": [
+        0,
+        0,
+        90
+       ],
+       "color": "#3A9BDC"
+      },
+      {
+       "forma": "cilindro",
+       "tamano": [
+        0.07,
+        0.45
+       ],
+       "posicion": [
+        1.5,
+        2.13,
+        0.25
+       ],
+       "rotacion": [
+        0,
+        0,
+        90
+       ],
+       "color": "#3A9BDC"
+      },
+      {
+       "forma": "cilindro",
+       "tamano": [
+        0.07,
+        0.45
+       ],
+       "posicion": [
+        2.1,
+        2.13,
+        -0.75
+       ],
+       "rotacion": [
+        0,
+        0,
+        90
+       ],
+       "color": "#3A9BDC"
+      },
+      {
+       "forma": "cilindro",
+       "tamano": [
+        0.07,
+        0.45
+       ],
+       "posicion": [
+        2.1,
+        2.13,
+        -0.25
+       ],
+       "rotacion": [
+        0,
+        0,
+        90
+       ],
+       "color": "#3A9BDC"
+      },
+      {
+       "forma": "cilindro",
+       "tamano": [
+        0.07,
+        0.45
+       ],
+       "posicion": [
+        2.1,
+        2.13,
+        0.25
+       ],
+       "rotacion": [
+        0,
+        0,
+        90
+       ],
+       "color": "#3A9BDC"
+      },
+      {
+       "forma": "cilindro",
+       "tamano": [
+        0.07,
+        0.45
+       ],
+       "posicion": [
+        2.7,
+        2.13,
+        -0.5
+       ],
+       "rotacion": [
+        0,
+        0,
+        90
+       ],
+       "color": "#3A9BDC"
+      },
+      {
+       "forma": "cilindro",
+       "tamano": [
+        0.16,
+        0.5
+       ],
+       "posicion": [
+        2.4,
+        2.32,
+        1
+       ],
+       "rotacion": [
+        0,
+        0,
+        0
+       ],
+       "color": "#2A2A2A"
+      },
+      {
+       "forma": "cilindro",
+       "tamano": [
+        0.16,
+        0.5
+       ],
+       "posicion": [
+        2.4,
+        2.32,
+        -1
+       ],
+       "rotacion": [
+        0,
+        0,
+        0
+       ],
+       "color": "#2A2A2A"
+      }
+     ]
+    },
+    {
+     "id": "comparador",
+     "nombre": "Comparador LM393",
+     "instruccion": "Pon el portaintegrado y, encima, el comparador: compara las señales de luz.",
+     "partes": [
+      {
+       "forma": "caja",
+       "tamano": [
+        0.6,
+        0.14,
+        0.45
+       ],
+       "posicion": [
+        -2.6,
+        2.14,
+        0
+       ],
+       "rotacion": [
+        0,
+        0,
+        0
+       ],
+       "color": "#555555"
+      },
+      {
+       "forma": "caja",
+       "tamano": [
+        0.52,
+        0.16,
+        0.36
+       ],
+       "posicion": [
+        -2.6,
+        2.29,
+        0
+       ],
+       "rotacion": [
+        0,
+        0,
+        0
+       ],
+       "color": "#2A2A2A"
+      }
+     ]
+    },
+    {
+     "id": "transistores",
+     "nombre": "Transistores",
+     "instruccion": "Los dos transistores controlan la corriente de los motores.",
+     "partes": [
+      {
+       "forma": "cilindro",
+       "tamano": [
+        0.15,
+        0.35
+       ],
+       "posicion": [
+        1,
+        2.3,
+        1.1
+       ],
+       "rotacion": [
+        0,
+        0,
+        0
+       ],
+       "color": "#2A2A2A"
+      },
+      {
+       "forma": "cilindro",
+       "tamano": [
+        0.15,
+        0.35
+       ],
+       "posicion": [
+        1,
+        2.3,
+        -1.1
+       ],
+       "rotacion": [
+        0,
+        0,
+        0
+       ],
+       "color": "#2A2A2A"
+      }
+     ]
+    },
+    {
+     "id": "control",
+     "nombre": "Pulsador y reostatos",
+     "instruccion": "Atrás van el pulsador y los dos reostatos para ajustar la sensibilidad.",
+     "partes": [
+      {
+       "forma": "caja",
+       "tamano": [
+        0.45,
+        0.3,
+        0.45
+       ],
+       "posicion": [
+        -2.6,
+        2.22,
+        0.75
+       ],
+       "rotacion": [
+        0,
+        0,
+        0
+       ],
+       "color": "#C9CCD1"
+      },
+      {
+       "forma": "caja",
+       "tamano": [
+        0.18,
+        0.25,
+        0.18
+       ],
+       "posicion": [
+        -2.6,
+        2.48,
+        0.75
+       ],
+       "rotacion": [
+        0,
+        0,
+        0
+       ],
+       "color": "#F5F5F5"
+      },
+      {
+       "forma": "caja",
+       "tamano": [
+        0.4,
+        0.2,
+        0.4
+       ],
+       "posicion": [
+        -2.1,
+        2.17,
+        -1.3
+       ],
+       "rotacion": [
+        0,
+        0,
+        0
+       ],
+       "color": "#1E6FD9"
+      },
+      {
+       "forma": "cilindro",
+       "tamano": [
+        0.17,
+        0.12
+       ],
+       "posicion": [
+        -2.1,
+        2.32,
+        -1.3
+       ],
+       "rotacion": [
+        0,
+        0,
+        0
+       ],
+       "color": "#F5F5F5"
+      },
+      {
+       "forma": "caja",
+       "tamano": [
+        0.4,
+        0.2,
+        0.4
+       ],
+       "posicion": [
+        -2.1,
+        2.17,
+        1.35
+       ],
+       "rotacion": [
+        0,
+        0,
+        0
+       ],
+       "color": "#1E6FD9"
+      },
+      {
+       "forma": "cilindro",
+       "tamano": [
+        0.17,
+        0.12
+       ],
+       "posicion": [
+        -2.1,
+        2.32,
+        1.35
+       ],
+       "rotacion": [
+        0,
+        0,
+        0
+       ],
+       "color": "#F5F5F5"
+      }
+     ]
+    },
+    {
+     "id": "led-rojos",
+     "nombre": "LED rojos",
+     "instruccion": "Los LED rojos van adelante, uno a cada lado.",
+     "partes": [
+      {
+       "forma": "cilindro",
+       "tamano": [
+        0.16,
+        0.4
+       ],
+       "posicion": [
+        2.9,
+        2.32,
+        -1.1
+       ],
+       "rotacion": [
+        0,
+        0,
+        0
+       ],
+       "color": "#E02020"
+      },
+      {
+       "forma": "esfera",
+       "tamano": [
+        0.16
+       ],
+       "posicion": [
+        2.9,
+        2.52,
+        -1.1
+       ],
+       "rotacion": [
+        0,
+        0,
+        0
+       ],
+       "color": "#E02020"
+      },
+      {
+       "forma": "cilindro",
+       "tamano": [
+        0.16,
+        0.4
+       ],
+       "posicion": [
+        2.9,
+        2.32,
+        1.1
+       ],
+       "rotacion": [
+        0,
+        0,
+        0
+       ],
+       "color": "#E02020"
+      },
+      {
+       "forma": "esfera",
+       "tamano": [
+        0.16
+       ],
+       "posicion": [
+        2.9,
+        2.52,
+        1.1
+       ],
+       "rotacion": [
+        0,
+        0,
+        0
+       ],
+       "color": "#E02020"
+      }
+     ]
+    },
+    {
+     "id": "sensores",
+     "nombre": "LED blancos y fotorresistencias",
+     "instruccion": "Van debajo, mirando la pista: los LED iluminan y los sensores reciben la luz.",
+     "partes": [
+      {
+       "forma": "cilindro",
+       "tamano": [
+        0.03,
+        0.9
+       ],
+       "posicion": [
+        3.1,
+        1.5,
+        -0.45
+       ],
+       "rotacion": [
+        0,
+        0,
+        0
+       ],
+       "color": "#B8BCC2"
+      },
+      {
+       "forma": "esfera",
+       "tamano": [
+        0.17
+       ],
+       "posicion": [
+        3.1,
+        1,
+        -0.45
+       ],
+       "rotacion": [
+        0,
+        0,
+        0
+       ],
+       "color": "#EAF4FF"
+      },
+      {
+       "forma": "cilindro",
+       "tamano": [
+        0.03,
+        0.9
+       ],
+       "posicion": [
+        2.7,
+        1.5,
+        -0.675
+       ],
+       "rotacion": [
+        0,
+        0,
+        0
+       ],
+       "color": "#B8BCC2"
+      },
+      {
+       "forma": "cilindro",
+       "tamano": [
+        0.2,
+        0.1
+       ],
+       "posicion": [
+        2.7,
+        1.02,
+        -0.675
+       ],
+       "rotacion": [
+        0,
+        0,
+        0
+       ],
+       "color": "#C9683A"
+      },
+      {
+       "forma": "cilindro",
+       "tamano": [
+        0.03,
+        0.9
+       ],
+       "posicion": [
+        3.1,
+        1.5,
+        0.45
+       ],
+       "rotacion": [
+        0,
+        0,
+        0
+       ],
+       "color": "#B8BCC2"
+      },
+      {
+       "forma": "esfera",
+       "tamano": [
+        0.17
+       ],
+       "posicion": [
+        3.1,
+        1,
+        0.45
+       ],
+       "rotacion": [
+        0,
+        0,
+        0
+       ],
+       "color": "#EAF4FF"
+      },
+      {
+       "forma": "cilindro",
+       "tamano": [
+        0.03,
+        0.9
+       ],
+       "posicion": [
+        2.7,
+        1.5,
+        0.675
+       ],
+       "rotacion": [
+        0,
+        0,
+        0
+       ],
+       "color": "#B8BCC2"
+      },
+      {
+       "forma": "cilindro",
+       "tamano": [
+        0.2,
+        0.1
+       ],
+       "posicion": [
+        2.7,
+        1.02,
+        0.675
+       ],
+       "rotacion": [
+        0,
+        0,
+        0
+       ],
+       "color": "#C9683A"
+      }
+     ]
+    },
+    {
+     "id": "motorreductores",
+     "nombre": "Motorreductores",
+     "instruccion": "Fija los dos motorreductores debajo de la placa.",
+     "partes": [
+      {
+       "forma": "caja",
+       "tamano": [
+        2.6,
+        0.85,
+        0.7
+       ],
+       "posicion": [
+        -1.2,
+        1.45,
+        -1.05
+       ],
+       "rotacion": [
+        0,
+        0,
+        0
+       ],
+       "color": "#F5D33B"
+      },
+      {
+       "forma": "cilindro",
+       "tamano": [
+        0.36,
+        0.9
+       ],
+       "posicion": [
+        0.5,
+        1.45,
+        -1.05
+       ],
+       "rotacion": [
+        0,
+        0,
+        90
+       ],
+       "color": "#D9DDE2"
+      },
+      {
+       "forma": "caja",
+       "tamano": [
+        2.6,
+        0.85,
+        0.7
+       ],
+       "posicion": [
+        -1.2,
+        1.45,
+        1.05
+       ],
+       "rotacion": [
+        0,
+        0,
+        0
+       ],
+       "color": "#F5D33B"
+      },
+      {
+       "forma": "cilindro",
+       "tamano": [
+        0.36,
+        0.9
+       ],
+       "posicion": [
+        0.5,
+        1.45,
+        1.05
+       ],
+       "rotacion": [
+        0,
+        0,
+        90
+       ],
+       "color": "#D9DDE2"
+      }
+     ]
+    },
+    {
+     "id": "rueda-izq",
+     "nombre": "Rueda izquierda",
+     "instruccion": "Une la polea amarilla con su neumático y ponla en el eje.",
+     "partes": [
+      {
+       "forma": "cilindro",
+       "tamano": [
+        1.15,
+        0.25
+       ],
+       "posicion": [
+        -1.8,
+        1.35,
+        1.95
+       ],
+       "rotacion": [
+        90,
+        0,
+        0
+       ],
+       "color": "#FFD21A"
+      },
+      {
+       "forma": "toro",
+       "tamano": [
+        1.22,
+        0.13
+       ],
+       "posicion": [
+        -1.8,
+        1.35,
+        1.95
+       ],
+       "rotacion": [
+        0,
+        0,
+        0
+       ],
+       "color": "#2A2A2A"
+      },
+      {
+       "forma": "cilindro",
+       "tamano": [
+        0.2,
+        0.35
+       ],
+       "posicion": [
+        -1.8,
+        1.35,
+        1.95
+       ],
+       "rotacion": [
+        90,
+        0,
+        0
+       ],
+       "color": "#F5F5F5"
+      }
+     ]
+    },
+    {
+     "id": "rueda-der",
+     "nombre": "Rueda derecha",
+     "instruccion": "Coloca la otra rueda en el lado opuesto.",
+     "partes": [
+      {
+       "forma": "cilindro",
+       "tamano": [
+        1.15,
+        0.25
+       ],
+       "posicion": [
+        -1.8,
+        1.35,
+        -1.95
+       ],
+       "rotacion": [
+        90,
+        0,
+        0
+       ],
+       "color": "#FFD21A"
+      },
+      {
+       "forma": "toro",
+       "tamano": [
+        1.22,
+        0.13
+       ],
+       "posicion": [
+        -1.8,
+        1.35,
+        -1.95
+       ],
+       "rotacion": [
+        0,
+        0,
+        0
+       ],
+       "color": "#2A2A2A"
+      },
+      {
+       "forma": "cilindro",
+       "tamano": [
+        0.2,
+        0.35
+       ],
+       "posicion": [
+        -1.8,
+        1.35,
+        -1.95
+       ],
+       "rotacion": [
+        90,
+        0,
+        0
+       ],
+       "color": "#F5F5F5"
+      }
+     ]
+    },
+    {
+     "id": "apoyo",
+     "nombre": "Apoyo delantero",
+     "instruccion": "El tornillo con la tuerca de bellota forma el apoyo delantero.",
+     "partes": [
+      {
+       "forma": "cilindro",
+       "tamano": [
+        0.14,
+        1.8
+       ],
+       "posicion": [
+        2.1,
+        1.25,
+        0
+       ],
+       "rotacion": [
+        0,
+        0,
+        0
+       ],
+       "color": "#B8BCC2"
+      },
+      {
+       "forma": "cilindro",
+       "tamano": [
+        0.28,
+        0.25
+       ],
+       "posicion": [
+        2.1,
+        2.15,
+        0
+       ],
+       "rotacion": [
+        0,
+        0,
+        0
+       ],
+       "color": "#B8BCC2"
+      },
+      {
+       "forma": "esfera",
+       "tamano": [
+        0.27
+       ],
+       "posicion": [
+        2.1,
+        0.27,
+        0
+       ],
+       "rotacion": [
+        0,
+        0,
+        0
+       ],
+       "color": "#D5D9DD"
+      }
+     ]
+    },
+    {
+     "id": "portapilas",
+     "nombre": "Portapilas AA",
+     "instruccion": "Fija el portapilas sobre la placa, todavía sin pilas.",
+     "partes": [
+      {
+       "forma": "caja",
+       "tamano": [
+        1.7,
+        0.5,
+        2.9
+       ],
+       "posicion": [
+        -0.9,
+        2.33,
+        0
+       ],
+       "rotacion": [
+        0,
+        0,
+        0
+       ],
+       "color": "#2A2A2A"
+      }
+     ]
+    },
+    {
+     "id": "pilas",
+     "nombre": "Pilas AA",
+     "instruccion": "Al final, con tu docente, instala las dos pilas según + y −.",
+     "partes": [
+      {
+       "forma": "cilindro",
+       "tamano": [
+        0.36,
+        2.5
+       ],
+       "posicion": [
+        -1.3,
+        2.72,
+        0
+       ],
+       "rotacion": [
+        90,
+        0,
+        0
+       ],
+       "color": "#1E7FD0"
+      },
+      {
+       "forma": "cilindro",
+       "tamano": [
+        0.36,
+        2.5
+       ],
+       "posicion": [
+        -0.5,
+        2.72,
+        0
+       ],
+       "rotacion": [
+        90,
+        0,
+        0
+       ],
+       "color": "#1E7FD0"
       }
      ]
     }

@@ -51,7 +51,8 @@
 - «IA y Mecatrónica» pasa a llamarse «Robótica» en menús, textos e identificadores. Notas y Logros salen de su menú: viven en la plataforma escolar (Académico → Notas y Logros), con las notas de los kits y las insignias. Los enlaces viejos `/panel/notas` y `/panel/logros` redirigen allí.
 - Los datos académicos de las cuentas de demostración pasan de generarse en el navegador a la base. Los boletines, reportes y el panel de control (aún simulados) leen esas notas de la base.
 - Versión Tecnischool CEA: escudo y colores de ceaschool.edu.co (azul marino, azul rey y amarillo), menú lateral azul con «IA y Mecatrónica» (Kits, Horarios, Bloques, Python, Actividades y Logros) y la plataforma escolar como próxima entrega, con sus 24 apartados en categorías, cada uno con ícono y descripción. Escudo de CEA redibujado en vector, también como ícono de la pestaña. En el acceso, el título «CEA» y el águila del colegio en 3D con estilo de ilustración, buzo azul y amarillo y el pulgar arriba; brazos con plumaje en capas, puño dentado en la muñeca y plumas de ala.
-- Kits reales Robot Race, Compactor y Crocodrile Bot, con fotos, videos, piezas y guía docente; los kits de ejemplo pasan a borrador.
+- Kits Pinta Bot (Pre-jardín), Ant Bot y Crocodrile Bot (Transición), FAN (Tercero) y Robot Line (Quinto), con cuento, videos, fotos, piezas, armado 3D y guía docente. Reemplazan a Robot Race, Compactor, el Crocodrile Bot anterior y los kits de ejemplo.
+- La guía docente de un kit ya no se envía a las cuentas de estudiante.
 - Programación por bloques al estilo Scratch: categorías por color, bandera verde, bocadillo, sonidos, esperar, por siempre, detener todo y número al azar.
 - Armado 3D al estilo Tinkercad: plano de trabajo, bandeja de piezas con miniaturas, arrastre, cubo de vistas e inspector.
 - Horario semanal por sesiones (día, hora y lugar), con validación de cruces y autorización.

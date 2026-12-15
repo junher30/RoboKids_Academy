@@ -44,7 +44,7 @@ const ASIGNATURAS: Asignatura[] = [
     plan: [['Semanas 1 a 3', 'My family'], ['Semanas 4 a 6', 'The classroom'], ['Semanas 7 a 9', 'Daily routines'], ['Semana 10', 'Final test and spelling bee']] },
   { id: 'tec', nombre: 'Tecnología e Informática', area: 'Tecnología e Informática', docente: DIRECTOR, ih: 2,
     logros: ['Identifica las piezas de un circuito eléctrico simple.', 'Arma y programa un robot sencillo siguiendo una secuencia.'],
-    plan: [['Semanas 1 y 2', 'Piezas del circuito eléctrico'], ['Semanas 3 a 5', 'Armado del compactador'], ['Semanas 6 y 7', 'Medición de recorridos'], ['Semanas 8 y 9', 'Programación por bloques'], ['Semana 10', 'Feria de ciencia y robótica']] },
+    plan: [['Semanas 1 y 2', 'Piezas del circuito eléctrico'], ['Semanas 3 a 5', 'Armado del ventilador FAN'], ['Semanas 6 y 7', 'Laboratorio de la brisa'], ['Semanas 8 y 9', 'Programación por bloques'], ['Semana 10', 'Feria de ciencia y robótica']] },
   { id: 'art', nombre: 'Educación Artística', area: 'Educación Artística', docente: 'Natalia Ríos', ih: 2,
     logros: ['Usa colores primarios y secundarios en composiciones propias.', 'Representa escenas con títeres y expresión corporal.'],
     plan: [['Semanas 1 a 4', 'Colores primarios y secundarios'], ['Semanas 5 a 8', 'Títeres con material reciclado'], ['Semanas 9 y 10', 'Muestra artística']] },

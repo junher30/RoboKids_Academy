@@ -13,7 +13,8 @@ import { useAccount } from '../../account'
 
 const kinds: Record<string, string> = {
   contextualizacion: 'Cuento', 'saberes-previos': 'Saberes previos', video: 'Video', saberes: 'Saberes', componentes: 'Piezas', arte: 'Arte',
-  juego: 'Juego', construccion: 'Construcción', experimentacion: 'Experimento', evidencias: 'Evidencias', autoevaluacion: 'Autoevaluación',
+  juego: 'Juego', construccion: 'Construcción', experimentacion: 'Experimento', evidencias: 'Evidencias', exploracion: 'Exploración', logica: 'Contar y comparar', matematicas: 'Matemáticas',
+  lenguaje: 'Lenguaje', convivencia: 'Convivencia', diseno: 'Diseño', autoevaluacion: 'Autoevaluación',
 }
 // Solo se admiten enlaces de YouTube; el reproductor no se inserta en la página.
 const youtube = (url: string) => /^https:\/\/(www\.)?youtube\.com\/watch\?v=[\w-]{6,}$/.test(url)

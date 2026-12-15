@@ -39,12 +39,12 @@ const group = await db.grupo.findFirstOrThrow({ where: { nombre: 'Robótica', pr
 const student = await db.usuario.findUniqueOrThrow({ where: { email: 'estudiante@example.test' } })
 const key = { grupoId: group.id, estudianteId: student.id }
 await db.membresiaGrupo.upsert({ where: { grupoId_estudianteId: key }, update: {}, create: key })
-const robot = await db.versionKit.findFirstOrThrow({ where: { numero: 1, kit: { codigo: 'robot-race' } } })
+const robot = await db.versionKit.findFirstOrThrow({ where: { numero: 1, kit: { codigo: 'robot-line' } } })
 if (!(await db.asignacion.findFirst({ where: { grupoId: group.id, versionKitId: robot.id } }))) {
   await db.asignacion.create({
     data: {
       grupoId: group.id, versionKitId: robot.id,
-      actividades: { create: { titulo: 'La gran carrera', instrucciones: 'Graba un video corto de tu robot en la carrera y comparte el enlace.' } },
+      actividades: { create: { titulo: 'Reto de precisión en pista', instrucciones: 'Graba un video corto de tu robot en la pista y comparte el enlace.' } },
     },
   })
 }

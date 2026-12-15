@@ -1,4 +1,5 @@
 import type { Database } from './database.js'
+import { seedKitProgress } from './demo-kits.js'
 import { demoDate } from './demo-dates.js'
 import type { Credential } from './identity/passwords.js'
 
@@ -21,6 +22,8 @@ const feedback = (nota: number) => nota >= 4.6 ? ['Excelente trabajo: explicas c
   : ['Necesitas reforzar: repite la prueba con acompañamiento y vuelve a enviar tu evidencia.']
 
 type Plan = {
+  /** Cómo se llamaba la actividad con los kits anteriores (ver retireKits). */
+  antes: string
   titulo: string; instrucciones: string; kit: string; enviada: [number, number]
   /** Qué parte del grupo ya entregó y qué parte de esas entregas ya tiene nota. */
   entregan: number; revisadas: number
@@ -28,7 +31,7 @@ type Plan = {
 }
 type Group = { nombre: string; horario: object[]; estudiantes: string[]; base: number[]; plan: Plan[] }
 
-const groups: Group[] = [
+export const groups: Group[] = [
   {
     nombre: 'Robótica 3.° A',
     horario: [
@@ -38,20 +41,20 @@ const groups: Group[] = [
     estudiantes: ['Sofía Herrera', 'Mateo Rodríguez', 'Valentina López', 'Samuel García', 'Isabella Martínez', 'Santiago Torres', 'Mariana Castro', 'Emiliano Vargas'],
     base: [4.4, 3.9, 4.3, 3.4, 4.1, 3.7, 4.5, 3.2],
     plan: [
-      { titulo: 'Conozco mis piezas', kit: 'compactor', enviada: [2, 12], entregan: 1, revisadas: 1,
-        instrucciones: 'Graba un video corto nombrando las pilas, los cables, el interruptor y el motorreductor. Di para qué sirve cada uno.' },
-      { titulo: 'Carrera de vibración', kit: 'robot-race', enviada: [3, 5], entregan: 1, revisadas: 1,
-        instrucciones: 'Pon tu robot en la pista y graba su recorrido completo. Cuenta cuántos segundos tardó.',
-        meta: { nombre: 'Terminar la primera carrera', insignia: 'Piloto veloz' } },
-      { titulo: 'Circuito encendido', kit: 'compactor', enviada: [3, 26], entregan: 1, revisadas: 1,
-        instrucciones: 'Muestra en video tu circuito: enciende y apaga el motorreductor con el interruptor.',
+      { titulo: 'Conozco mis piezas', antes: 'Conozco mis piezas', kit: 'fan', enviada: [2, 12], entregan: 1, revisadas: 1,
+        instrucciones: 'Graba un video corto nombrando las pilas, los cables, el interruptor, el motor y la hélice. Di para qué sirve cada uno.' },
+      { titulo: 'Armo mi ventilador', antes: 'Carrera de vibración', kit: 'fan', enviada: [3, 5], entregan: 1, revisadas: 1,
+        instrucciones: 'Une la base de bajalenguas con el palo de balso y toma una foto. Cuenta cómo lograste que no se caiga.',
+        meta: { nombre: 'Armar una base que no se caiga', insignia: 'Gran constructor' } },
+      { titulo: 'Circuito encendido', antes: 'Circuito encendido', kit: 'fan', enviada: [3, 26], entregan: 1, revisadas: 1,
+        instrucciones: 'Muestra en video tu circuito: enciende y apaga el motor con el interruptor, siempre con un adulto.',
         meta: { nombre: 'Armar un circuito que funcione', insignia: 'Electricista junior' } },
-      { titulo: '¿Cuánto avanza mi compactador?', kit: 'compactor', enviada: [4, 23], entregan: 0.9, revisadas: 1,
-        instrucciones: 'Mide en centímetros tres recorridos desde la misma salida. Comparte una foto de tu tabla con los resultados.' },
-      { titulo: 'Presento mi compactador', kit: 'compactor', enviada: [5, 28], entregan: 0.75, revisadas: 0.4,
-        instrucciones: 'Explica en un video cómo funciona tu compactador y qué cambiarías para que avance más.' },
-      { titulo: 'Mejoro mi robot de carreras', kit: 'robot-race', enviada: [6, 20], entregan: 0, revisadas: 0,
-        instrucciones: 'Cambia la posición de los cepillos, prueba de nuevo y cuenta si el robot fue más rápido o más lento.' },
+      { titulo: 'Laboratorio de la brisa', antes: '¿Cuánto avanza mi compactador?', kit: 'fan', enviada: [4, 23], entregan: 0.9, revisadas: 1,
+        instrucciones: 'Cuenta cuántas cintas se mueven a 30, 50 y 70 cm del FAN. Comparte una foto de tu tabla con los resultados.' },
+      { titulo: 'Presento mi FAN', antes: 'Presento mi compactador', kit: 'fan', enviada: [5, 28], entregan: 0.75, revisadas: 0.4,
+        instrucciones: 'Explica en un video cómo se transforma la energía en tu ventilador, desde las pilas hasta el aire.' },
+      { titulo: 'Un FAN para mi escuela', antes: 'Mejoro mi robot de carreras', kit: 'fan', enviada: [6, 20], entregan: 0, revisadas: 0,
+        instrucciones: 'Diseña una solución para mover aire en un lugar del colegio. Señala el motor, la base, la protección y el interruptor.' },
     ],
   },
   {
@@ -60,14 +63,14 @@ const groups: Group[] = [
     estudiantes: ['Antonella Ruiz', 'Thiago Moreno', 'Salomé Jiménez', 'Jerónimo Díaz', 'Luciana Rojas', 'Martín Ortiz'],
     base: [4.4, 3.8, 4.7, 3.5, 4.0, 3.6],
     plan: [
-      { titulo: 'Texturas del robot', kit: 'robot-race', enviada: [2, 26], entregan: 1, revisadas: 1,
-        instrucciones: 'Con ayuda de tu familia, toma una foto de los materiales agrupados: los suaves, los duros y los que brillan.' },
-      { titulo: 'Mi robot vibra', kit: 'robot-race', enviada: [4, 2], entregan: 1, revisadas: 1,
-        instrucciones: 'Graba a tu robot moviéndose y cuenta qué lo hace vibrar.',
-        meta: { nombre: 'Hacer vibrar el robot', insignia: 'Pequeño inventor' } },
-      { titulo: 'El cocodrilo abre la boca', kit: 'crocodrile-bot', enviada: [5, 14], entregan: 0.85, revisadas: 0.5,
-        instrucciones: 'Gira la manivela y graba cómo abre y cierra la boca tu cocodrilo.' },
-      { titulo: 'Cuento del cocodrilo', kit: 'crocodrile-bot', enviada: [6, 18], entregan: 0, revisadas: 0,
+      { titulo: 'Dos formas de moverse', antes: 'Texturas del robot', kit: 'ant-bot', enviada: [2, 26], entregan: 1, revisadas: 1,
+        instrucciones: 'Con ayuda de tu familia, dibuja una hormiga y a Ant Bot. Cuenta las patas y las ruedas, y toma una foto.' },
+      { titulo: '¿Cómo camina mi Ant Bot?', antes: 'Mi robot vibra', kit: 'ant-bot', enviada: [4, 2], entregan: 1, revisadas: 1,
+        instrucciones: 'Graba a tu robot moviéndose y cuenta si avanzó derecho o cambió de dirección.',
+        meta: { nombre: 'Hacer rodar a Ant Bot', insignia: 'Pequeño inventor' } },
+      { titulo: 'Giro y pausa', antes: 'El cocodrilo abre la boca', kit: 'crocodrile-bot-v3', enviada: [5, 14], entregan: 0.85, revisadas: 0.5,
+        instrucciones: 'Con tu docente, gira la manivela despacio y graba qué pasa con el cuerpo cuando giras y cuando paras.' },
+      { titulo: 'Cuento del cocodrilo', antes: 'Cuento del cocodrilo', kit: 'crocodrile-bot-v3', enviada: [6, 18], entregan: 0, revisadas: 0,
         instrucciones: 'Inventa un cuento corto sobre tu cocodrilo y compártelo en un audio.' },
     ],
   },
@@ -133,17 +136,8 @@ export async function seedDemo(db: Database, credential: Credential) {
   if (student) await studentProgress(db, student)
 }
 
-// Avance de la estudiante: Robot Race terminado, el compactador a mitad y el cocodrilo sin empezar.
 async function studentProgress(db: Database, estudianteId: string) {
-  const kits = { 'robot-race': 1, compactor: 0.55 }
-  for (const [codigo, part] of Object.entries(kits)) {
-    const version = await db.versionKit.findFirst({ where: { numero: 1, kit: { codigo } }, select: { id: true, armado: true, etapas: { orderBy: { orden: 'asc' }, select: { id: true } } } })
-    if (!version) continue
-    const steps = (version.armado as { pasos?: unknown[] } | null)?.pasos?.length
-    if (steps) await db.progresoArmado.create({ data: { estudianteId, versionKitId: version.id, pasos: Math.round(steps * part) } })
-    const done = version.etapas.slice(0, Math.round(version.etapas.length * part))
-    await db.progresoEtapa.createMany({ data: done.map(e => ({ estudianteId, etapaId: e.id })), skipDuplicates: true })
-  }
+  await seedKitProgress(db, estudianteId)
   await db.proyecto.create({ data: {
     estudianteId, tipo: 'python', titulo: 'Mi robot sale del laberinto',
     versiones: { create: { version: 1, contenido: { codigo: 'for vuelta in range(2):\n    robot.avanzar(3)\n    robot.girar_derecha()\nrobot.avanzar(2)\n' } } },
