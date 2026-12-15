@@ -47,7 +47,7 @@ Caddy obtiene y renueva solo el certificado HTTPS, si el dominio ya apunta al se
 
 ### Servidor que ya tiene nginx
 
-Es el caso del servidor actual, que aloja otros sitios. El código está en `/opt/robokids-venta` y la web queda en `127.0.0.1:3100`; no se enciende Caddy. Falta un registro DNS `A` para el subdominio, un sitio de nginx que apunte a ese puerto y su certificado con `certbot --nginx`.
+Es el caso del servidor actual, que aloja otros sitios. El código está en `/opt/robokids-venta` y la web queda en `127.0.0.1:3100`; no se enciende Caddy. El sitio de nginx es `/etc/nginx/sites-available/robokids-venta` y certbot renueva su certificado. Publicado el 15 de diciembre de 2026 en <https://pruebas.gregorioprojects.com>. No modificar los otros sitios del servidor.
 
 ## Mantenimiento
 
@@ -66,5 +66,4 @@ Conviene reiniciar los datos antes de cada presentación y al menos cada dos sem
 
 ## Pendiente
 
-- Contratar el servidor y el dominio.
 - Respaldos: no hacen falta aquí, porque los datos se vuelven a crear.
