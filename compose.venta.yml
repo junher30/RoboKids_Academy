@@ -1,6 +1,6 @@
-# Sitio de demostración para ventas. Solo «https» queda abierto a internet; la API y la base son internas.
+# Sitio de demostración para ventas. La web queda en un puerto interno del servidor; la API y la base no se publican.
 # docker compose -f compose.venta.yml --env-file .env.venta up -d --build
-# DOMINIO va en .env.venta y debe apuntar a este servidor: Caddy obtiene y renueva solo el certificado.
+# El HTTPS lo pone el nginx del servidor o, si no hay ninguno, Caddy: agrega --profile https y escribe DOMINIO en .env.venta.
 name: robokids-venta
 services:
   db:
@@ -44,10 +44,12 @@ services:
     ports: ["${PUERTO_WEB:-127.0.0.1:3100}:3100"]
     depends_on:
       api: { condition: service_healthy }
+  # Solo si el servidor no tiene otro proxy en los puertos 80 y 443: --profile https
   https:
+    profiles: [https]
     image: caddy:2-alpine
     restart: unless-stopped
-    command: [caddy, reverse-proxy, --from, "${DOMINIO:?escribe el dominio en .env.venta}", --to, "web:3100"]
+    command: [caddy, reverse-proxy, --from, "${DOMINIO:-localhost}", --to, "web:3100"]
     ports: ["${PUERTO_HTTP:-80}:80", "${PUERTO_HTTPS:-443}:443"]
     volumes: [certificados:/data]
     depends_on: [web]
