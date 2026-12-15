@@ -7,6 +7,8 @@ const { friendlyPassword } = await import('../dist/src/identity/access-id.js')
 const file = new URL('../../.env.venta', import.meta.url)
 const lines = [
   '# Claves del sitio de ventas. No subir a git ni compartir por escrito.',
+  '# Dominio del sitio, sin https://. Por ejemplo: demo.micolegio.com',
+  'DOMINIO=',
   'POSTGRES_PASSWORD=' + randomBytes(24).toString('hex'),
   'CREDENTIALS_KEY=' + randomBytes(32).toString('base64'),
   '# superadmin@example.test', 'CLAVE_SUPERADMINISTRADOR=' + friendlyPassword() + '-' + friendlyPassword(),

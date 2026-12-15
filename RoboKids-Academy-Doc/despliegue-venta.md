@@ -17,15 +17,33 @@ Las demás personas del colegio (compañeros y docentes) existen para dar contex
 
 `npm run venta:claves`, en `RoboKids-Academy-api`, crea `.env.venta` en la raíz con claves nuevas. Solo lo puede leer tu usuario y git lo ignora. En el hosting, esos valores van como variables secretas. Nunca van en el código.
 
-## Publicar
+## Publicar en un servidor con Docker
 
-Hace falta un servidor con Docker Compose, un dominio y HTTPS delante (la sesión usa una cookie segura: sin HTTPS no se puede entrar).
+**Qué contratar:** un servidor virtual (VPS) con Ubuntu 24.04, 2 GB de memoria o más (mejor 4 GB), 20 GB de disco y una IP pública. Y un dominio o subdominio, por ejemplo `demo.micolegio.com`.
+
+1. **Dominio:** crea un registro DNS tipo `A` que apunte a la IP del servidor.
+2. **Puertos:** deja abiertos solo 22, 80 y 443.
+3. **Docker:** instálalo en el servidor con la [guía oficial para Ubuntu](https://docs.docker.com/engine/install/ubuntu/). Incluye Compose.
+4. **Dominio en las claves:** en tu Mac, escribe `DOMINIO=demo.micolegio.com` en `.env.venta`.
+5. **Enviar el código y las claves**, desde la carpeta de esta rama en tu Mac. Solo viaja lo que está en un commit. Cambia `USUARIO@IP`:
 
 ```bash
-docker compose -f compose.venta.yml --env-file .env.venta up -d --build
+git archive prueba-de-venta | ssh USUARIO@IP 'mkdir -p robokids && tar x -C robokids'
 ```
 
-La web queda en `127.0.0.1:3100` del servidor (se cambia con `PUERTO_WEB`); el proxy con HTTPS apunta ahí. La API y la base no quedan expuestas. Al arrancar se aplican las migraciones y, si la base está vacía, se crea el colegio.
+```bash
+scp -p .env.venta USUARIO@IP:robokids/.env.venta
+```
+
+6. **Encender** (la primera vez tarda varios minutos):
+
+```bash
+ssh USUARIO@IP 'cd robokids && docker compose -f compose.venta.yml --env-file .env.venta up -d --build'
+```
+
+Caddy obtiene y renueva solo el certificado HTTPS, si el dominio ya apunta al servidor. La API y la base no quedan abiertas a internet. Al arrancar se aplican las migraciones y, si la base está vacía, se crea el colegio.
+
+**Actualizar:** repite el envío del código y el último paso. Los datos se conservan.
 
 ## Mantenimiento
 
@@ -44,5 +62,5 @@ Conviene reiniciar los datos antes de cada presentación y al menos cada dos sem
 
 ## Pendiente
 
-- Elegir hosting y dominio.
+- Contratar el servidor y el dominio.
 - Respaldos: no hacen falta aquí, porque los datos se vuelven a crear.
