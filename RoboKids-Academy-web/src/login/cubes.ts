@@ -13,18 +13,25 @@ export const size = 1.58
 const gravity = 42, maxSpeed = 60, throwSpeed = 2.5
 const clamp = (v: number, min: number, max: number) => Math.min(max, Math.max(min, v))
 
-/** Avanza un paso corto (1/120 s). `limit` es hasta dónde llega el centro de un cubo a cada lado. */
-export function step(cubes: Cube[], dt: number, limit: number) {
+/** Avanza un paso corto (1/120 s). `limit` es hasta dónde llega el centro de un cubo a cada lado; `slope`, la inclinación del celular (-1 a 1). */
+export function step(cubes: Cube[], dt: number, limit: number, slope = 0) {
+  // Una inclinación pequeña no los mueve: nadie sostiene el celular perfectamente derecho.
+  const slide = Math.sign(slope) * Math.max(0, Math.abs(slope) - 0.18) * 75
   for (const c of cubes) {
     if (c.delay > 0) { c.delay -= dt; continue }
     if (c.held) {
       // Sigue al puntero con velocidad propia: al soltarlo conserva el impulso.
       c.vx = clamp((c.held.x - c.x) * 20, -maxSpeed, maxSpeed)
       c.vy = clamp((c.held.y - c.y) * 20, -maxSpeed, maxSpeed)
-    } else c.vy -= gravity * dt
+    } else {
+      c.vy -= gravity * dt
+      c.vx += slide * dt
+    }
     c.x += c.vx * dt
     c.y += c.vy * dt
     if (Math.abs(c.x) > limit) { c.x = Math.sign(c.x) * limit; c.vx *= -0.2 }
+    // Techo: al saltar varios juntos no salen de la vista.
+    if (c.y > 4.6 && c.vy > 0) c.vy *= 0.5
     ground(c, 0, dt)
   }
   for (let i = 0; i < cubes.length; i++) for (let j = i + 1; j < cubes.length; j++) {
@@ -52,6 +59,15 @@ export function drop(c: Cube) {
   c.held = undefined
   c.vx = clamp(c.vx, -throwSpeed, throwSpeed)
   c.vy = clamp(c.vy, -throwSpeed, throwSpeed)
+}
+
+/** Sacudida: cada cubo salta para un lado distinto. `power` va de 0 a 1. */
+export function scatter(cubes: Cube[], power: number, random = Math.random) {
+  for (const c of cubes) {
+    if (c.held || c.delay > 0) continue
+    c.vx = clamp(c.vx + (random() * 2 - 1) * 16 * power, -14, 14)
+    c.vy = Math.max(c.vy, (8 + random() * 8) * power)
+  }
 }
 
 /** Apoya el cubo en una altura, con un rebote corto y roce. */

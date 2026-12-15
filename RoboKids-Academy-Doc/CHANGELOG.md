@@ -4,7 +4,7 @@
 
 ### Agregado
 
-- Inicio interactivo: el robot reacciona al tocarlo (cabeza, cuerpo o brazos) y las letras se arrastran, se apilan y se empujan. Si se desordenan y vuelven a formar KIDS, el robot celebra.
+- Inicio interactivo: el robot reacciona al tocarlo (cabeza, cuerpo o brazos) y las letras se arrastran, se apilan y se empujan. Si se desordenan y vuelven a formar KIDS, el robot celebra. En el celular, inclinarlo hace resbalar las letras y sacudirlo las desordena y desarma al robot, que se vuelve a armar solo; en iPhone se activa con un botón.
 - Rama `prueba-de-venta`: sitio de demostración con una cuenta por rol en un colegio ficticio, siempre en segundo periodo. Ver [despliegue-venta.md](despliegue-venta.md).
 - Importar estudiantes: la administración sube una lista CSV (nombre, código, curso y correo opcional), revisa los errores y crea todas las cuentas a la vez, con matrícula y una clave distinta para cada uno. Las fichas con los datos de entrada se imprimen por curso; solo la superadministración puede reimprimirlas y queda en el historial.
 - Los estudiantes pueden entrar con su código del colegio; el correo es opcional para ellos.

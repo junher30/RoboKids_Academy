@@ -4,8 +4,9 @@ import { useEffect, useRef, useState } from 'react'
 import * as THREE from 'three'
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js'
 import { DemoStage } from '@/code/DemoStage'
-import { drop, resting, step, word, type Cube } from './cubes'
+import { drop, resting, scatter, step, word, type Cube } from './cubes'
 import { createMascot } from './mascot'
+import { askPermission, lean, needsPermission, shakeMeter } from './motion'
 
 /** Qué hace el robot según el formulario. `errors` cuenta los intentos fallidos. */
 export type Mood = 'idle' | 'email' | 'hidden' | 'visible' | 'success'
@@ -29,6 +30,8 @@ export function LoginScene({ mood, errors }: { mood: Mood; errors: number }) {
   const control = useRef<{ mood(value: Mood): void; shake(): void; blink(close: boolean): void }>(undefined)
   const latest = useRef(mood)
   const [failed, setFailed] = useState(false)
+  const [ask, setAsk] = useState(false)
+  const listen = useRef<() => void>(undefined)
 
   useEffect(() => { latest.current = mood; control.current?.mood(mood) }, [mood])
   // Parpadeo mientras espera.
@@ -119,6 +122,7 @@ export function LoginScene({ mood, errors }: { mood: Mood; errors: number }) {
     let limit = 4.1
     const s = {
       jump: new Spring(0, 95, 9), spin: new Spring(0, 34, 10), armLeft: new Spring(0, 90, 13), armRight: new Spring(0, 90, 13),
+      lean: new Spring(0, 60, 11), tumble: new Spring(0, 45, 6),
       x: new Spring(0, 55, 14), yaw: new Spring(0), pitch: new Spring(0), body: new Spring(0, 90, 15),
       left: new Spring(1, 240, 26), right: new Spring(1, 240, 26), lookX: new Spring(0, 160, 22), lookY: new Spring(0, 160, 22),
     }
@@ -126,6 +130,13 @@ export function LoginScene({ mood, errors }: { mood: Mood; errors: number }) {
     let wide = true
     let blinking = false
     let laughing = false
+    // Piezas sueltas del robot: se separan con una sacudida y un muelle flojo las devuelve a su sitio.
+    const loose = [head, ...arms].map((part, i) => ({
+      part, home: part.position.clone(), side: i ? (i === 1 ? -1 : 1) : 0,
+      out: new Spring(0, 34, 4.6), drift: new Spring(0, 34, 4.6), turn: new Spring(0, 34, 4.6),
+    }))
+    let slope = 0
+    let dizzy = 0
     function aim() {
       const mood = latest.current
       const open = mood === 'hidden' ? [0.1, 0.1] : mood === 'visible' ? [0.1, 1] : [1, 1]
@@ -178,6 +189,21 @@ export function LoginScene({ mood, errors }: { mood: Mood; errors: number }) {
     }
     // Si desordenan las letras y vuelven a formar KIDS, el robot celebra.
     let scrambled = false
+    /** Sacudida del celular: las letras saltan y el robot se desarma. `power` va de 0 a 1. */
+    function shaken(power: number) {
+      if (latest.current === 'success' || elapsed < intro + 1.2) return
+      const any = () => Math.random() * 2 - 1
+      scatter(bodies, power)
+      loose.forEach(p => {
+        p.out.velocity = Math.max(p.out.velocity, (7 + Math.random() * 6) * power * (p.side ? 1 : 0.7))
+        p.drift.velocity += any() * 9 * power
+        p.turn.velocity += any() * 9 * power
+      })
+      s.tumble.velocity += any() * 6 * power
+      s.jump.velocity = 7 * power
+      if (power > 0.5) dizzy = elapsed + 1.8
+      request()
+    }
     function checkWord() {
       const now = word(bodies)
       if (now && now !== 'KIDS') scrambled = true
@@ -198,7 +224,10 @@ export function LoginScene({ mood, errors }: { mood: Mood; errors: number }) {
       const steps = Math.max(1, Math.ceil(dt / (1 / 120)))
       for (let i = 0; i < steps; i++) {
         springs.forEach(v => { if (!reduced) v.step(dt / steps) })
-        if (!reduced) step(bodies, dt / steps, limit)
+        if (!reduced) {
+          step(bodies, dt / steps, limit, slope)
+          loose.forEach(p => { p.out.step(dt / steps); p.drift.step(dt / steps); p.turn.step(dt / steps) })
+        }
       }
       if (reduced) {
         // Sin animación: los cubos van directo a donde terminarían.
@@ -215,11 +244,19 @@ export function LoginScene({ mood, errors }: { mood: Mood; errors: number }) {
       robot.position.set(s.x.value, 0.25 + Math.sin(flight * 1.9) * 0.12 + Math.max(-0.2, s.jump.value), 0)
       robot.rotation.y = s.body.value + s.spin.value
       ;[s.armLeft, s.armRight].forEach((v, i) => { arms[i].rotation.z = (i ? 1 : -1) * v.value * (1.3 + Math.sin(flight * 13) * 0.28) })
+      loose.forEach(({ part, home, side, out, drift, turn }) => {
+        // La cabeza sale hacia arriba y los brazos hacia los lados; ninguna pieza entra en el cuerpo.
+        const away = Math.max(0, out.value)
+        part.position.set(home.x + (side ? side * away : drift.value * Math.min(1, away)), home.y + (side ? drift.value * Math.min(1, away) : away), home.z)
+        if (side) part.rotation.z += turn.value * Math.min(1, away * 2)
+      })
       // Se inclina un poco según la velocidad a la que vuela.
-      robot.rotation.z = reduced ? 0 : THREE.MathUtils.clamp(-s.x.velocity * 0.012, -0.12, 0.12)
-      head.rotation.set(s.pitch.value, s.yaw.value, 0)
+      robot.rotation.z = reduced ? 0 : THREE.MathUtils.clamp(-s.x.velocity * 0.012, -0.12, 0.12) - s.lean.value + s.tumble.value
+      head.rotation.set(s.pitch.value, s.yaw.value, loose[0].turn.value * 0.5 * Math.min(1, Math.max(0, loose[0].out.value) * 2))
       ;[s.left, s.right].forEach((v, i) => { eyes[i].eye.scale.y = Math.max(0.08, v.value) })
-      eyes.forEach(({ pupil }) => pupil.position.set(s.lookX.value, s.lookY.value, 0))
+      // Mareado: las pupilas dan vueltas.
+      const spin = elapsed < dizzy ? 0.1 : 0
+      eyes.forEach(({ pupil }, i) => pupil.position.set(s.lookX.value * (spin ? 0 : 1) + Math.cos(flight * 13 + i * 2) * spin, s.lookY.value * (spin ? 0 : 1) + Math.sin(flight * 13 + i * 2) * spin, 0))
       cubes.forEach(c => {
         const { x, y, vx } = c.body
         c.mesh.position.x = x
@@ -324,6 +361,37 @@ export function LoginScene({ mood, errors }: { mood: Mood; errors: number }) {
     }
     // Con el dedo sobre un cubo se arrastra el cubo; en el resto de la escena la página se desplaza normal.
     const touch = (e: TouchEvent) => { if (e.touches.length === 1 && cubeAt(e.touches[0]!)) e.preventDefault() }
+    // Celular: inclinarlo hace resbalar las letras y sacudirlo lo desordena todo.
+    const meter = shakeMeter()
+    let lastShake = 0
+    let offer: ReturnType<typeof setTimeout> | undefined
+    const onMotion = (e: DeviceMotionEvent) => {
+      const a = e.accelerationIncludingGravity
+      if (a?.x == null || a.y == null || a.z == null) return
+      clearTimeout(offer)
+      setAsk(false)
+      const force = meter(a.x, a.y, a.z), now = performance.now()
+      // Por debajo de 5 m/s² es el temblor normal de la mano o escribir en el formulario.
+      if (force < 5 || now - lastShake < 260) return
+      lastShake = now
+      shaken(THREE.MathUtils.clamp((force - 2) / 14, 0.25, 1))
+    }
+    const onTilt = (e: DeviceOrientationEvent) => {
+      if (e.beta == null || e.gamma == null) return
+      slope = lean(e.beta, e.gamma, screen.orientation?.angle ?? 0)
+      s.lean.target = THREE.MathUtils.clamp(slope, -0.6, 0.6) * 0.5
+      request()
+    }
+    listen.current = () => {
+      addEventListener('devicemotion', onMotion)
+      addEventListener('deviceorientation', onTilt)
+    }
+    if (!reduced) {
+      listen.current()
+      // Android entrega el movimiento sin preguntar: el botón sale solo si el sensor sigue callado.
+      if (needsPermission() && matchMedia('(pointer: coarse)').matches) offer = setTimeout(() => setAsk(true), 1500)
+    }
+
     const visible = () => { last = 0; request() }
     addEventListener('pointermove', move)
     canvas.addEventListener('pointerdown', press)
@@ -351,8 +419,12 @@ export function LoginScene({ mood, errors }: { mood: Mood; errors: number }) {
       control.current = undefined
       cancelAnimationFrame(frame)
       clearTimeout(calm)
+      clearTimeout(offer)
       resize.disconnect()
       removeEventListener('pointermove', move)
+      listen.current = undefined
+      removeEventListener('devicemotion', onMotion)
+      removeEventListener('deviceorientation', onTilt)
       document.removeEventListener('visibilitychange', visible)
       textures.forEach(t => t.dispose())
       scene.traverse(object => {
@@ -367,7 +439,15 @@ export function LoginScene({ mood, errors }: { mood: Mood; errors: number }) {
     }
   }, [])
 
-  return <div ref={host} aria-hidden="true" className="relative size-full min-h-0">
+  async function allow() {
+    setAsk(false)
+    try { if (await askPermission()) listen.current?.() } catch { /* Sin permiso la escena funciona igual con el dedo. */ }
+  }
+
+  return <div className="relative size-full min-h-0">
+    <div ref={host} aria-hidden="true" className="absolute inset-0">
     {failed && <div className="mx-auto grid h-full max-w-md place-items-center p-4"><div className="w-full rounded-2xl bg-blanco p-4"><DemoStage /></div></div>}
+    </div>
+    {ask && !failed && <button type="button" onClick={allow} className="press absolute top-1 right-3 min-h-11 w-24 rounded-2xl bg-amarillo px-2 py-1.5 text-xs leading-tight font-bold text-carbon lg:top-auto lg:right-8 lg:bottom-8">Mover con el celular</button>}
   </div>
 }
