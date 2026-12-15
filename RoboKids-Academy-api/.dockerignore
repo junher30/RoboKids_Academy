@@ -3,3 +3,5 @@ dist
 .env
 .pgdata
 src/generated
+.credenciales-locales.txt
+.llave-credenciales-local

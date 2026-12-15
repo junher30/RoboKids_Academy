@@ -46,6 +46,8 @@ function describe(e: Event) {
     'usuario:rechazar-foto': `rechazó la foto de perfil de ${who}`,
     'usuario:aceptar-excusa': `aceptó la excusa de ${who} del ${e.detalle}`,
     'usuario:rechazar-excusa': `rechazó la excusa de ${who} del ${e.detalle}`,
+    'demo-venta:preparar': 'empezó a preparar el colegio de demostración',
+    'demo-venta:terminar': 'terminó de preparar el colegio de demostración',
     'importacion:importar-estudiantes': `importó ${e.detalle} estudiantes`,
     'curso:imprimir-fichas': `consultó las claves de ${e.detalle} para imprimir sus fichas`,
     'matricula:mover': `movió estudiantes de curso (${e.detalle})`,

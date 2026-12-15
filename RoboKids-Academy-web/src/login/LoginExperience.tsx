@@ -2,6 +2,7 @@
 
 import dynamic from 'next/dynamic'
 import { useState } from 'react'
+import { salesDemo } from '@/demo'
 import { Logo } from '@/components/Logo'
 import { LoginForm } from './LoginForm'
 import type { Mood } from './LoginScene'
@@ -28,6 +29,7 @@ export function LoginExperience() {
         <div className="w-full max-w-sm">
           <Logo view="azul" loops="infinite" className="login-line mx-auto mb-6 hidden h-[clamp(6rem,calc(100dvh-31rem),17rem)] lg:block" />
           <h2 className="login-line text-3xl font-extrabold tracking-tight [--d:90ms]">Entra a tu cuenta</h2>
+          {salesDemo && <p className="mt-3 rounded-xl bg-amarillo/40 px-4 py-2 font-semibold">Sitio de demostración. Todos los datos son ficticios.</p>}
           <LoginForm onMood={setMood} onError={() => setErrors(n => n + 1)} />
         </div>
       </section>

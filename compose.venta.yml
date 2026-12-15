@@ -1,0 +1,48 @@
+# Sitio de demostración para ventas. Solo «web» queda publicado; la API y la base son internas.
+# docker compose -f compose.venta.yml --env-file .env.venta up -d --build
+# El hosting debe poner HTTPS delante: la sesión usa una cookie segura.
+name: robokids-venta
+services:
+  db:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: robokids
+      POSTGRES_DB: robokids
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?ejecuta npm run venta:claves}
+    volumes: [datos:/var/lib/postgresql/data]
+    healthcheck:
+      test: [CMD-SHELL, pg_isready -U robokids]
+      interval: 5s
+      retries: 20
+  api:
+    build: ./RoboKids-Academy-api
+    restart: unless-stopped
+    command: [sh, -c, "npx prisma migrate deploy && node dist/src/venta.js && exec node dist/src/main.js"]
+    environment:
+      DATABASE_URL: postgresql://robokids:${POSTGRES_PASSWORD}@db:5432/robokids
+      MODO_DEMO: venta
+      TRUST_PROXY: loopback, uniquelocal
+      CREDENTIALS_KEY: ${CREDENTIALS_KEY:?}
+      CLAVE_ESTUDIANTE: ${CLAVE_ESTUDIANTE:?}
+      CLAVE_PROFESOR: ${CLAVE_PROFESOR:?}
+      CLAVE_ADMINISTRADOR: ${CLAVE_ADMINISTRADOR:?}
+      CLAVE_SUPERADMINISTRADOR: ${CLAVE_SUPERADMINISTRADOR:?}
+    depends_on:
+      db: { condition: service_healthy }
+    healthcheck:
+      test: [CMD, node, -e, "fetch('http://127.0.0.1:3101/v1/health').then(r=>process.exit(r.ok?0:1),()=>process.exit(1))"]
+      interval: 5s
+      retries: 30
+  web:
+    build:
+      context: ./RoboKids-Academy-web
+      args:
+        API_URL: http://api:3101
+        NEXT_PUBLIC_MODO_DEMO: venta
+    restart: unless-stopped
+    ports: ["${PUERTO_WEB:-127.0.0.1:3100}:3100"]
+    depends_on:
+      api: { condition: service_healthy }
+volumes:
+  datos:

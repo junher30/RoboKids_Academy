@@ -1,4 +1,5 @@
 import type { Database } from './database.js'
+import { demoDate } from './demo-dates.js'
 import type { Credential } from './identity/passwords.js'
 
 // Perfiles de demostración: un profesor y una estudiante a mitad del año escolar (calendario A, junio),
@@ -6,8 +7,7 @@ import type { Credential } from './identity/passwords.js'
 export const demoTeacher = 'profesor.demo@example.test'
 export const demoStudent = 'estudiante.demo@example.test'
 
-const year = new Date().getFullYear()
-const day = (month: number, date: number) => new Date(Date.UTC(year, month - 1, date, 14))
+const day = (month: number, date: number) => demoDate(month, date, 14)
 const email = (nombre: string) => nombre.normalize('NFD').replace(/[^a-zA-Z ]/g, '').toLowerCase().replace(' ', '.') + '@demo.example.test'
 
 // Notas repetibles: la misma corrida del script da siempre los mismos datos.

@@ -4,6 +4,7 @@
 
 ### Agregado
 
+- Rama `prueba-de-venta`: sitio de demostración con una cuenta por rol en un colegio ficticio, siempre en segundo periodo. Ver [despliegue-venta.md](despliegue-venta.md).
 - Importar estudiantes: la administración sube una lista CSV (nombre, código, curso y correo opcional), revisa los errores y crea todas las cuentas a la vez, con matrícula y una clave distinta para cada uno. Las fichas con los datos de entrada se imprimen por curso; solo la superadministración puede reimprimirlas y queda en el historial.
 - Los estudiantes pueden entrar con su código del colegio; el correo es opcional para ellos.
 - Matrícula por curso, con mover varios estudiantes o un curso completo. Cuentas por páginas, búsqueda sin tildes y buscador de personas en los mensajes.

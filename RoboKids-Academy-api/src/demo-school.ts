@@ -1,4 +1,5 @@
 import type { Database } from './database.js'
+import { demoDate } from './demo-dates.js'
 import { demoStudent, demoTeacher } from './demo.js'
 import { dayText, today } from './validation.js'
 
@@ -67,7 +68,7 @@ export async function seedSchoolDemo(db: Database) {
   if (!await db.eventoAgenda.count()) await db.eventoAgenda.createMany({ data: EVENTOS.map(([titulo, dias, delCurso]) => ({ titulo, fecha: near(dias), cursoId: delCurso ? curso.id : null, autorId: autor.id })) })
 
   for (const [nombre, mes, dia, motivo, estado] of AUSENCIAS) {
-    const estudianteId = alumno(nombre), fecha = new Date(Date.UTC(anio, mes - 1, dia))
+    const estudianteId = alumno(nombre), fecha = demoDate(mes, dia)
     const cargas = curso.cargas.filter(c => c.horario.some(h => h.dia === fecha.getUTCDay()))
     if (!estudianteId || !cargas.length || fecha > today()) continue
     await db.falla.createMany({ data: cargas.map(c => ({ cargaId: c.id, estudianteId, fecha })), skipDuplicates: true })

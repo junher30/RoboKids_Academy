@@ -4,3 +4,4 @@
 .rk-classroom.json*
 
 .rk-kits.json*
+.env.venta

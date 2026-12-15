@@ -1,13 +1,13 @@
 import type { Database } from './database.js'
 import type { Credential } from './identity/passwords.js'
+import { demoDate, demoYear, salesDemo } from './demo-dates.js'
 import { demoStudent, demoTeacher } from './demo.js'
 
 // Datos académicos de demostración (fase 2): el curso 3.° A con sus diez asignaturas, a mitad del año escolar.
 // El primer periodo está cerrado y el segundo en curso, sin la evaluación final. Todo es ficticio.
 // Antes estos datos se generaban en el navegador; ahora viven en la base y los lee la API como cualquier otro.
 
-const year = new Date().getFullYear()
-const date = (month: number, day: number) => new Date(Date.UTC(year, month - 1, day))
+const year = demoYear, date = demoDate
 const email = (nombre: string) => nombre.normalize('NFD').replace(/[^a-zA-Z ]/g, '').toLowerCase().replace(' ', '.') + '@demo.example.test'
 
 const CURSO = '3.° A'
@@ -20,7 +20,7 @@ const BASE: Record<string, number> = {
 
 const PERIODOS = [
   { numero: 1, nombre: 'Primer periodo', inicio: date(1, 26), fin: date(4, 10), cerrado: true },
-  { numero: 2, nombre: 'Segundo periodo', inicio: date(4, 13), fin: date(6, 19), cerrado: false },
+  { numero: 2, nombre: 'Segundo periodo', inicio: date(4, 13), fin: salesDemo ? date(7, 3) : date(6, 19), cerrado: false },
   { numero: 3, nombre: 'Tercer periodo', inicio: date(7, 6), fin: date(9, 11), cerrado: false },
   { numero: 4, nombre: 'Cuarto periodo', inicio: date(9, 14), fin: date(11, 27), cerrado: false },
 ]

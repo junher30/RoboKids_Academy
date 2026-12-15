@@ -1,5 +1,6 @@
 'use client'
 
+import { salesDemo } from '@/demo'
 import Link from 'next/link'
 import { usePathname, useRouter } from 'next/navigation'
 import { useEffect, useState, type ReactNode, useRef } from 'react'
@@ -107,12 +108,13 @@ export function Shell({ children }: { children: ReactNode }) {
       <a href="#contenido" className="sr-only rounded-xl bg-amarillo px-4 py-3 font-bold text-carbon focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:z-50 focus:px-4 focus:py-3">Saltar al contenido</a>
       <header className="sticky top-0 z-30 border-b-4 border-marino bg-azul text-blanco print:hidden">
         <div className="flex h-[4.5rem] items-center gap-3 px-4 lg:px-6">
-          {account && <button className="press grid size-11 place-items-center rounded-xl bg-blanco/10 text-blanco lg:hidden" aria-label="Abrir menú" aria-expanded={drawer} onClick={() => setDrawer(true)}><Icon name="menu" /></button>}
+          {account && <button className="press grid size-11 shrink-0 place-items-center rounded-xl bg-blanco/10 text-blanco lg:hidden" aria-label="Abrir menú" aria-expanded={drawer} onClick={() => setDrawer(true)}><Icon name="menu" /></button>}
           <Link href="/panel" aria-label="RoboKids Academy, inicio" className="press flex min-w-0 items-center gap-3 rounded-xl">
             <Logo loops={2} className="h-12" />
-            <span className="text-lg leading-none font-extrabold">RoboKids<span className="mt-1 block text-sm font-semibold">Academy</span></span>
+            <span className={`text-lg leading-none font-extrabold ${salesDemo ? 'max-sm:hidden' : ''}`}>RoboKids<span className="mt-1 block text-sm font-semibold">Academy</span></span>
           </Link>
-          {account && <button className="press ml-auto min-h-11 rounded-full bg-blanco px-5 font-bold text-azul hover:bg-cielo disabled:opacity-60" disabled={busy} onClick={logout}>Salir</button>}
+          {salesDemo && <p className="ml-auto rounded-full bg-amarillo px-3 py-1 text-xs font-bold text-carbon sm:text-sm">Demostración<span className="hidden sm:inline"> · datos ficticios</span></p>}
+          {account && <button className={`press min-h-11 rounded-full bg-blanco px-5 font-bold text-azul hover:bg-cielo disabled:opacity-60 ${salesDemo ? '' : 'ml-auto'}`} disabled={busy} onClick={logout}>Salir</button>}
         </div>
       </header>
       <div className="lg:grid lg:grid-cols-[17rem_1fr] print:block">
