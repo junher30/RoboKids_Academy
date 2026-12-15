@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from 'react'
 import * as THREE from 'three'
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js'
 import { DemoStage } from '@/code/DemoStage'
+import { drop, resting, step, word, type Cube } from './cubes'
 import { createMascot } from './mascot'
 
 /** Qué hace el robot según el formulario. `errors` cuenta los intentos fallidos. */
@@ -78,7 +79,7 @@ export function LoginScene({ mood, errors }: { mood: Mood; errors: number }) {
     const material = (color: string, roughness = 0.45) => new THREE.MeshStandardMaterial({ color, roughness })
     const box = (w: number, h: number, d: number, r: number) => new RoundedBoxGeometry(w, h, d, 5, r)
 
-    const { root: robot, head, eyes, thrust, dispose } = createMascot(brand)
+    const { root: robot, head, eyes, arms, thrust, dispose } = createMascot(brand)
     robot.scale.setScalar(1.06)
     scene.add(robot)
 
@@ -110,20 +111,25 @@ export function LoginScene({ mood, errors }: { mood: Mood; errors: number }) {
         mesh.rotation.y = [0.28, -0.14, 0.16, -0.3][i]
         mesh.castShadow = mesh.receiveShadow = true
         scene.add(mesh)
-        return { mesh, paint, height: new Spring(0, 150, 13), delay: reduced ? 0 : 0.12 + i * 0.07, tilt: mesh.rotation.y }
+        const body: Cube = { letter, x: mesh.position.x, y: reduced ? 0 : 9, vx: 0, vy: 0, delay: reduced ? 0 : 0.12 + i * 0.07 }
+        return { mesh, paint, body, tilt: mesh.rotation.y }
       })
 
+    const bodies = cubes.map(c => c.body)
+    let limit = 4.1
     const s = {
+      jump: new Spring(0, 95, 9), spin: new Spring(0, 34, 10), armLeft: new Spring(0, 90, 13), armRight: new Spring(0, 90, 13),
       x: new Spring(0, 55, 14), yaw: new Spring(0), pitch: new Spring(0), body: new Spring(0, 90, 15),
       left: new Spring(1, 240, 26), right: new Spring(1, 240, 26), lookX: new Spring(0, 160, 22), lookY: new Spring(0, 160, 22),
     }
     let pointer = { x: 0, y: 0 }
     let wide = true
     let blinking = false
+    let laughing = false
     function aim() {
       const mood = latest.current
       const open = mood === 'hidden' ? [0.1, 0.1] : mood === 'visible' ? [0.1, 1] : [1, 1]
-      if (blinking) open.fill(0.1)
+      if (blinking || laughing) open.fill(0.1)
       s.left.target = open[0]
       s.right.target = open[1]
       if (mood === 'idle') {
@@ -152,9 +158,34 @@ export function LoginScene({ mood, errors }: { mood: Mood; errors: number }) {
     let elapsed = 0
     let flight = 0.4
     const intro = reduced ? 0 : 0.6
-    if (!reduced) {
-      s.x.value = -12
-      cubes.forEach(c => { c.height.value = 9 })
+    if (!reduced) s.x.value = -12
+
+    // Reacciones del robot: ríe con los ojos cerrados y, según dónde lo toquen, salta, saluda o da una vuelta.
+    let calm: ReturnType<typeof setTimeout>
+    const waving = [0, 0]
+    function react(part: 'head' | 'body' | 0 | 1) {
+      if (latest.current === 'success') return
+      laughing = true
+      clearTimeout(calm)
+      calm = setTimeout(() => { laughing = false; aim() }, 650)
+      if (!reduced) {
+        s.jump.velocity = part === 'body' ? 11 : 6
+        if (part === 'head') s.pitch.velocity = 5
+        else if (part === 'body') s.spin.target += Math.PI * 2
+        else waving[part] = elapsed + 1.6
+      }
+      aim()
+    }
+    // Si desordenan las letras y vuelven a formar KIDS, el robot celebra.
+    let scrambled = false
+    function checkWord() {
+      const now = word(bodies)
+      if (now && now !== 'KIDS') scrambled = true
+      else if (now && scrambled) {
+        scrambled = false
+        react('body')
+        waving.fill(elapsed + 2.2)
+      }
     }
     function draw() {
       frame = 0
@@ -167,31 +198,38 @@ export function LoginScene({ mood, errors }: { mood: Mood; errors: number }) {
       const steps = Math.max(1, Math.ceil(dt / (1 / 120)))
       for (let i = 0; i < steps; i++) {
         springs.forEach(v => { if (!reduced) v.step(dt / steps) })
-        cubes.forEach(c => {
-          if (reduced || elapsed < c.delay) return
-          c.height.step(dt / steps)
-          // El suelo detiene la caída con un rebote corto.
-          if (c.height.value < 0) { c.height.value = 0; c.height.velocity *= -0.25 }
-        })
+        if (!reduced) step(bodies, dt / steps, limit)
       }
-      if (reduced) { springs.forEach(v => v.snap()); cubes.forEach(c => c.height.snap()) }
+      if (reduced) {
+        // Sin animación: los cubos van directo a donde terminarían.
+        springs.forEach(v => v.snap())
+        for (let i = 0; i < 600; i++) step(bodies, 1 / 120, limit)
+      }
+      checkWord()
+      s.armLeft.target = elapsed < waving[0] ? 1 : 0
+      s.armRight.target = elapsed < waving[1] ? 1 : 0
       // Flota en el sitio; con movimiento reducido se queda quieta.
       const floating = !reduced
       if (floating) flight += dt
       thrust(flight)
-      robot.position.set(s.x.value, 0.25 + Math.sin(flight * 1.9) * 0.12, 0)
-      robot.rotation.y = s.body.value
+      robot.position.set(s.x.value, 0.25 + Math.sin(flight * 1.9) * 0.12 + Math.max(-0.2, s.jump.value), 0)
+      robot.rotation.y = s.body.value + s.spin.value
+      ;[s.armLeft, s.armRight].forEach((v, i) => { arms[i].rotation.z = (i ? 1 : -1) * v.value * (1.3 + Math.sin(flight * 13) * 0.28) })
       // Se inclina un poco según la velocidad a la que vuela.
       robot.rotation.z = reduced ? 0 : THREE.MathUtils.clamp(-s.x.velocity * 0.012, -0.12, 0.12)
       head.rotation.set(s.pitch.value, s.yaw.value, 0)
       ;[s.left, s.right].forEach((v, i) => { eyes[i].eye.scale.y = Math.max(0.08, v.value) })
       eyes.forEach(({ pupil }) => pupil.position.set(s.lookX.value, s.lookY.value, 0))
       cubes.forEach(c => {
-        c.mesh.position.y = 0.75 + c.height.value
-        c.mesh.rotation.y = c.tilt + c.height.value * 0.12
+        const { x, y, vx } = c.body
+        c.mesh.position.x = x
+        c.mesh.position.y = 0.75 + y
+        // Gira un poco al subir y se inclina según la velocidad.
+        c.mesh.rotation.y = c.tilt + y * 0.12
+        c.mesh.rotation.z = reduced ? 0 : THREE.MathUtils.clamp(-vx * 0.02, -0.3, 0.3)
       })
       renderer.render(scene, camera)
-      if (springs.some(v => v.moving) || cubes.some(c => c.height.moving || elapsed < c.delay) || elapsed < intro || floating) request()
+      if (springs.some(v => v.moving) || bodies.some(c => !resting(c)) || elapsed < intro || floating) request()
       else last = 0
     }
     function request() { if (!document.hidden) frame ||= requestAnimationFrame(draw) }
@@ -208,12 +246,49 @@ export function LoginScene({ mood, errors }: { mood: Mood; errors: number }) {
       camera.position.set(0, 2.9 + distance * 0.1, distance + 2)
       camera.lookAt(0, 3.05, 0)
       camera.updateProjectionMatrix()
+      // Los cubos no salen de la vista: medio ancho visible a su distancia, menos medio cubo.
+      limit = Math.max(4.06, half * camera.aspect * (camera.position.z - 2.3) - 0.95)
       aim()
     })
     resize.observe(element)
 
+    const canvas = renderer.domElement
+    const ray = new THREE.Raycaster()
+    const aimRay = (e: { clientX: number; clientY: number }) => {
+      const rect = canvas.getBoundingClientRect()
+      ray.setFromCamera(new THREE.Vector2((e.clientX - rect.left) / rect.width * 2 - 1, 1 - (e.clientY - rect.top) / rect.height * 2), camera)
+    }
+    const cubeAt = (e: { clientX: number; clientY: number }) => {
+      aimRay(e)
+      const hit = ray.intersectObjects(cubes.map(c => c.mesh), false)[0]
+      return hit && cubes.find(c => c.mesh === hit.object)
+    }
+    function robotPart(): 'head' | 'body' | 0 | 1 | undefined {
+      const hit = ray.intersectObject(robot, true).find(h => h.object instanceof THREE.Mesh)
+      for (let o: THREE.Object3D | null | undefined = hit?.object; o; o = o.parent) {
+        if (o === head) return 'head'
+        if (o === arms[0]) return 0
+        if (o === arms[1]) return 1
+        if (o === robot) return 'body'
+      }
+    }
+    // El cubo agarrado se mueve sobre un plano de frente, a su misma profundidad.
+    let grab: { cube: (typeof cubes)[number]; id: number; dx: number; dy: number; moved: boolean; fromX: number; fromY: number } | undefined
+    const plane = new THREE.Plane(), point = new THREE.Vector3()
+    const onPlane = (e: PointerEvent, z: number) => {
+      aimRay(e)
+      plane.set(new THREE.Vector3(0, 0, 1), -z)
+      return ray.ray.intersectPlane(plane, point)
+    }
+
     const move = (e: PointerEvent) => {
-      if (e.pointerType !== 'mouse') return
+      if (grab?.id === e.pointerId) {
+        const at = onPlane(e, grab.cube.mesh.position.z)
+        if (Math.hypot(e.clientX - grab.fromX, e.clientY - grab.fromY) > 6) grab.moved = true
+        if (at && grab.moved) grab.cube.body.held = { x: THREE.MathUtils.clamp(at.x - grab.dx, -limit, limit), y: THREE.MathUtils.clamp(at.y - grab.dy, 0, 5.2) }
+        request()
+      } else if (e.pointerType !== 'mouse') return
+      else if (e.target === canvas) canvas.style.cursor = cubeAt(e) ? 'grab' : robotPart() !== undefined ? 'pointer' : ''
       const rect = element.getBoundingClientRect()
       pointer = {
         x: THREE.MathUtils.clamp((e.clientX - rect.left - rect.width / 2) / rect.width, -1, 1),
@@ -221,16 +296,40 @@ export function LoginScene({ mood, errors }: { mood: Mood; errors: number }) {
       }
       if (latest.current === 'idle' && !reduced) aim()
     }
-    const hop = (e: PointerEvent) => {
-      const rect = renderer.domElement.getBoundingClientRect()
-      const ray = new THREE.Raycaster()
-      ray.setFromCamera(new THREE.Vector2((e.clientX - rect.left) / rect.width * 2 - 1, 1 - (e.clientY - rect.top) / rect.height * 2), camera)
-      const hit = cubes.find(c => ray.intersectObject(c.mesh).length)
-      if (hit && !reduced) { hit.height.velocity = 11; request() }
+    const press = (e: PointerEvent) => {
+      if (grab || e.button !== 0) return
+      const cube = cubeAt(e)
+      if (!cube) {
+        const part = robotPart()
+        if (part !== undefined) react(part)
+        return
+      }
+      const at = onPlane(e, cube.mesh.position.z)
+      if (!at) return
+      const { x, y } = cube.body
+      grab = { cube, id: e.pointerId, dx: at.x - x, dy: at.y - y, moved: false, fromX: e.clientX, fromY: e.clientY }
+      canvas.setPointerCapture(e.pointerId)
+      canvas.style.cursor = 'grabbing'
     }
+    const release = (e: PointerEvent) => {
+      if (grab?.id !== e.pointerId) return
+      const { cube, moved } = grab
+      grab = undefined
+      drop(cube.body)
+      // Un toque sin arrastrar lo hace saltar.
+      if (!moved && e.type === 'pointerup' && !reduced) cube.body.vy = 11
+      canvas.style.cursor = ''
+      if (e.pointerType !== 'mouse') { pointer = { x: 0, y: 0 }; aim() }
+      request()
+    }
+    // Con el dedo sobre un cubo se arrastra el cubo; en el resto de la escena la página se desplaza normal.
+    const touch = (e: TouchEvent) => { if (e.touches.length === 1 && cubeAt(e.touches[0]!)) e.preventDefault() }
     const visible = () => { last = 0; request() }
     addEventListener('pointermove', move)
-    renderer.domElement.addEventListener('pointerdown', hop)
+    canvas.addEventListener('pointerdown', press)
+    canvas.addEventListener('pointerup', release)
+    canvas.addEventListener('pointercancel', release)
+    canvas.addEventListener('touchstart', touch, { passive: false })
     document.addEventListener('visibilitychange', visible)
     control.current = {
       mood: aim,
@@ -251,6 +350,7 @@ export function LoginScene({ mood, errors }: { mood: Mood; errors: number }) {
       active = false
       control.current = undefined
       cancelAnimationFrame(frame)
+      clearTimeout(calm)
       resize.disconnect()
       removeEventListener('pointermove', move)
       document.removeEventListener('visibilitychange', visible)

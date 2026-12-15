@@ -85,14 +85,21 @@ export function createMascot(brand: (name: string) => string) {
   add(root, torsoPatch(0.8, 0.07, 3.0, 2.05, 0.034, 0.02), white, 0, 0, 0, false)
 
   // Brazos: articulación, antebrazo redondo con franja negra y puño.
-  for (const side of [-1, 1]) {
+  // Cada brazo cuelga de su hombro, para poder levantarlo.
+  const arms = [-1, 1].map(side => {
+    const shoulder = new THREE.Group()
+    shoulder.position.set(side * 1.47, 3.1, 0.1)
+    root.add(shoulder)
+    const limb = new THREE.Group()
+    limb.position.copy(shoulder.position).negate()
+    shoulder.add(limb)
     const socket = add(root, new THREE.CylinderGeometry(0.36, 0.36, 0.14, 40), dark, side * 1.47, 3.1, 0.1)
     socket.rotation.z = Math.PI / 2
-    add(root, tube([[side * 1.4, 3.1, 0.1], [side * 1.75, 3.06, 0.14], [side * 2.05, 2.9, 0.18]], 0.17), gray)
+    add(limb, tube([[side * 1.4, 3.1, 0.1], [side * 1.75, 3.06, 0.14], [side * 2.05, 2.9, 0.18]], 0.17), gray)
     const arm = new THREE.Group()
     arm.position.set(side * 2.14, 2.5, 0.22)
     arm.rotation.set(-0.12, 0, side * 0.2)
-    root.add(arm)
+    limb.add(arm)
     add(arm, sphere(1), white, 0, 0.2, 0).scale.set(0.53, 0.62, 0.55)
     const fist = add(arm, sphere(1), white, -side * 0.05, -0.28, 0.08)
     fist.scale.set(0.5, 0.56, 0.56)
@@ -102,7 +109,8 @@ export function createMascot(brand: (name: string) => string) {
     // Dedos cerrados.
     for (let i = 0; i < 3; i++) add(arm, sphere(0.2), white, -side * 0.32 + (i - 1) * 0.03, -0.5 + i * 0.1, 0.34 - i * 0.24)
     add(arm, sphere(0.2), white, -side * 0.36, -0.12, 0.4)
-  }
+    return shoulder
+  })
 
   // Cabeza: cúpula con borde.
   const head = new THREE.Group()
@@ -213,5 +221,5 @@ export function createMascot(brand: (name: string) => string) {
     })
   }
   thrust(0.4)
-  return { root, head, eyes, thrust, dispose: () => { flameTexture.dispose(); flame.material.dispose() } }
+  return { root, head, eyes, arms, thrust, dispose: () => { flameTexture.dispose(); flame.material.dispose() } }
 }
