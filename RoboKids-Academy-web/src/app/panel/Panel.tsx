@@ -3,9 +3,10 @@
 import Link from 'next/link'
 import { Icon } from '@/components/Icon'
 import { AdminHome } from './AdminHome'
+import { MisReconocimientos } from './MisReconocimientos'
 import { useAccount } from './account'
-import { isDemo } from './escolar/simulacion'
 import { SchoolShortcuts } from './SchoolShortcuts'
+import { StudentBadges } from './StudentBadges'
 import { StudentHome } from './StudentHome'
 import { TeacherGroups } from './TeacherGroups'
 
@@ -18,7 +19,9 @@ export function Panel() {
       <Icon name="silencio" className="size-6 shrink-0" />Tu cuenta está silenciada: puedes usar la plataforma, pero no enviar mensajes. Si crees que es un error, habla con la coordinación.
     </p>}
     {account.permisos.includes('usuarios.ver') && <AdminHome />}
-    {isDemo(account.email) && <SchoolShortcuts teacher={account.permisos.includes('grupos.administrar')} />}
+    {account.permisos.includes('academico.calificar') && <MisReconocimientos />}
+    {account.permisos.includes('aprendizaje.participar') && <StudentBadges />}
+    {!account.permisos.includes('academico.administrar') && <SchoolShortcuts teacher={account.permisos.includes('grupos.administrar')} />}
     {account.permisos.includes('aprendizaje.participar') && <StudentHome />}
     {account.permisos.includes('grupos.administrar') && <>
       <Link href="/panel/escolar/notas" className="press mt-6 inline-flex min-h-11 items-center gap-2 rounded-full bg-amarillo px-5 font-bold text-carbon">Ver la planilla de notas</Link>

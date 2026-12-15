@@ -5,6 +5,7 @@ import { ApiError, api } from '@/api'
 import { GradeChip, formatGrade, performance } from '@/components/Grade'
 import { Load } from '@/components/Load'
 import { useApi } from '@/useApi'
+import { MisReconocimientos } from '../../MisReconocimientos'
 import { Grades } from '../Grades'
 import { actual, delAnio, fecha, promedio, type Docencia, type Planilla } from './datos'
 import { Cifras, Pestanas, Tabla, Vacio, box, boton, botonSuave, campo, td } from './ui'
@@ -14,6 +15,10 @@ const error = (p: unknown) => p instanceof ApiError ? p.message : 'No se pudo gu
 
 /** Módulos académicos del docente: elige asignatura y periodo; edita si es suyo y el periodo está abierto. */
 export function VistaDocente({ slug }: { slug: string }) {
+  return <>{slug === 'logros' && <MisReconocimientos />}<Asignaturas slug={slug} /></>
+}
+
+function Asignaturas({ slug }: { slug: string }) {
   const { data, error: fallo, load } = useApi<Docencia>('/academic/teaching')
   const [cargaId, setCarga] = useState<string>()
   const [periodoId, setPeriodo] = useState<string>()

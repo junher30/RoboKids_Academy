@@ -2,6 +2,7 @@ import {
   BadRequestException, Body, Controller, ForbiddenException, Get, Inject, NotFoundException, Param, ParseUUIDPipe, Post, Query,
 } from '@nestjs/common'
 import { Database } from '../database.js'
+import { searchIds } from '../identity/access-id.js'
 import { CurrentAccount } from '../identity/access.guard.js'
 import type { Account } from '../identity/auth.service.js'
 import { fields, requiredId, requiredText } from '../validation.js'
@@ -20,13 +21,15 @@ const show = (p: Persona) => {
 export class MessagesController {
   constructor(@Inject(Database) private readonly db: Database) {}
 
-  /** Personas a las que la cuenta puede escribir. */
+  /** Personas a las que la cuenta puede escribir: las primeras 30 que coinciden con la búsqueda. */
   @Get('contacts')
-  async contacts(@CurrentAccount() account: Account) {
+  async contacts(@CurrentAccount() account: Account, @Query('q') q?: string) {
+    const text = typeof q === 'string' ? q.trim().slice(0, 80) : ''
     const people = await this.db.usuario.findMany({
-      where: { id: { not: account.id }, estado: 'habilitado' }, ...persona, orderBy: { nombre: 'asc' },
+      where: { id: { not: account.id, ...(text && { in: await searchIds(this.db, text) }) }, estado: 'habilitado' }, ...persona, orderBy: { nombre: 'asc' },
     })
-    return people.filter(p => puedeEscribir(account.roles, codes(p))).map(show)
+    const allowed = people.filter(p => puedeEscribir(account.roles, codes(p)))
+    return { total: allowed.length, personas: allowed.slice(0, 30).map(show) }
   }
 
   @Get()

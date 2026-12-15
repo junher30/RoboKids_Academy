@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from 'react'
 import { GradeChip } from '@/components/Grade'
+import { recognitions } from '@/components/badges'
 import { Load } from '@/components/Load'
 import { useApi } from '@/useApi'
 
@@ -25,6 +26,7 @@ const roleLabels: Record<string, string> = { estudiante: 'estudiante', profesor:
 function describe(e: Event) {
   const who = e.afectado ?? 'una cuenta'
   const perm = e.detalle ? permissionLabels[e.detalle] ?? e.detalle : ''
+  const award = recognitions.find(r => r.design === e.detalle)?.titulo ?? e.detalle ?? ''
   const key = e.entidad + ':' + e.accion
   const texts: Record<string, string> = {
     'usuario:crear': `creó la cuenta de ${who}${e.detalle ? ' como ' + (roleLabels[e.detalle] ?? e.detalle) : ''}`,
@@ -32,12 +34,26 @@ function describe(e: Event) {
     'usuario:restablecer-clave': `restableció la clave de ${who}`,
     'usuario:asignar-clave': `definió una clave nueva para ${who}`,
     'usuario:ver-clave': `consultó la clave de ${who}`,
+    'usuario:reconocer': `entregó a ${who} el reconocimiento «${award}»`,
+    'usuario:retirar-reconocimiento': `retiró a ${who} el reconocimiento «${award}»`,
     'usuario:silenciar': `silenció a ${who}`,
     'usuario:quitar-silencio': `quitó el silencio a ${who}`,
     'usuario:suspender': `suspendió a ${who}`,
     'usuario:reactivar': `reactivó a ${who}`,
     'usuario:otorgar-permiso': `otorgó a ${who} el permiso de ${perm}`,
     'usuario:retirar-permiso': `retiró a ${who} el permiso de ${perm}`,
+    'usuario:autorizar-foto': `autorizó la foto de perfil de ${who}`,
+    'usuario:rechazar-foto': `rechazó la foto de perfil de ${who}`,
+    'usuario:aceptar-excusa': `aceptó la excusa de ${who} del ${e.detalle}`,
+    'usuario:rechazar-excusa': `rechazó la excusa de ${who} del ${e.detalle}`,
+    'importacion:importar-estudiantes': `importó ${e.detalle} estudiantes`,
+    'curso:imprimir-fichas': `consultó las claves de ${e.detalle} para imprimir sus fichas`,
+    'matricula:mover': `movió estudiantes de curso (${e.detalle})`,
+    'circular:publicar': `publicó la circular ${e.detalle ?? ''}`,
+    'circular:retirar': `retiró la circular ${e.detalle ?? ''}`,
+    'eleccion:preparar': `preparó la elección de ${e.detalle}`,
+    'eleccion:abrir': `abrió la votación de ${e.detalle}`,
+    'eleccion:cerrar': `cerró la votación de ${e.detalle}`,
     'usuario:cambiar-clave': 'cambió su propia clave',
     'evaluacion:validar': 'revisó y validó una entrega',
     'evaluacion:revisar': 'revisó una entrega',

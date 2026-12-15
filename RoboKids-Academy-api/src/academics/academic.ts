@@ -45,3 +45,9 @@ export async function openPeriod(db: Database, periodoId: string) {
 }
 
 export const periodSelect = { id: true, anio: true, numero: true, nombre: true, inicio: true, fin: true, cerrado: true } as const
+
+export const isTeacher = (account: Account) => account.permisos.includes('academico.calificar')
+/** Cursos que la cuenta puede consultar: todos la administración; los que dicta o dirige el docente; el suyo el estudiante. */
+export const visibleCourses = (account: Account) => isAdmin(account) ? {} : {
+  OR: [{ directorId: account.id }, { cargas: { some: { docenteId: account.id } } }, { matriculas: { some: { estudianteId: account.id } } }],
+}

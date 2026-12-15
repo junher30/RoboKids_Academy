@@ -37,8 +37,8 @@ const call = (method: string, path: string, cookie: string, body?: unknown) => f
 test('Solo administración ve las cuentas', async () => {
   assert.equal((await call('GET', '/admin/users', await session('profe@example.test'))).status, 403)
   const users = await (await call('GET', '/admin/users?rol=estudiante', await session('admin@example.test'))).json()
-  assert.deepEqual(users.map((u: { email: string }) => u.email), ['alumno@example.test'])
-  assert.equal(users[0].gestionable, true)
+  assert.deepEqual(users.usuarios.map((u: { email: string }) => u.email), ['alumno@example.test'])
+  assert.equal(users.usuarios[0].gestionable, true)
 })
 
 test('El administrador gestiona docentes y estudiantes, no a otros administradores', async () => {
@@ -97,9 +97,12 @@ test('Crear una cuenta da una clave temporal que funciona; el correo no se repit
   assert.deepEqual((await edited.json()).roles, ['estudiante'])
 })
 
-test('Cambiar la propia clave exige la actual y cierra las otras sesiones', async () => {
-  const one = await session('profe@example.test')
-  const two = await session('profe@example.test')
+test('Solo la administración cambia su clave; exige la actual y cierra las otras sesiones', async () => {
+  for (const email of ['profe@example.test', 'alumno@example.test']) {
+    assert.equal((await call('POST', '/me/password', await session(email), { actual: password, nueva: 'una-clave-nueva' })).status, 403)
+  }
+  const one = await session('admin@example.test')
+  const two = await session('admin@example.test')
   assert.equal((await call('POST', '/me/password', one, { actual: 'mala', nueva: 'una-clave-nueva' })).status, 400)
   assert.equal((await call('POST', '/me/password', one, { actual: password, nueva: 'corta' })).status, 400)
   assert.equal((await call('POST', '/me/password', one, { actual: password, nueva: 'una-clave-nueva' })).status, 204)
@@ -149,7 +152,7 @@ test('El superadministrador ve las credenciales de un perfil; la consulta queda 
   assert.equal((await (await call('GET', `/admin/users/${alumno}/credentials`, sup)).json()).clave, null)
   await session('alumno@example.test')
   const vista = await (await call('GET', `/admin/users/${alumno}/credentials`, sup)).json()
-  assert.deepEqual(vista, { email: 'alumno@example.test', clave: password, disponible: true })
+  assert.deepEqual(vista, { email: 'alumno@example.test', codigo: null, clave: password, disponible: true })
   // En la base solo hay hash y copia cifrada, nunca la clave en claro.
   const fila = await db.usuario.findUniqueOrThrow({ where: { id: alumno } })
   assert.ok(fila.claveCifrada?.startsWith('v1.') && !fila.claveCifrada.includes(password))
@@ -161,4 +164,31 @@ test('El superadministrador ve las credenciales de un perfil; la consulta queda 
   assert.equal((await call('GET', `/admin/users/${ids['super@example.test']}/credentials`, sup)).status, 403)
   const eventos = await db.eventoAuditoria.count({ where: { accion: 'ver-clave', entidadId: alumno } })
   assert.equal(eventos, 2)
+})
+
+test('La administración reconoce a un docente, que ve sus insignias; nadie más puede darlas', async () => {
+  // Cuentas propias: otras pruebas cambian las claves de las compartidas.
+  const passwordHash = await hashPassword(password)
+  for (const [email, codigo] of [['r-super', 'superadministrador'], ['r-admin', 'administrador'], ['r-profe', 'profesor'], ['r-alumno', 'estudiante']] as const) {
+    ids[email] = (await db.usuario.create({ data: { nombre: email, email: email + '@example.test', passwordHash, roles: { create: { rol: { connect: { codigo } } } } } })).id
+  }
+  const admin = await session('r-admin@example.test'), superadmin = await session('r-super@example.test'), teacher = await session('r-profe@example.test')
+  const path = `/admin/users/${ids['r-profe']}/recognitions`
+  assert.equal((await call('POST', path, admin, { tipo: 'innovador', motivo: 'Feria de robótica' })).status, 201)
+  const both = await (await call('POST', path, superadmin, { tipo: 'liderazgo' })).json()
+  assert.deepEqual(both.map((r: { tipo: string; motivo: string | null }) => [r.tipo, r.motivo]), [['liderazgo', null], ['innovador', 'Feria de robótica']])
+
+  const mine = await (await call('GET', '/recognitions/me', teacher)).json()
+  assert.deepEqual(mine.map((r: { autor: string }) => r.autor), ['r-super', 'r-admin'])
+
+  assert.equal((await call('POST', path, admin, { tipo: 'inventado' })).status, 400)
+  assert.equal((await call('POST', path, admin, { tipo: 'guia', motivo: 'x'.repeat(161) })).status, 400)
+  assert.equal((await call('POST', `/admin/users/${ids['r-alumno']}/recognitions`, admin, { tipo: 'guia' })).status, 400)
+  assert.equal((await call('POST', path, teacher, { tipo: 'guia' })).status, 403)
+  assert.equal((await call('GET', '/recognitions/me', await session('r-alumno@example.test'))).status, 403)
+
+  assert.equal((await call('DELETE', `${path}/${both[1].id}`, teacher)).status, 403)
+  const left = await (await call('DELETE', `${path}/${both[1].id}`, admin)).json()
+  assert.deepEqual(left.map((r: { tipo: string }) => r.tipo), ['liderazgo'])
+  assert.equal((await call('DELETE', `${path}/${both[1].id}`, admin)).status, 404)
 })

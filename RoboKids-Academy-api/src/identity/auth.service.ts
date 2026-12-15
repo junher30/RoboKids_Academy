@@ -1,10 +1,11 @@
+import { byAccess } from './access-id.js'
 import { HttpException, Inject, Injectable, UnauthorizedException } from '@nestjs/common'
 import { createHash, randomBytes } from 'node:crypto'
 import { Database } from '../database.js'
 import { checkPassword } from './passwords.js'
 import { encrypt } from './vault.js'
 
-export type Account = { id: string; nombre: string; email: string; roles: string[]; permisos: string[]; silenciado: boolean }
+export type Account = { id: string; nombre: string; email: string | null; codigo: string | null; roles: string[]; permisos: string[]; silenciado: boolean; /** Versión de la foto de perfil vigente; nula si no tiene. */ foto: number | null }
 
 const tokenHash = (token: string) => createHash('sha256').update(token).digest('hex')
 
@@ -18,21 +19,24 @@ const limits = {
   windowMs: setting('LOGIN_WINDOW_MINUTES', 15) * 60_000,
   pair: setting('LOGIN_MAX_PER_ACCOUNT_AND_IP', 5),
   account: setting('LOGIN_MAX_PER_ACCOUNT', 25),
-  ip: setting('LOGIN_MAX_PER_IP', 100),
+  ip: setting('LOGIN_MAX_PER_IP', 1000),
 }
 
 @Injectable()
 export class AuthService {
   constructor(@Inject(Database) private readonly db: Database) {}
 
-  async login(rawEmail: string, password: string, remember: boolean, ip: string) {
-    const email = rawEmail.trim().toLowerCase()
+  /** `access` es el correo o el código. */
+  async login(access: string, password: string, remember: boolean, ip: string) {
+    const where = byAccess(access)
+    const user = await this.db.usuario.findFirst({ where })
+    // Los intentos se cuentan por cuenta: entrar por correo y por código no da el doble de intentos.
+    const email = user ? user.email ?? user.codigo! : where.email ?? where.codigo!
     const attempt = await this.reserveAttempt(email, ip)
-    const user = await this.db.usuario.findUnique({ where: { email } })
     const valid = await checkPassword(user?.passwordHash, password)
     // La misma respuesta para correo, contraseña o estado evita revelar qué dato falló.
     if (!user || !valid || user.estado !== 'habilitado') {
-      throw new UnauthorizedException('Correo o contraseña incorrectos.')
+      throw new UnauthorizedException('Los datos no son correctos. Revisa tu correo o código y tu contraseña.')
     }
 
     // Las cuentas anteriores a la copia cifrada la obtienen al entrar, único momento en que se conoce su clave.
@@ -65,13 +69,14 @@ export class AuthService {
         usuario: { include: {
           roles: { include: { rol: { include: { permisos: { include: { permiso: true } } } } } },
           permisos: { include: { permiso: true } },
+          fotos: { where: { vigente: true }, select: { fecha: true } },
         } },
       },
     })
     if (!session) return null
-    const { id, nombre, email, roles, permisos, silenciado } = session.usuario
+    const { id, nombre, email, codigo, roles, permisos, silenciado, fotos } = session.usuario
     return {
-      id, nombre, email, silenciado,
+      id, nombre, email, codigo, silenciado, foto: fotos[0] ? +fotos[0].fecha : null,
       roles: roles.map(r => r.rol.codigo),
       // Los del rol más los otorgados a la persona.
       permisos: [...new Set([...roles.flatMap(r => r.rol.permisos.map(p => p.permiso.codigo)), ...permisos.map(p => p.permiso.codigo)])],

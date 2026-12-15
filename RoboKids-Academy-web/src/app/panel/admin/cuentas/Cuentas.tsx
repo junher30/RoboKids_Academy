@@ -2,15 +2,22 @@
 
 import { useEffect, useRef, useState, type FormEvent, type ReactNode } from 'react'
 import { ApiError, api } from '@/api'
+import Link from 'next/link'
 import { Button } from '@/components/Button'
+import { Avatar } from '@/components/Avatar'
 import { Icon } from '@/components/Icon'
 import { Load } from '@/components/Load'
 import { useApi } from '@/useApi'
+import { Reconocer } from '../reconocimientos/Reconocer'
 
 export type User = {
-  id: string; nombre: string; email: string; estado: 'habilitado' | 'deshabilitado'; silenciado: boolean; creado: string
+  id: string; nombre: string; email: string | null; codigo: string | null; estado: 'habilitado' | 'deshabilitado'; silenciado: boolean; creado: string; foto: number | null
   roles: string[]; permisosRol: string[]; permisosDirectos: { codigo: string; fecha: string; autor: string }[]; gestionable: boolean
 }
+export type Resumen = { todas: number; docentes: number; estudiantes: number; administrativos: number; silenciadas: number; suspendidas: number }
+type Pagina = { total: number; pagina: number; paginas: number; usuarios: User[] }
+/** Con qué entra: el código, si tiene, o el correo. */
+const acceso = (u: { email: string | null; codigo: string | null }) => u.codigo ?? u.email ?? ''
 type Catalog = {
   roles: { codigo: string; etiqueta: string }[]
   permisos: { codigo: string; etiqueta: string; grupo: string; administrativo?: boolean; otorgable: boolean }[]
@@ -30,27 +37,29 @@ export function Cuentas() {
   const [estado, setEstado] = useState('')
   // La búsqueda espera a que se deje de escribir.
   useEffect(() => { const t = setTimeout(() => setSearch(q.trim()), 250); return () => clearTimeout(t) }, [q])
-  const params = new URLSearchParams({ ...(search && { q: search }), ...(rol && { rol }), ...(estado && { estado }) })
-  const { data: users, error, load, setData } = useUsers('/admin/users?' + params)
-  const { data: all, load: loadAll } = useApi<User[]>('/admin/users')
+  const [pagina, setPagina] = useState(1)
+  useEffect(() => setPagina(1), [search, rol, estado])
+  const params = new URLSearchParams({ pagina: String(pagina), ...(search && { q: search }), ...(rol && { rol }), ...(estado && { estado }) })
+  const { data: page, error, load, setData } = useUsers('/admin/users?' + params)
+  const users = page?.usuarios
+  const { data: all, load: loadAll } = useApi<Resumen>('/admin/users/summary')
   const { data: catalog } = useApi<Catalog>('/admin/catalog')
   const [open, setOpen] = useState<User | 'nueva' | null>(null)
   const [notice, setNotice] = useState('')
 
   const changed = (user: User) => {
-    setData(list => list?.map(u => u.id === user.id ? user : u))
+    setData(p => p && { ...p, usuarios: p.usuarios.map(u => u.id === user.id ? user : u) })
     void loadAll()
     if (open && open !== 'nueva' && open.id === user.id) setOpen(user)
   }
 
-  const count = (test: (u: User) => boolean) => all?.filter(test).length ?? '…'
   const filters: [string, string, string, ReactNode][] = [
-    ['', '', 'Todas', count(() => true)],
-    ['profesor', '', 'Docentes', count(u => u.roles.includes('profesor'))],
-    ['estudiante', '', 'Estudiantes', count(u => u.roles.includes('estudiante'))],
-    ['administrador', '', 'Administrativos', count(u => u.roles.includes('administrador'))],
-    ['', 'silenciado', 'Silenciadas', count(u => u.silenciado)],
-    ['', 'suspendido', 'Suspendidas', count(u => u.estado === 'deshabilitado')],
+    ['', '', 'Todas', all?.todas ?? '…'],
+    ['profesor', '', 'Docentes', all?.docentes ?? '…'],
+    ['estudiante', '', 'Estudiantes', all?.estudiantes ?? '…'],
+    ['administrador', '', 'Administrativos', all?.administrativos ?? '…'],
+    ['', 'silenciado', 'Silenciadas', all?.silenciadas ?? '…'],
+    ['', 'suspendido', 'Suspendidas', all?.suspendidas ?? '…'],
   ]
 
   return <>
@@ -66,10 +75,11 @@ export function Cuentas() {
     })}</ul>
 
     <div className="mt-4 flex flex-wrap items-end gap-3">
-      <label className="min-w-[14rem] flex-1 font-semibold">Buscar por nombre o correo
+      <label className="min-w-[14rem] flex-1 font-semibold">Buscar por nombre, código o correo
         <input type="search" value={q} onChange={e => setQ(e.target.value)} className={input} />
       </label>
       {catalog?.acciones.administrar && <Button variant="cta" onClick={() => setOpen('nueva')}><Icon name="mas" className="size-5" />Nueva cuenta</Button>}
+      {catalog?.acciones.administrar && <Link href="/panel/admin/importar" className="press inline-flex min-h-12 items-center rounded-xl border-2 border-azul px-5 font-bold text-azul hover:bg-blanco">Importar estudiantes</Link>}
     </div>
     <p role="status" className="mt-3 font-semibold empty:hidden">{notice}</p>
 
@@ -77,10 +87,10 @@ export function Cuentas() {
       ? <p className="mt-6 rounded-3xl bg-blanco p-6 text-lg">No hay cuentas con esos filtros.</p>
       : <ul className={box + ' mt-6 divide-y-2 divide-cielo overflow-hidden'}>{users.map(u => <li key={u.id}>
         <button onClick={() => setOpen(u)} className="press flex w-full flex-wrap items-center gap-x-4 gap-y-2 p-4 text-left hover:bg-cielo/60 sm:flex-nowrap">
-          <Avatar name={u.nombre} muted={u.estado === 'deshabilitado'} />
+          <Avatar id={u.id} version={u.foto} name={u.nombre} muted={u.estado === 'deshabilitado'} />
           <span className="min-w-0 flex-1">
             <span className="block truncate font-bold text-azul">{u.nombre}</span>
-            <span className="block truncate text-sm text-carbon/75">{u.email}</span>
+            <span className="block truncate text-sm text-carbon/75">{acceso(u)}</span>
           </span>
           <span className="flex flex-wrap items-center gap-1.5">
             {u.roles.map(r => <Chip key={r} className={roleTone[r]}>{roleLabels[r] ?? r}</Chip>)}
@@ -91,6 +101,11 @@ export function Cuentas() {
           <Icon name="flecha" className="size-5 shrink-0 text-purpura" />
         </button>
       </li>)}</ul>}
+    {page && page.paginas > 1 && <nav aria-label="Páginas" className="mt-4 flex flex-wrap items-center justify-center gap-4">
+      <Button variant="contorno" disabled={pagina <= 1} onClick={() => setPagina(pagina - 1)}>Anterior</Button>
+      <span className="font-semibold tabular-nums">Página {page.pagina} de {page.paginas} · {page.total} cuentas</span>
+      <Button variant="contorno" disabled={pagina >= page.paginas} onClick={() => setPagina(pagina + 1)}>Siguiente</Button>
+    </nav>}
 
     {open && catalog && <Sheet onClose={() => setOpen(null)} title={open === 'nueva' ? 'Nueva cuenta' : open.nombre}>
       {open === 'nueva'
@@ -102,19 +117,14 @@ export function Cuentas() {
 
 /** Como useApi, pero deja actualizar una fila sin volver a pedir la lista. */
 function useUsers(path: string) {
-  const result = useApi<User[]>(path)
-  const [local, setLocal] = useState<User[]>()
+  const result = useApi<Pagina>(path)
+  const [local, setLocal] = useState<Pagina>()
   useEffect(() => setLocal(result.data), [result.data])
   return { ...result, data: local, setData: setLocal }
 }
 
 function Chip({ children, className = '' }: { children: ReactNode; className?: string }) {
   return <span className={`inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-xs font-bold ${className}`}>{children}</span>
-}
-
-function Avatar({ name, muted }: { name: string; muted?: boolean }) {
-  const initials = name.split(/\s+/).slice(0, 2).map(w => w[0]).join('').toUpperCase()
-  return <span aria-hidden="true" className={`grid size-11 shrink-0 place-items-center rounded-full font-extrabold ${muted ? 'bg-gris text-carbon/60' : 'bg-amarillo text-carbon'}`}>{initials}</span>
 }
 
 /** Panel lateral modal. <dialog> da el foco atrapado y el cierre con Escape. */
@@ -132,21 +142,25 @@ function Sheet({ title, onClose, children }: { title: string; onClose: () => voi
 }
 
 function AccountForm({ catalog, user, busy, onSubmit, submit }: {
-  catalog: Catalog; user?: User; busy: boolean; submit: string; onSubmit: (values: { nombre: string; email: string; rol: string }) => void
+  catalog: Catalog; user?: User; busy: boolean; submit: string; onSubmit: (values: { nombre: string; email: string; codigo: string; rol: string }) => void
 }) {
+  const [rol, setRol] = useState(user?.roles[0] ?? catalog.roles[0]?.codigo ?? '')
+  const [codigo, setCodigo] = useState(user?.codigo ?? '')
+  const estudiante = rol === 'estudiante'
   function send(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
     const f = new FormData(event.currentTarget)
-    onSubmit({ nombre: String(f.get('nombre')), email: String(f.get('email')), rol: String(f.get('rol')) })
+    onSubmit({ nombre: String(f.get('nombre')), email: String(f.get('email')), codigo: estudiante ? codigo : '', rol: String(f.get('rol')) })
   }
   return <form onSubmit={send} className="grid gap-4">
     <label className="font-semibold">Nombre completo<input name="nombre" required maxLength={80} defaultValue={user?.nombre} autoComplete="off" className={input} /></label>
-    <label className="font-semibold">Correo<input name="email" type="email" required maxLength={254} defaultValue={user?.email} autoComplete="off" className={input} /></label>
     <label className="font-semibold">Rol
-      <select name="rol" required defaultValue={user?.roles[0] ?? catalog.roles[0]?.codigo} className={input}>
+      <select name="rol" required value={rol} onChange={e => setRol(e.target.value)} className={input}>
         {catalog.roles.map(r => <option key={r.codigo} value={r.codigo}>{r.etiqueta}</option>)}
       </select>
     </label>
+    {estudiante && <label className="font-semibold">Código del estudiante<input value={codigo} onChange={e => setCodigo(e.target.value)} maxLength={20} autoComplete="off" className={input} /></label>}
+    <label className="font-semibold">Correo{estudiante && codigo.trim() ? ' (opcional)' : ''}<input name="email" type="email" required={!estudiante || !codigo.trim()} maxLength={254} defaultValue={user?.email ?? ''} autoComplete="off" className={input} /></label>
     <Button variant="cta" disabled={busy} className="justify-self-start">{submit}</Button>
   </form>
 }
@@ -160,7 +174,7 @@ function TemporaryPassword({ value, email, titulo = 'Clave temporal' }: { value:
       <code className="rounded-lg bg-blanco px-3 py-2 text-lg font-bold tracking-wider">{value}</code>
       <button className="press min-h-11 rounded-full bg-azul px-4 font-bold text-blanco" onClick={async () => { await navigator.clipboard.writeText(value); setCopied(true) }}>{copied ? 'Copiada' : 'Copiar'}</button>
     </p>
-    <p className="mt-2 text-sm">Solo se muestra ahora. Entrégala en persona; la cuenta puede cambiarla en «Cambiar Clave».</p>
+    <p className="mt-2 text-sm">Solo se muestra ahora. Entrégala en persona. Estudiantes y docentes no pueden cambiarla; si la olvidan, restablécela aquí.</p>
   </div>
 }
 
@@ -170,7 +184,7 @@ function NewAccount({ catalog, onCreated }: { catalog: Catalog; onCreated: (user
   const [created, setCreated] = useState<{ usuario: User; claveTemporal: string }>()
   if (created) return <>
     <p className="text-lg">Listo: <strong>{created.usuario.nombre}</strong> ya tiene cuenta como {roleLabels[created.usuario.roles[0]!]?.toLowerCase()}.</p>
-    <TemporaryPassword value={created.claveTemporal} email={created.usuario.email} />
+    <TemporaryPassword value={created.claveTemporal} email={acceso(created.usuario)} />
     <Button variant="contorno" className="justify-self-start" onClick={() => setCreated(undefined)}>Crear otra cuenta</Button>
   </>
   return <>
@@ -202,9 +216,9 @@ function Detail({ user, catalog, onChange }: { user: User; catalog: Catalog; onC
   const groups = [...new Set(catalog.permisos.map(p => p.grupo))]
   return <>
     <div className="flex items-center gap-4">
-      <Avatar name={user.nombre} muted={suspended} />
+      <Avatar id={user.id} version={user.foto} name={user.nombre} muted={suspended} />
       <div className="min-w-0">
-        <p className="truncate font-semibold">{user.email}</p>
+        <p className="truncate font-semibold">{acceso(user)}</p>
         <p className="mt-1 flex flex-wrap gap-1.5">
           {user.roles.map(r => <Chip key={r} className={roleTone[r]}>{roleLabels[r] ?? r}</Chip>)}
           {user.silenciado && <Chip className="bg-amarillo/40 text-azul">Silenciada</Chip>}
@@ -217,6 +231,10 @@ function Detail({ user, catalog, onChange }: { user: User; catalog: Catalog; onC
 
     {!user.gestionable ? <p className={box + ' p-5'}>Esta cuenta es de tu mismo nivel o superior: puedes verla, pero no gestionarla.</p> : <>
       {can.verCredenciales && <Credenciales key={user.id + (password ? ':' + password : '')} user={user} />}
+      {can.administrar && user.roles.includes('profesor') && <details className={box + ' p-5'}>
+        <summary className="min-h-11 content-center text-lg font-extrabold text-azul">Reconocimientos</summary>
+        <div className="mt-3"><Reconocer key={user.id} docente={user} /></div>
+      </details>}
       {(can.silenciar || can.suspender) && <section className={box + ' grid gap-4 p-5'}>
         <h3 className="text-lg font-extrabold text-azul">Acceso</h3>
         {can.silenciar && <Action icon="silencio" title={user.silenciado ? 'Silenciada' : 'Puede enviar mensajes'}
@@ -265,7 +283,7 @@ function Detail({ user, catalog, onChange }: { user: User; catalog: Catalog; onC
 
       {can.administrar && <section className={box + ' grid gap-4 p-5'}>
         <h3 className="text-lg font-extrabold text-azul">Datos de la cuenta</h3>
-        <AccountForm key={user.id + user.nombre + user.email + user.roles[0]} catalog={catalog} user={user} busy={busy} submit="Guardar cambios"
+        <AccountForm key={user.id + user.nombre + user.email + user.codigo + user.roles[0]} catalog={catalog} user={user} busy={busy} submit="Guardar cambios"
           onSubmit={values => run(`/admin/users/${user.id}`, values, 'PATCH', 'Datos guardados.')} />
         <div className="border-t-2 border-cielo pt-4">
           <p className="font-semibold">¿Olvidó su clave?</p>
@@ -274,7 +292,7 @@ function Detail({ user, catalog, onChange }: { user: User; catalog: Catalog; onC
             try { setPassword((await api<{ claveTemporal: string }>(`/admin/users/${user.id}/password`, undefined, 'POST')).claveTemporal) }
             catch (e) { setNotice(message(e)) } finally { setBusy(false) }
           }}>Restablecer clave</Button>
-          {password && <div className="mt-3"><TemporaryPassword value={password} email={user.email} /></div>}
+          {password && <div className="mt-3"><TemporaryPassword value={password} email={acceso(user)} /></div>}
         </div>
         {can.asignarClave && <SetPassword key={user.id} user={user} />}
       </section>}
@@ -300,7 +318,8 @@ function Credenciales({ user }: { user: User }) {
   return <section className={box + ' grid gap-3 p-5'} aria-labelledby={'cred-' + user.id}>
     <h3 id={'cred-' + user.id} className="text-lg font-extrabold text-azul">Credenciales</h3>
     <dl className="grid gap-3 sm:grid-cols-[8rem_1fr]">
-      <dt className="font-semibold">Correo</dt><dd className="break-all">{user.email}</dd>
+      {user.codigo && <><dt className="font-semibold">Código</dt><dd className="break-all">{user.codigo}</dd></>}
+      {user.email && <><dt className="font-semibold">Correo</dt><dd className="break-all">{user.email}</dd></>}
       <dt className="font-semibold">Clave</dt>
       <dd className="flex flex-wrap items-center gap-2">
         {!data ? <Button variant="contorno" disabled={busy} onClick={ver}>{busy ? 'Consultando…' : 'Ver clave'}</Button>
@@ -347,7 +366,7 @@ function SetPassword({ user }: { user: User }) {
     </label>
     <p className="text-sm text-carbon/75">Entre 10 y 128 caracteres.</p>
     {problem && <p role="alert" className="rounded-xl border-2 border-rojo p-3 font-semibold">{problem}</p>}
-    {saved && <div role="status"><TemporaryPassword value={saved} email={user.email} titulo="Clave nueva guardada" /></div>}
+    {saved && <div role="status"><TemporaryPassword value={saved} email={acceso(user)} titulo="Clave nueva guardada" /></div>}
     <Button variant="contorno" disabled={busy || value.length < 10} className="justify-self-start">Guardar clave</Button>
   </form>
 }

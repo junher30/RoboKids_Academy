@@ -6,13 +6,14 @@ import { Load } from '@/components/Load'
 import { useApi } from '@/useApi'
 import { Grades } from '../Grades'
 import { Insignias } from '../Insignias'
+import { InsigniasEscolares } from './InsigniasEscolares'
 import { actual, empezados, fecha, promedio, type MiAcademico } from './datos'
 import { Cifras, Pestanas, Tabla, Vacio, box, td } from './ui'
 
-type Vista = (props: { datos: MiAcademico }) => ReactNode
+type Vista = (props: { datos: MiAcademico; verTodas: () => void }) => ReactNode
 
 /** Módulos académicos del estudiante: solo lectura, con sus datos de la base. */
-export function VistaEstudiante({ slug }: { slug: string }) {
+export function VistaEstudiante({ slug, verTodas }: { slug: string; verTodas: () => void }) {
   const { data, error, load } = useApi<MiAcademico>('/academic/me')
   const View = VISTAS[slug]
   if (!data) return <Load error={error} retry={load} />
@@ -22,7 +23,7 @@ export function VistaEstudiante({ slug }: { slug: string }) {
   </>
   return <>
     <p className="mb-6 font-semibold">{data.curso.nombre}{data.curso.director && ` · Director de grupo: ${data.curso.director}`}</p>
-    <View datos={data} />
+    <View datos={data} verTodas={verTodas} />
   </>
 }
 
@@ -84,11 +85,13 @@ const NotasParciales: Vista = ({ datos }) => {
   })}</div></>
 }
 
-const Logros: Vista = ({ datos }) => {
+const Logros: Vista = ({ datos, verTodas }) => {
   const periodos = empezados(datos.periodos)
   return <>
+    <InsigniasEscolares datos={datos} verTodas={verTodas} />
+    <h2 className="mb-4 text-2xl font-bold">Logros por asignatura</h2>
     <div className="grid gap-4 md:grid-cols-2">{datos.asignaturas.map(a => <section key={a.cargaId} className={box}>
-      <h2 className="text-lg font-extrabold text-azul">{a.asignatura}</h2>
+      <h3 className="text-lg font-extrabold text-azul">{a.asignatura}</h3>
       <p className="text-sm text-carbon/75">{a.docente}</p>
       <ul className="mt-3 grid gap-3">{periodos.filter(p => a.logros[p.id]?.length).map(p => {
         const nota = a.periodos[p.id]?.nota

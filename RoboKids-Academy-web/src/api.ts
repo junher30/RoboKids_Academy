@@ -1,10 +1,10 @@
-export type Account = { id: string; nombre: string; email: string; roles: string[]; permisos: string[]; silenciado: boolean }
+export type Account = { id: string; nombre: string; email: string | null; codigo: string | null; roles: string[]; permisos: string[]; silenciado: boolean; /** Versión de la foto de perfil; nula si no tiene. */ foto: number | null }
 export type Group = { id: string; nombre: string }
 export type Goal = { nombre: string; insignia: string | null }
 export type Submission = { id: string; enlace: string; enviadaAt: string; estudiante: string; evaluacion: { retroalimentacion: string; validada: boolean; nota: number | null } | null }
 export type Activity = { id: string; titulo: string; instrucciones: string; kit: string | null; destinatario: string | null; meta: Goal | null; entregas: Submission[] }
 export type GroupDetail = Group & {
-  miembros: { id: string; nombre: string; email: string }[]
+  miembros: { id: string; nombre: string; acceso: string }[]
   asignaciones: { id: string; kit: string; version: number; estudiante: string | null }[]
 }
 export type RewardsData = {

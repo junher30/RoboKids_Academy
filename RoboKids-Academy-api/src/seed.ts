@@ -5,6 +5,7 @@ import { credentialFor } from './identity/passwords.js'
 import { seedAcademicDemo, seedScheduleDemo } from './demo-academic.js'
 import { seedDemo } from './demo.js'
 import { seedMessagesDemo } from './demo-messages.js'
+import { seedSchoolDemo } from './demo-school.js'
 
 const password = process.env.SEED_PASSWORD
 if (process.env.NODE_ENV === 'production') throw new Error('Las cuentas ficticias no se crean en producción.')
@@ -78,5 +79,7 @@ await seedDemo(db, credential)
 await seedAcademicDemo(db, credential)
 await seedScheduleDemo(db)
 await seedMessagesDemo(db)
+// Tareas, circulares, agenda, asistencia y elecciones.
+await seedSchoolDemo(db)
 await db.$disconnect()
 console.log('Cuentas y contenido de ejemplo listos.')

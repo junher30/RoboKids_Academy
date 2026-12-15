@@ -3,11 +3,18 @@
 import { useState, type FormEvent } from 'react'
 import { ApiError, api } from '@/api'
 import { Button } from '@/components/Button'
+import { esAdmin, useAccount } from '../account'
+import { Vacio } from './academico/ui'
 
 const input = 'mt-1.5 block min-h-12 w-full rounded-xl border-2 border-carbon/40 bg-blanco px-4 font-normal'
 
-/** Cambia la clave de la cuenta. Las demás sesiones abiertas se cierran. */
+/** Solo la administración cambia su propia clave; la de estudiantes y docentes la define el colegio. */
 export function ChangePassword() {
+  return esAdmin(useAccount()) ? <Formulario /> : <Vacio>Tu clave la administra el colegio. Si la olvidaste o alguien más la conoce, pide una nueva a la administración.</Vacio>
+}
+
+/** Las demás sesiones abiertas se cierran. */
+function Formulario() {
   const [busy, setBusy] = useState(false)
   const [message, setMessage] = useState<{ ok: boolean; text: string }>()
 

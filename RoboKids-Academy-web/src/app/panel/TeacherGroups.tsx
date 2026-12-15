@@ -114,11 +114,11 @@ function Members({ group, reload }: Props) {
     <h3 className="sr-only">Estudiantes</h3>
     {group.miembros.length === 0 && <p className="mt-2">Aún no hay estudiantes en este grupo.</p>}
     <ul className="divide-y-2 divide-gris border-y-2 border-gris empty:hidden">{group.miembros.map(m => <li key={m.id} className="flex flex-wrap items-center justify-between gap-3 py-3">
-      <span className="min-w-0 break-words"><strong>{m.nombre}</strong><br /><span className="text-sm break-all">{m.email}</span></span>
+      <span className="min-w-0 break-words"><strong>{m.nombre}</strong><br /><span className="text-sm break-all">{m.acceso}</span></span>
       <button disabled={busy} onClick={() => remove(m.id, m.nombre)} aria-label={`Retirar a ${m.nombre}`} className="min-h-11 font-semibold text-azul underline hover:text-purpura">Retirar</button>
     </li>)}</ul>
     <form onSubmit={add} className="mt-4 flex max-w-lg flex-wrap items-end gap-3">
-      <label className="flex-1 font-semibold">Correo del estudiante<input name="email" type="email" required maxLength={254} className={input} /></label>
+      <label className="flex-1 font-semibold">Código o correo del estudiante<input name="acceso" autoCapitalize="none" required maxLength={254} className={input} /></label>
       <Button variant="contorno" disabled={busy}>Vincular</Button>
       <p role="status" className="w-full font-semibold empty:hidden">{message}</p>
     </form>
@@ -139,7 +139,7 @@ function Assignments({ group, reload }: Props) {
     <details className="mt-2"><summary className={summary}>Asignar un kit</summary>
       {!kits.data ? <Load error={kits.error} retry={kits.load} /> : <form onSubmit={submit} className="mt-2 grid max-w-lg gap-4">
         <label className="font-semibold">Kit<select name="versionKitId" required defaultValue="" className={select}><option value="" disabled>Selecciona uno</option>{kits.data.map(k => <option key={k.id} value={k.versionId}>{k.titulo}</option>)}</select></label>
-        <label className="font-semibold">Para<select name="estudianteId" className={select}><option value="">Todo el grupo</option>{group.miembros.map(m => <option key={m.id} value={m.id}>{m.nombre} ({m.email})</option>)}</select></label>
+        <label className="font-semibold">Para<select name="estudianteId" className={select}><option value="">Todo el grupo</option>{group.miembros.map(m => <option key={m.id} value={m.id}>{m.nombre} ({m.acceso})</option>)}</select></label>
         <Button variant="principal" disabled={busy}>Asignar kit</Button>
         <p role="status" className="font-semibold empty:hidden">{message}</p>
       </form>}

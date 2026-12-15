@@ -49,7 +49,7 @@ erDiagram
 
 | Entidad | Clave / campos propuestos | Responsabilidad y RF |
 |---|---|---|
-| `Usuario` | `id`, `nombre`, `email`, `password_hash`, `estado`, `created_at` | Cuentas y perfiles: RF-001, 003, 005, 006 |
+| `Usuario` | `id`, `nombre`, `email` (opcional si hay código), `codigo` (único), `password_hash`, `estado`, `created_at` | Cuentas y perfiles: RF-001, 003, 005, 006 |
 | `Rol`, `Permiso`, `UsuarioRol` | `id`, `codigo`, claves de asociación | RBAC: RF-002 |
 | `TokenRecuperacion` | `id`, `usuario_id`, `token_hash`, `expira_at`, `usado_at` | Recuperación: RF-004 |
 | `RolPermiso` | `rol_id`, `permiso_id` | Permisos de cada rol: RF-002 |
@@ -106,7 +106,12 @@ Migraciones de `RoboKids-Academy-api`: `20261124000000_identity`, `2026112401000
 - Los modelos del Taller 3D se guardan como `Proyecto` de tipo `modelo3d`: piezas con forma, posición, giro, medidas (mm), color y grupo. La API valida formas, límites (±300 mm) y hasta 200 piezas.
 - Académico (fase 2): `asignatura`, `periodo` (cerrado congela sus datos), `curso` (con director), `matricula` (un curso por estudiante), `carga` (curso + asignatura + docente + intensidad), `item_evaluacion` (peso 1 a 100), `nota_parcial` (1,0 a 5,0), `logro`, `recomendacion` (parcial o boletín) y `plan_actividad`. La nota del periodo no se guarda: es el promedio ponderado de las actividades calificadas. `historial_nota` registra por disparador tanto las revisiones de Robótica como las notas parciales.
 - Mensajería: `mensaje` (remitente, destinatario, asunto, cuerpo, `respuesta_a_id` para el hilo y `leido_at`). Quién puede escribir a quién lo valida la API según el tipo de cuenta (estudiante, docente o administración): solo entre tipos distintos.
+- `reconocimiento`: insignia que la administración entrega a un docente (`docente_id`, `otorgado_por`, `tipo`, `motivo` opcional, `fecha`). Las insignias del colegio del estudiante no se guardan: se calculan de sus notas.
 - `usuario.clave_cifrada`: copia AES-256-GCM de la clave, solo para que la superadministración la consulte; la llave no está en la base y el acceso usa solo `password_hash`.
+- Comunicación: `tarea` (de una carga, con fecha de entrega), `tarea_estudiante` (lectura y enlace entregado), `circular` (numerada por año, con audiencia), `circular_lectura` y `evento_agenda` (sin curso = todo el colegio).
+- Asistencia: `falla` (carga, estudiante y fecha; una clase perdida), `excusa` (estudiante y día; pendiente, aceptada o rechazada) y `horario_atencion`. Los días de inasistencia no se guardan: se calculan de las fallas.
+- Gobierno escolar: `eleccion` (una por año y cargo; en preparación, abierta o cerrada), `candidato` (con su total de votos), `propuesta` (con avance) y `votante`. El voto es secreto: `votante` no guarda por quién ni cuándo se votó.
+- `foto_perfil`: hasta dos por persona, la vigente y la que espera autorización o fue rechazada. La imagen se guarda en la base.
 - Horario de clases: `horario_clase` (carga, día 1 = lunes a 6 = sábado, inicio y fin HH:MM). La API impide cruces dentro del curso y clases simultáneas del mismo docente. `grupo.horario`, `propuesta` y `solicitud` (horarios de Robótica) quedan sin uso; los permisos `horarios.proponer` y `horarios.autorizar` se retiraron.
 - `Evidencia` todavía no existe: `Entrega.enlace` guarda el enlace.
 - `Adjudicacion` es única por regla y estudiante. Una actividad admite una meta; no se puede retirar una validación con meta alcanzada.

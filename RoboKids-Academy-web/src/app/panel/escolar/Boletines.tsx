@@ -8,6 +8,7 @@ import { Logo } from '@/components/Logo'
 import { useApi } from '@/useApi'
 import { useAccount } from '../account'
 import { actual, delAnio, promedio, type Periodo, type ResumenCurso } from './academico/datos'
+import type { DatosAsistencia } from './Asistencia'
 import { Vacio, box, boton, campo } from './academico/ui'
 
 // Boletines e informes parciales con las notas reales. Solo la administración los imprime.
@@ -41,9 +42,10 @@ function Selector({ tipo }: { tipo: Tipo }) {
 
 function DelCurso({ cursoId, tipo }: { cursoId: string; tipo: Tipo }) {
   const { data, error, load } = useApi<ResumenCurso>(`/academic/courses/${cursoId}/summary`)
+  const asistencia = useApi<DatosAsistencia>('/school/attendance/courses/' + cursoId)
   const [periodoId, setPeriodoId] = useState('')
   const [estudianteId, setEstudianteId] = useState('todos')
-  if (!data) return <Load error={error} retry={load} />
+  if (!data || !asistencia.data) return <Load error={error || asistencia.error} retry={() => { void load(); void asistencia.load() }} />
   const periodos = delAnio(data.periodos)
   // El boletín es del último periodo cerrado; el informe parcial, del periodo en curso.
   const sugerido = tipo === 'boletin' ? periodos.filter(p => p.cerrado).at(-1) ?? actual(data.periodos) : actual(data.periodos)
@@ -68,7 +70,7 @@ function DelCurso({ cursoId, tipo }: { cursoId: string; tipo: Tipo }) {
     </div>
     {tipo === 'boletin' && !periodo.cerrado && <p className="rounded-xl bg-amarillo/40 p-3 font-semibold print:hidden">Este periodo sigue abierto: las notas todavía pueden cambiar.</p>}
     <div className="grid gap-8 print:block">
-      {lista.map(e => <Documento key={e.id} resumen={data} periodo={periodo} estudianteId={e.id} estudiante={e.nombre} tipo={tipo} />)}
+      {lista.map(e => <Documento key={e.id} resumen={data} asistencia={asistencia.data!} periodo={periodo} estudianteId={e.id} estudiante={e.nombre} tipo={tipo} />)}
     </div>
   </>
 }
@@ -76,11 +78,12 @@ function DelCurso({ cursoId, tipo }: { cursoId: string; tipo: Tipo }) {
 const th = 'px-3 py-2 text-left text-sm font-bold'
 const td = 'px-3 py-2 align-top'
 
-function Documento({ resumen, periodo, estudianteId, estudiante, tipo }: { resumen: ResumenCurso; periodo: Periodo; estudianteId: string; estudiante: string; tipo: Tipo }) {
+function Documento({ resumen, asistencia, periodo, estudianteId, estudiante, tipo }: { resumen: ResumenCurso; asistencia: DatosAsistencia; periodo: Periodo; estudianteId: string; estudiante: string; tipo: Tipo }) {
   const filas = resumen.asignaturas.map(a => {
     const datos = a.estudiantes.find(e => e.estudianteId === estudianteId)?.periodos[periodo.id]
     return { a, nota: datos?.nota ?? null, items: datos?.items ?? [], rec: tipo === 'boletin' ? datos?.recomendaciones.boletin : datos?.recomendaciones.parcial }
   })
+  const fallas = asistencia.estudiantes.find(e => e.id === estudianteId)?.fallas.filter(f => f.periodoId === periodo.id) ?? []
   const general = promedio(filas.map(f => f.nota))
   return <article className={box + ' break-after-page print:break-inside-avoid-page print:p-0 print:shadow-none'}>
     <header className="flex flex-wrap items-center gap-4 border-b-4 border-amarillo pb-4">
@@ -97,14 +100,14 @@ function Documento({ resumen, periodo, estudianteId, estudiante, tipo }: { resum
     </dl>
     <div className="relative mt-5 overflow-x-auto print:overflow-visible"><table className="w-full min-w-[36rem] border-collapse text-sm print:min-w-0">
       <thead><tr className="bg-azul text-blanco print:bg-transparent print:text-carbon">
-        <th className={th}>Asignatura</th><th className={th}>IH</th>
+        <th className={th}>Asignatura</th><th className={th}>IH</th><th className={th}>Fallas</th>
         {tipo === 'parcial' && <th className={th}>Calificadas</th>}
         <th className={th}>{tipo === 'boletin' ? 'Nota' : 'Nota parcial'}</th>
         <th className={th}>{tipo === 'boletin' ? 'Logros y recomendación' : 'Recomendación'}</th>
       </tr></thead>
       <tbody>{filas.map(({ a, nota, items, rec }) => <tr key={a.cargaId} className="border-b-2 border-cielo">
         <th scope="row" className={td + ' text-left font-semibold'}>{a.asignatura}<span className="block text-xs font-normal">{a.docente}</span></th>
-        <td className={td}>{a.intensidad}</td>
+        <td className={td}>{a.intensidad}</td><td className={td}>{fallas.filter(f => f.cargaId === a.cargaId).length}</td>
         {tipo === 'parcial' && <td className={td}>{items.filter(i => i.valor !== null).length} de {items.length}</td>}
         <td className={td}>{nota === null ? '—' : <><span className="font-extrabold">{formatGrade(nota)}</span><span className="block text-xs">{performance(nota)}</span></>}</td>
         <td className={td}>
@@ -113,6 +116,6 @@ function Documento({ resumen, periodo, estudianteId, estudiante, tipo }: { resum
         </td>
       </tr>)}</tbody>
     </table></div>
-    <p className="mt-4 text-xs text-carbon/70">Las fallas se agregarán cuando el módulo de asistencia tenga datos reales.</p>
+    <p className="mt-4 text-xs text-carbon/70">IH: intensidad horaria semanal. Las fallas son las clases perdidas en el periodo, con o sin excusa.</p>
   </article>
 }

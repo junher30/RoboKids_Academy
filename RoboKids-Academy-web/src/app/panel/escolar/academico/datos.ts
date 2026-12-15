@@ -53,3 +53,8 @@ export const promedio = (lista: (number | null | undefined)[]) => {
 }
 export const fecha = (iso: string | null, opts: Intl.DateTimeFormatOptions = { day: 'numeric', month: 'short' }) =>
   iso ? new Date(iso.slice(0, 10) + 'T12:00:00').toLocaleDateString('es-CO', opts) : ''
+/** Hoy en Colombia como «AAAA-MM-DD», igual que las fechas de la API. */
+export const hoy = () => new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Bogota' }).format(new Date())
+/** Día de Colombia de una fecha con hora. */
+export const diaDe = (iso: string) => new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Bogota' }).format(new Date(iso))
+export const DIAS = ['', 'Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes', 'Sábado']

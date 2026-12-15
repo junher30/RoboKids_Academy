@@ -26,7 +26,7 @@ export class StructureController {
       this.db.curso.findMany({ orderBy: { nombre: 'asc' }, select: { id: true, nombre: true, directorId: true, _count: { select: { matriculas: true } } } }),
       this.db.carga.findMany({ orderBy: [{ curso: { nombre: 'asc' } }, { asignatura: { nombre: 'asc' } }], select: { id: true, cursoId: true, asignaturaId: true, docenteId: true, intensidad: true } }),
       this.db.usuario.findMany({ where: { estado: 'habilitado', ...hasRole('profesor') }, orderBy: { nombre: 'asc' }, select: { id: true, nombre: true } }),
-      this.db.usuario.findMany({ where: { estado: 'habilitado', ...hasRole('estudiante') }, orderBy: { nombre: 'asc' }, select: { id: true, nombre: true, matricula: { select: { cursoId: true } } } }),
+      this.db.usuario.findMany({ where: { estado: 'habilitado', ...hasRole('estudiante') }, orderBy: { nombre: 'asc' }, select: { id: true, nombre: true, codigo: true, matricula: { select: { cursoId: true } } } }),
     ])
     return {
       asignaturas: asignaturas.map(({ _count, ...a }) => ({ ...a, cargas: _count.cargas })),
@@ -102,6 +102,24 @@ export class StructureController {
     if (await this.db.itemEvaluacion.count({ where: { carga: { cursoId: id } } })) throw new BadRequestException('El curso ya tiene actividades evaluativas; no se puede borrar.')
     const { count } = await this.db.curso.deleteMany({ where: { id } })
     if (!count) throw new NotFoundException('Este curso no existe.')
+  }
+
+  /** Mueve varios estudiantes a un curso, o los deja sin curso (cursoId nulo). Sirve para promover un curso completo. */
+  @Post('enrollments/move')
+  @HttpCode(200)
+  async move(@Body() body: unknown, @CurrentAccount() account: Account) {
+    const { estudiantes, cursoId } = fields(body)
+    if (!Array.isArray(estudiantes) || !estudiantes.length || estudiantes.length > 500) throw new BadRequestException('Elige entre 1 y 500 estudiantes.')
+    const ids = [...new Set(estudiantes.map(id => requiredId(id, 'Elige los estudiantes.')))]
+    const destino = cursoId === null ? null : await this.db.curso.findUnique({ where: { id: requiredId(cursoId, 'Elige el curso de destino.') }, select: { id: true, nombre: true } })
+    if (cursoId !== null && !destino) throw new NotFoundException('Este curso no existe.')
+    if (await this.db.usuario.count({ where: { id: { in: ids }, ...hasRole('estudiante') } }) !== ids.length) throw new NotFoundException('Uno de los estudiantes no existe.')
+    await this.db.$transaction([
+      this.db.matricula.deleteMany({ where: { estudianteId: { in: ids } } }),
+      ...(destino ? [this.db.matricula.createMany({ data: ids.map(estudianteId => ({ estudianteId, cursoId: destino.id })) })] : []),
+      this.db.eventoAuditoria.create({ data: { actorId: account.id, accion: 'mover', entidad: 'matricula', entidadId: destino?.id ?? ids[0]!, detalle: `${ids.length} · ${destino?.nombre ?? 'sin curso'}` } }),
+    ])
+    return { movidos: ids.length }
   }
 
   /** Matricula al estudiante en un curso, lo cambia de curso o lo retira (cursoId nulo). */

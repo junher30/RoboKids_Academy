@@ -15,42 +15,57 @@ enum EstadoUsuario {
 }
 
 model Usuario {
-  solicitudesHorario Grupo[]           @relation("SolicitudesHorario")
-  id                 String            @id @default(uuid()) @db.Uuid
-  nombre             String
-  email              String            @unique
-  passwordHash       String            @map("password_hash")
+  solicitudesHorario   Grupo[]           @relation("SolicitudesHorario")
+  id                   String            @id @default(uuid()) @db.Uuid
+  nombre               String
+  /// Opcional solo si tiene código.
+  email                String?           @unique
+  /// Código del colegio, con el que entran los estudiantes. En mayúsculas.
+  codigo               String?           @unique @db.VarChar(20)
+  passwordHash         String            @map("password_hash")
   /// Copia cifrada (AES-256-GCM) de la clave, solo para que la superadministración la consulte.
-  claveCifrada       String?           @map("clave_cifrada")
-  estado             EstadoUsuario     @default(habilitado)
+  claveCifrada         String?           @map("clave_cifrada")
+  estado               EstadoUsuario     @default(habilitado)
   /// Silenciada: entra, pero no puede enviar mensajes.
-  silenciado         Boolean           @default(false)
-  permisos           UsuarioPermiso[]  @relation("PermisosDirectos")
-  permisosOtorgados  UsuarioPermiso[]  @relation("PermisosOtorgados")
-  cambiosNota        HistorialNota[]
-  createdAt          DateTime          @default(now()) @map("created_at") @db.Timestamptz
-  roles              UsuarioRol[]
-  sesiones           Sesion[]
-  grupos             Grupo[]
-  membresias         MembresiaGrupo[]
-  asignaciones       Asignacion[]
-  entregas           Entrega[]
-  progresos          ProgresoEtapa[]
-  armados            ProgresoArmado[]
-  proyectos          Proyecto[]
-  evaluaciones       Evaluacion[]
-  progresoMetas      ProgresoMeta[]
-  adjudicaciones     Adjudicacion[]
-  eventos            EventoAuditoria[]
-  historialNotas     HistorialNota[]   @relation("HistorialEstudiante")
-  cursosDirigidos    Curso[]
-  matricula          Matricula?
-  cargas             Carga[]
-  notasParciales     NotaParcial[]     @relation("NotaEstudiante")
-  notasPuestas       NotaParcial[]     @relation("NotaProfesor")
-  recomendaciones    Recomendacion[]
-  mensajesEnviados   Mensaje[]         @relation("MensajeRemitente")
-  mensajesRecibidos  Mensaje[]         @relation("MensajeDestinatario")
+  silenciado           Boolean           @default(false)
+  permisos             UsuarioPermiso[]  @relation("PermisosDirectos")
+  permisosOtorgados    UsuarioPermiso[]  @relation("PermisosOtorgados")
+  cambiosNota          HistorialNota[]
+  createdAt            DateTime          @default(now()) @map("created_at") @db.Timestamptz
+  roles                UsuarioRol[]
+  sesiones             Sesion[]
+  grupos               Grupo[]
+  membresias           MembresiaGrupo[]
+  asignaciones         Asignacion[]
+  entregas             Entrega[]
+  progresos            ProgresoEtapa[]
+  armados              ProgresoArmado[]
+  proyectos            Proyecto[]
+  evaluaciones         Evaluacion[]
+  progresoMetas        ProgresoMeta[]
+  adjudicaciones       Adjudicacion[]
+  eventos              EventoAuditoria[]
+  historialNotas       HistorialNota[]   @relation("HistorialEstudiante")
+  cursosDirigidos      Curso[]
+  matricula            Matricula?
+  cargas               Carga[]
+  notasParciales       NotaParcial[]     @relation("NotaEstudiante")
+  notasPuestas         NotaParcial[]     @relation("NotaProfesor")
+  recomendaciones      Recomendacion[]
+  mensajesEnviados     Mensaje[]         @relation("MensajeRemitente")
+  mensajesRecibidos    Mensaje[]         @relation("MensajeDestinatario")
+  reconocimientos      Reconocimiento[]  @relation("ReconocimientoDocente")
+  tareas               TareaEstudiante[]
+  circulares           Circular[]
+  circularesLeidas     CircularLectura[]
+  eventosAgenda        EventoAgenda[]
+  fallas               Falla[]
+  excusas              Excusa[]
+  atencion             HorarioAtencion[]
+  candidaturas         Candidato[]
+  votaciones           Votante[]
+  fotos                FotoPerfil[]
+  reconocimientosDados Reconocimiento[]  @relation("ReconocimientoAutor")
 
   @@map("usuario")
 }
@@ -116,6 +131,21 @@ model Sesion {
 
   @@index([usuarioId])
   @@map("sesion")
+}
+
+/// Insignia que la administración entrega a un docente.
+model Reconocimiento {
+  id          String   @id @default(uuid()) @db.Uuid
+  docenteId   String   @map("docente_id") @db.Uuid
+  otorgadoPor String   @map("otorgado_por") @db.Uuid
+  tipo        String   @db.VarChar(30)
+  motivo      String?  @db.VarChar(160)
+  fecha       DateTime @default(now()) @db.Timestamptz
+  docente     Usuario  @relation("ReconocimientoDocente", fields: [docenteId], references: [id], onDelete: Cascade)
+  autor       Usuario  @relation("ReconocimientoAutor", fields: [otorgadoPor], references: [id], onDelete: Restrict)
+
+  @@index([docenteId, fecha(sort: Desc)], map: "reconocimiento_docente_idx")
+  @@map("reconocimiento")
 }
 
 model IntentoAcceso {
@@ -286,7 +316,6 @@ model ProgresoEtapa {
   @@map("progreso_etapa")
 }
 
-
 model Proyecto {
   id           String            @id @default(uuid()) @db.Uuid
   estudianteId String            @map("estudiante_id") @db.Uuid
@@ -330,7 +359,7 @@ model Evaluacion {
 
 /// Lo llena un trigger de la base de datos cada vez que cambia una nota.
 model HistorialNota {
-  id           String     @id @default(uuid()) @db.Uuid
+  id           String          @id @default(uuid()) @db.Uuid
   /// Una fila viene de una revisión de Robótica (evaluacion) o de una actividad evaluativa (item), nunca de las dos.
   evaluacionId String?         @map("evaluacion_id") @db.Uuid
   itemId       String?         @map("item_id") @db.Uuid
@@ -452,13 +481,13 @@ model Asignatura {
 }
 
 model Periodo {
-  id              String          @id @default(uuid()) @db.Uuid
+  id              String           @id @default(uuid()) @db.Uuid
   anio            Int
   numero          Int
-  nombre          String          @db.VarChar(40)
-  inicio          DateTime        @db.Date
-  fin             DateTime        @db.Date
-  cerrado         Boolean         @default(false)
+  nombre          String           @db.VarChar(40)
+  inicio          DateTime         @db.Date
+  fin             DateTime         @db.Date
+  cerrado         Boolean          @default(false)
   items           ItemEvaluacion[]
   logros          Logro[]
   recomendaciones Recomendacion[]
@@ -469,12 +498,13 @@ model Periodo {
 }
 
 model Curso {
-  id         String      @id @default(uuid()) @db.Uuid
-  nombre     String      @unique @db.VarChar(40)
-  directorId String?     @map("director_id") @db.Uuid
-  director   Usuario?    @relation(fields: [directorId], references: [id], onDelete: SetNull)
+  id         String         @id @default(uuid()) @db.Uuid
+  nombre     String         @unique @db.VarChar(40)
+  directorId String?        @map("director_id") @db.Uuid
+  director   Usuario?       @relation(fields: [directorId], references: [id], onDelete: SetNull)
   matriculas Matricula[]
   cargas     Carga[]
+  eventos    EventoAgenda[]
 
   @@map("curso")
 }
@@ -504,6 +534,8 @@ model Carga {
   recomendaciones Recomendacion[]
   plan            PlanActividad[]
   horario         HorarioClase[]
+  tareas          Tarea[]
+  fallas          Falla[]
 
   @@unique([cursoId, asignaturaId])
   @@index([docenteId])
@@ -616,4 +648,175 @@ model HorarioClase {
 
   @@index([cargaId], map: "horario_clase_carga_idx")
   @@map("horario_clase")
+}
+
+// ——— Fases 3 a 6: vida escolar ———
+
+model Tarea {
+  id          String            @id @default(uuid()) @db.Uuid
+  cargaId     String            @map("carga_id") @db.Uuid
+  titulo      String            @db.VarChar(120)
+  detalle     String            @db.VarChar(2000)
+  entrega     DateTime          @db.Date
+  createdAt   DateTime          @default(now()) @map("created_at") @db.Timestamptz
+  carga       Carga             @relation(fields: [cargaId], references: [id], onDelete: Cascade)
+  estudiantes TareaEstudiante[]
+
+  @@index([cargaId, entrega], map: "tarea_carga_idx")
+  @@map("tarea")
+}
+
+/// Lectura y entrega de cada estudiante. Entregar implica haber leído.
+model TareaEstudiante {
+  tareaId      String    @map("tarea_id") @db.Uuid
+  estudianteId String    @map("estudiante_id") @db.Uuid
+  leidaAt      DateTime  @default(now()) @map("leida_at") @db.Timestamptz
+  enlace       String?   @db.VarChar(2000)
+  entregadaAt  DateTime? @map("entregada_at") @db.Timestamptz
+  tarea        Tarea     @relation(fields: [tareaId], references: [id], onDelete: Cascade)
+  estudiante   Usuario   @relation(fields: [estudianteId], references: [id], onDelete: Cascade)
+
+  @@id([tareaId, estudianteId])
+  @@index([estudianteId], map: "tarea_estudiante_estudiante_idx")
+  @@map("tarea_estudiante")
+}
+
+model Circular {
+  id        String            @id @default(uuid()) @db.Uuid
+  anio      Int               @db.SmallInt
+  numero    Int               @db.SmallInt
+  titulo    String            @db.VarChar(120)
+  cuerpo    String            @db.VarChar(4000)
+  audiencia String            @db.VarChar(12)
+  autorId   String            @map("autor_id") @db.Uuid
+  createdAt DateTime          @default(now()) @map("created_at") @db.Timestamptz
+  autor     Usuario           @relation(fields: [autorId], references: [id], onDelete: Restrict)
+  lecturas  CircularLectura[]
+
+  @@unique([anio, numero])
+  @@map("circular")
+}
+
+model CircularLectura {
+  circularId String   @map("circular_id") @db.Uuid
+  usuarioId  String   @map("usuario_id") @db.Uuid
+  fecha      DateTime @default(now()) @db.Timestamptz
+  circular   Circular @relation(fields: [circularId], references: [id], onDelete: Cascade)
+  usuario    Usuario  @relation(fields: [usuarioId], references: [id], onDelete: Cascade)
+
+  @@id([circularId, usuarioId])
+  @@map("circular_lectura")
+}
+
+/// Sin curso, el evento es de todo el colegio.
+model EventoAgenda {
+  id      String   @id @default(uuid()) @db.Uuid
+  fecha   DateTime @db.Date
+  titulo  String   @db.VarChar(120)
+  cursoId String?  @map("curso_id") @db.Uuid
+  autorId String   @map("autor_id") @db.Uuid
+  curso   Curso?   @relation(fields: [cursoId], references: [id], onDelete: Cascade)
+  autor   Usuario  @relation(fields: [autorId], references: [id], onDelete: Restrict)
+
+  @@index([fecha], map: "evento_agenda_fecha_idx")
+  @@map("evento_agenda")
+}
+
+/// Una clase perdida. El día con al menos una falla es una inasistencia.
+model Falla {
+  cargaId      String   @map("carga_id") @db.Uuid
+  estudianteId String   @map("estudiante_id") @db.Uuid
+  fecha        DateTime @db.Date
+  carga        Carga    @relation(fields: [cargaId], references: [id], onDelete: Cascade)
+  estudiante   Usuario  @relation(fields: [estudianteId], references: [id], onDelete: Cascade)
+
+  @@id([cargaId, estudianteId, fecha])
+  @@index([estudianteId, fecha], map: "falla_estudiante_idx")
+  @@map("falla")
+}
+
+model Excusa {
+  estudianteId String   @map("estudiante_id") @db.Uuid
+  fecha        DateTime @db.Date
+  motivo       String   @db.VarChar(200)
+  estado       String   @default("pendiente") @db.VarChar(10)
+  estudiante   Usuario  @relation(fields: [estudianteId], references: [id], onDelete: Cascade)
+
+  @@id([estudianteId, fecha])
+  @@map("excusa")
+}
+
+model HorarioAtencion {
+  id        String  @id @default(uuid()) @db.Uuid
+  docenteId String  @map("docente_id") @db.Uuid
+  dia       Int     @db.SmallInt
+  inicio    String  @db.VarChar(5)
+  fin       String  @db.VarChar(5)
+  lugar     String  @db.VarChar(80)
+  docente   Usuario @relation(fields: [docenteId], references: [id], onDelete: Cascade)
+
+  @@map("horario_atencion")
+}
+
+model Eleccion {
+  id          String      @id @default(uuid()) @db.Uuid
+  anio        Int         @db.SmallInt
+  cargo       String      @db.VarChar(12)
+  estado      String      @default("preparacion") @db.VarChar(12)
+  votosBlanco Int         @default(0) @map("votos_blanco")
+  cerradaAt   DateTime?   @map("cerrada_at") @db.Timestamptz
+  candidatos  Candidato[]
+  votantes    Votante[]
+
+  @@unique([anio, cargo])
+  @@map("eleccion")
+}
+
+model Candidato {
+  id           String      @id @default(uuid()) @db.Uuid
+  eleccionId   String      @map("eleccion_id") @db.Uuid
+  estudianteId String      @map("estudiante_id") @db.Uuid
+  votos        Int         @default(0)
+  eleccion     Eleccion    @relation(fields: [eleccionId], references: [id], onDelete: Cascade)
+  estudiante   Usuario     @relation(fields: [estudianteId], references: [id], onDelete: Cascade)
+  propuestas   Propuesta[]
+
+  @@unique([eleccionId, estudianteId])
+  @@map("candidato")
+}
+
+model Propuesta {
+  id          String    @id @default(uuid()) @db.Uuid
+  candidatoId String    @map("candidato_id") @db.Uuid
+  texto       String    @db.VarChar(160)
+  orden       Int       @db.SmallInt
+  avance      Int       @default(0) @db.SmallInt
+  candidato   Candidato @relation(fields: [candidatoId], references: [id], onDelete: Cascade)
+
+  @@map("propuesta")
+}
+
+/// Quién votó, sin decir por quién ni cuándo.
+model Votante {
+  eleccionId   String   @map("eleccion_id") @db.Uuid
+  estudianteId String   @map("estudiante_id") @db.Uuid
+  eleccion     Eleccion @relation(fields: [eleccionId], references: [id], onDelete: Cascade)
+  estudiante   Usuario  @relation(fields: [estudianteId], references: [id], onDelete: Cascade)
+
+  @@id([eleccionId, estudianteId])
+  @@map("votante")
+}
+
+/// La vigente y, a la vez, otra que espera autorización o fue rechazada.
+model FotoPerfil {
+  usuarioId String   @map("usuario_id") @db.Uuid
+  vigente   Boolean
+  rechazada Boolean  @default(false)
+  imagen    Bytes
+  tipo      String   @db.VarChar(20)
+  fecha     DateTime @default(now()) @db.Timestamptz
+  usuario   Usuario  @relation(fields: [usuarioId], references: [id], onDelete: Cascade)
+
+  @@id([usuarioId, vigente])
+  @@map("foto_perfil")
 }

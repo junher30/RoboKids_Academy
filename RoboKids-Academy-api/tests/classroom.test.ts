@@ -59,7 +59,7 @@ test('CP-004, CP-007, CP-008: crear grupos exige rol y nombre', async () => {
 
 test('CP-009, CP-012: otro profesor no lee ni modifica el grupo', async () => {
   for (const [method, path, body] of [
-    ['GET', ''], ['PATCH', '', { nombre: 'Y' }], ['POST', '/members', { email: 'ana@classroom.test' }], ['DELETE', '/members/' + ids.ana],
+    ['GET', ''], ['PATCH', '', { nombre: 'Y' }], ['POST', '/members', { acceso: 'ana@classroom.test' }], ['DELETE', '/members/' + ids.ana],
     ['POST', '/assignments', { versionKitId: ids.publicado }], ['POST', '/activities', {}], ['GET', '/activities'],
   ] as const) assert.equal((await call('ajeno', method, '/groups/' + group + path, body)).status, 403, method + path)
   assert.equal((await db.grupo.findUniqueOrThrow({ where: { id: group } })).nombre, 'Robótica 5A')
@@ -67,7 +67,7 @@ test('CP-009, CP-012: otro profesor no lee ni modifica el grupo', async () => {
 })
 
 test('CP-050, CP-051: vincular solo estudiantes habilitados', async () => {
-  const add = (email: string) => call('tutor', 'POST', `/groups/${group}/members`, { email })
+  const add = (email: string) => call('tutor', 'POST', `/groups/${group}/members`, { acceso: email })
   assert.equal((await add(' ANA@classroom.test ')).status, 201)
   assert.equal((await add('ana@classroom.test')).status, 201)
   for (const email of ['baja@classroom.test', 'ajeno@classroom.test', 'nadie@classroom.test']) assert.equal((await add(email)).status, 404)

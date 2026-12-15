@@ -7,6 +7,7 @@ import { isDuplicate } from '../errors.js'
 import { CurrentAccount, RequirePermission } from '../identity/access.guard.js'
 import type { Account } from '../identity/auth.service.js'
 import { withGrade } from '../assessments/grade.js'
+import { accessOf, byAccess } from '../identity/access-id.js'
 import { fields, requiredId, requiredText } from '../validation.js'
 
 const nameMessage = 'Escribe un nombre de hasta 80 caracteres.'
@@ -39,7 +40,7 @@ export class GroupsController {
   @Get(':id')
   async detail(@Param('id', ParseUUIDPipe) id: string, @CurrentAccount() account: Account) {
     await this.assertOwn(id, account)
-    const person = { select: { id: true, nombre: true, email: true } }
+    const person = { select: { id: true, nombre: true, email: true, codigo: true } }
     const { miembros, asignaciones, ...group } = await this.db.grupo.findUniqueOrThrow({
       where: { id },
       select: {
@@ -52,7 +53,7 @@ export class GroupsController {
       },
     })
     return {
-      ...group, miembros: miembros.map(m => m.estudiante),
+      ...group, miembros: miembros.map(({ estudiante: e }) => ({ id: e.id, nombre: e.nombre, acceso: accessOf(e) })),
       asignaciones: asignaciones.map(a => ({ id: a.id, kit: a.versionKit!.kit.titulo, version: a.versionKit!.numero, estudiante: a.estudiante?.nombre ?? null })),
     }
   }
@@ -60,14 +61,14 @@ export class GroupsController {
   @Post(':id/members')
   async addMember(@Param('id', ParseUUIDPipe) id: string, @Body() body: unknown, @CurrentAccount() account: Account) {
     await this.assertOwn(id, account)
-    const email = requiredText(fields(body).email, 254, 'Escribe el correo del estudiante.').toLowerCase()
+    const acceso = requiredText(fields(body).acceso, 254, 'Escribe el código o el correo del estudiante.')
     const student = await this.db.usuario.findFirst({
-      where: { email, estado: 'habilitado', roles: { some: { rol: { codigo: 'estudiante' } } } }, select: { id: true, nombre: true, email: true },
+      where: { ...byAccess(acceso), estado: 'habilitado', roles: { some: { rol: { codigo: 'estudiante' } } } }, select: { id: true, nombre: true, email: true, codigo: true },
     })
-    if (!student) throw new NotFoundException('No hay un estudiante habilitado con ese correo.')
+    if (!student) throw new NotFoundException('No hay un estudiante habilitado con ese código o correo.')
     // Vincular de nuevo a la misma persona no cambia nada.
     await this.db.membresiaGrupo.createMany({ data: [{ grupoId: id, estudianteId: student.id }], skipDuplicates: true })
-    return student
+    return { id: student.id, nombre: student.nombre, acceso: accessOf(student) }
   }
 
   // Solo retira el acceso al grupo: entregas e insignias se conservan.

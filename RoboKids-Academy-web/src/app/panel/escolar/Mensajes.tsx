@@ -41,7 +41,7 @@ export function Mensajes() {
   const account = useAccount()
   const [carpeta, setCarpeta] = useState<Carpeta>('recibidos')
   const [abierto, setAbierto] = useState<string | null>(null)
-  const [nuevo, setNuevo] = useState<{ para?: string; asunto?: string; respuestaA?: string } | null>(null)
+  const [nuevo, setNuevo] = useState<{ para?: Pick<Persona, 'id' | 'nombre'>; asunto?: string; respuestaA?: string } | null>(null)
   const { data, error, load } = useApi<Bandeja>('/messages' + (carpeta === 'enviados' ? '?carpeta=enviados' : ''))
 
   function cambiar(c: Carpeta) { setCarpeta(c); setAbierto(null); setNuevo(null) }
@@ -80,7 +80,7 @@ export function Mensajes() {
       <section className={box + ' min-w-0 break-words'} aria-live="polite">
         {nuevo ? <Redactar key={JSON.stringify(nuevo)} inicial={nuevo} onCancel={() => setNuevo(null)} onSent={enviado} />
           : abierto ? <Leer key={abierto} id={abierto} onLeido={load} onResponder={d => setNuevo({
-            para: d.enviado ? d.para.id : d.de.id, asunto: d.asunto.startsWith('Re: ') ? d.asunto : 'Re: ' + d.asunto, respuestaA: d.id,
+            para: d.enviado ? d.para : d.de, asunto: d.asunto.startsWith('Re: ') ? d.asunto : 'Re: ' + d.asunto, respuestaA: d.id,
           })} />
           : <p className="text-lg">{carpeta === 'recibidos' ? `Elige un mensaje para leerlo. Tienes ${data.sinLeer} sin leer.` : 'Elige un mensaje enviado para verlo.'}</p>}
       </section>
@@ -108,33 +108,33 @@ function Leer({ id, onLeido, onResponder }: { id: string; onLeido: () => void; o
   </>
 }
 
-function Redactar({ inicial, onCancel, onSent }: { inicial: { para?: string; asunto?: string; respuestaA?: string }; onCancel: () => void; onSent: () => void }) {
-  const { data: contactos, error, load } = useApi<Persona[]>('/messages/contacts')
+function Redactar({ inicial, onCancel, onSent }: { inicial: { para?: Pick<Persona, 'id' | 'nombre'>; asunto?: string; respuestaA?: string }; onCancel: () => void; onSent: () => void }) {
+  const [q, setQ] = useState(''), [busca, setBusca] = useState('')
+  const [para, setPara] = useState<Pick<Persona, 'id' | 'nombre'> | undefined>(inicial.para)
+  useEffect(() => { const t = setTimeout(() => setBusca(q.trim()), 250); return () => clearTimeout(t) }, [q])
+  const { data: contactos, error, load } = useApi<{ total: number; personas: Persona[] }>('/messages/contacts?q=' + encodeURIComponent(busca))
   const [problema, setProblema] = useState('')
   const [enviando, setEnviando] = useState(false)
   async function enviar(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
+    if (!para) return setProblema('Elige a quién escribir.')
     const form = new FormData(event.currentTarget)
     setProblema(''); setEnviando(true)
     try {
-      await api('/messages', { para: form.get('para'), asunto: form.get('asunto'), cuerpo: form.get('cuerpo'), respuestaA: inicial.respuestaA ?? null })
+      await api('/messages', { para: para.id, asunto: form.get('asunto'), cuerpo: form.get('cuerpo'), respuestaA: inicial.respuestaA ?? null })
       onSent()
     } catch (e) {
       setProblema(e instanceof ApiError ? e.message : 'No se pudo enviar. Intenta de nuevo.')
     } finally { setEnviando(false) }
   }
-  if (!contactos) return <Load error={error} retry={load} />
-  const grupos = [...new Set(contactos.map(c => c.tipo ?? 'Otros'))]
   return <form onSubmit={enviar} className="grid gap-4">
     <h2 className="text-2xl font-extrabold text-azul">{inicial.respuestaA ? 'Responder' : 'Nuevo mensaje'}</h2>
-    <label className="font-semibold">Para
-      <select name="para" required defaultValue={inicial.para ?? ''} disabled={!!inicial.respuestaA} className={campo}>
-        <option value="" disabled>Elige a quién escribir</option>
-        {grupos.map(g => <optgroup key={g} label={g}>{contactos.filter(c => (c.tipo ?? 'Otros') === g).map(c => <option key={c.id} value={c.id}>{c.nombre}</option>)}</optgroup>)}
-      </select>
-    </label>
-    {/* Un select deshabilitado no se envía: en una respuesta el destinatario va oculto. */}
-    {inicial.respuestaA && <input type="hidden" name="para" value={inicial.para} />}
+    {para ? <p className="flex flex-wrap items-center gap-3 font-semibold">Para: {para.nombre}{!inicial.respuestaA && <button type="button" className={botonSuave} onClick={() => setPara(undefined)}>Cambiar</button>}</p>
+      : <div><label className="font-semibold">Para<input type="search" value={q} onChange={e => setQ(e.target.value)} onKeyDown={e => { if (e.key === 'Enter') e.preventDefault() }} placeholder="Busca por nombre" autoComplete="off" className={campo} /></label>
+        {!contactos ? <div className="mt-2"><Load error={error} retry={load} /></div> : <>
+          <ul aria-label="Personas" className="mt-2 max-h-60 overflow-y-auto rounded-xl border-2 border-cielo">{contactos.personas.map(c => <li key={c.id}><button type="button" onClick={() => { setPara(c); setProblema('') }} className="flex min-h-11 w-full flex-wrap items-center justify-between gap-x-3 px-4 py-2 text-left font-semibold hover:bg-cielo">{c.nombre}<span className="text-sm font-normal">{c.tipo}</span></button></li>)}</ul>
+          <p role="status" className="mt-1 text-sm">{contactos.total === 0 ? 'Nadie coincide con la búsqueda.' : contactos.total > contactos.personas.length ? `Se muestran ${contactos.personas.length} de ${contactos.total}. Escribe el nombre para encontrar a alguien.` : ''}</p></>}
+      </div>}
     <label className="font-semibold">Asunto<input name="asunto" required maxLength={120} defaultValue={inicial.asunto} className={campo} /></label>
     <label className="font-semibold">Mensaje<textarea name="cuerpo" required rows={6} maxLength={4000} className={campo + ' py-2'} /></label>
     {problema && <p role="alert" className="rounded-xl border-2 border-rojo p-3 font-semibold">{problema}</p>}

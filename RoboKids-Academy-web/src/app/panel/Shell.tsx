@@ -4,12 +4,12 @@ import Link from 'next/link'
 import { usePathname, useRouter } from 'next/navigation'
 import { useEffect, useState, type ReactNode, useRef } from 'react'
 import { api, type Account } from '@/api'
+import { Avatar } from '@/components/Avatar'
 import { Icon, type IconName } from '@/components/Icon'
 import { Load } from '@/components/Load'
 import { Logo } from '@/components/Logo'
 import { useApi } from '@/useApi'
-import { AccountContext } from './account'
-import { isDemo } from './escolar/simulacion'
+import { AccountContext, RefreshContext, isDemo } from './account'
 import { adminItems, roboticaItems, schoolGroupsFor } from './menu'
 
 const pill = 'press relative flex min-h-11 w-full items-center gap-3 rounded-xl px-3 py-2 text-left font-semibold'
@@ -38,7 +38,7 @@ function Menu({ account, path, onNavigate }: { account: Account; path: string; o
   const [adminOpen, setAdminOpen] = useState(true)
   const inSchool = path.startsWith('/panel/escolar')
   const [roboticaOpen, setRoboticaOpen] = useState(true)
-  // En las cuentas de demostración la plataforma escolar tiene datos simulados: se muestra abierta.
+  // En las cuentas de demostración la plataforma escolar se muestra abierta.
   const [schoolOpen, setSchoolOpen] = useState(inSchool || isDemo(account.email))
   // Activo si es la página o una subpágina; «/escolar/notas» no marca «/escolar/notas-parciales».
   const active = (href: string) => href === '/panel' ? path === href : path === href || path.startsWith(href + '/')
@@ -93,12 +93,11 @@ export function Shell({ children }: { children: ReactNode }) {
     } catch { setProblem('No se pudo cerrar la sesión. Intenta de nuevo.'); setBusy(false) }
   }
 
-  const initials = account?.nombre.split(/\s+/).slice(0, 2).map(w => w[0]).join('').toUpperCase()
   const side = <div className="flex h-full flex-col">
-    <div className="mx-3 mt-4 flex items-center gap-3 rounded-2xl bg-blanco/8 p-3">
-      <span className="grid size-10 shrink-0 place-items-center rounded-full bg-amarillo font-extrabold text-carbon">{initials}</span>
-      <span className="min-w-0 leading-tight"><span className="block truncate font-bold text-blanco">{account?.nombre}</span><span className="block truncate text-sm text-blanco/75 capitalize">{account?.roles.join(', ')}</span></span>
-    </div>
+    {account && <Link href="/panel/escolar/foto-de-perfil" onClick={() => setDrawer(false)} aria-label={`${account.nombre}: cambiar mi foto de perfil`} className="press mx-3 mt-4 flex items-center gap-3 rounded-2xl bg-blanco/8 p-3 hover:bg-blanco/15">
+      <Avatar id={account.id} name={account.nombre} version={account.foto} />
+      <span className="min-w-0 leading-tight"><span className="block truncate font-bold text-blanco">{account.nombre}</span><span className="block truncate text-sm text-blanco/75 capitalize">{account.roles.join(', ')}</span></span>
+    </Link>}
     {account && <Menu account={account} path={path} onNavigate={() => setDrawer(false)} />}
     <p className="mt-auto px-6 pb-6 text-xs text-blanco/60">RoboKids Academy</p>
   </div>
@@ -120,7 +119,7 @@ export function Shell({ children }: { children: ReactNode }) {
         {account && <aside className="hidden bg-azul lg:block print:hidden"><div className="sticky top-[4.75rem] h-[calc(100dvh-4.75rem)] overflow-y-auto">{side}</div></aside>}
         <main id="contenido" tabIndex={-1} className="mx-auto w-full max-w-6xl min-w-0 px-5 pt-8 pb-16 outline-none">
           {problem && <p role="alert" className="mb-4 font-semibold">{problem}</p>}
-          {account ? <AccountContext value={account}>{children}</AccountContext> : <Load error={error} retry={load} />}
+          {account ? <AccountContext value={account}><RefreshContext value={load}>{children}</RefreshContext></AccountContext> : <Load error={error} retry={load} />}
         </main>
       </div>
       {account && <div className={`fixed inset-0 z-40 lg:hidden print:hidden ${drawer ? '' : 'pointer-events-none'}`} aria-hidden={!drawer}>

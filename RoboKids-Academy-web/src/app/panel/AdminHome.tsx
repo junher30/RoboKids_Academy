@@ -4,19 +4,22 @@ import Link from 'next/link'
 import { Icon, type IconName } from '@/components/Icon'
 import { useApi } from '@/useApi'
 import { useAccount } from './account'
-import type { User } from './admin/cuentas/Cuentas'
+import type { Resumen } from './admin/cuentas/Cuentas'
 
 /** Inicio de la administración: el estado de las cuentas y accesos a sus herramientas. */
 export function AdminHome() {
   const { permisos } = useAccount()
-  const { data } = useApi<User[]>('/admin/users')
-  const n = (test: (u: User) => boolean) => data ? data.filter(test).length : '…'
+  const { data } = useApi<Resumen>('/admin/users/summary')
   const stats: [string, number | string][] = [
-    ['Docentes', n(u => u.roles.includes('profesor'))], ['Estudiantes', n(u => u.roles.includes('estudiante'))],
-    ['Administrativos', n(u => u.roles.includes('administrador'))], ['Silenciadas', n(u => u.silenciado)], ['Suspendidas', n(u => u.estado === 'deshabilitado')],
+    ['Docentes', data?.docentes ?? '…'], ['Estudiantes', data?.estudiantes ?? '…'],
+    ['Administrativos', data?.administrativos ?? '…'], ['Silenciadas', data?.silenciadas ?? '…'], ['Suspendidas', data?.suspendidas ?? '…'],
   ]
   const tools: [string, string, string, IconName][] = [
     ['/panel/admin/cuentas', 'Cuentas y permisos', 'Crear cuentas, otorgar permisos, silenciar o suspender.', 'usuarios'],
+    ...(permisos.includes('usuarios.administrar')
+      ? [['/panel/admin/reconocimientos', 'Reconocimientos', 'Entregar insignias a los docentes.', 'logros'] as [string, string, string, IconName]] : []),
+    ...(permisos.includes('usuarios.administrar') && permisos.includes('academico.administrar')
+      ? [['/panel/admin/importar', 'Importar estudiantes', 'Crear las cuentas con una lista de Excel.', 'mas'] as [string, string, string, IconName]] : []),
     ...(permisos.includes('academico.administrar')
       ? [['/panel/escolar/horario-clases', 'Horarios de clase', 'Buscar un grado y registrar su horario.', 'horario'] as [string, string, string, IconName]] : []),
     ...(permisos.includes('historial.ver') ? [['/panel/admin/historial', 'Historial', 'Cambios de notas y acciones de administración.', 'historial'] as [string, string, string, IconName]] : []),

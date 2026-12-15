@@ -60,7 +60,7 @@ test('Cada tipo de cuenta solo escribe a los otros dos tipos', async () => {
 })
 
 test('Los contactos respetan la misma regla', async () => {
-  const tipos = async (email: string) => new Set((await call(email, 'GET', '/messages/contacts')).data.map((c: { tipo: string }) => c.tipo))
+  const tipos = async (email: string) => new Set((await call(email, 'GET', '/messages/contacts')).data.personas.map((c: { tipo: string }) => c.tipo))
   assert.deepEqual(await tipos('ana@example.test'), new Set(['Docente', 'Administración']))
   assert.deepEqual(await tipos('profe@example.test'), new Set(['Estudiante', 'Administración']))
   assert.deepEqual(await tipos('admin@example.test'), new Set(['Estudiante', 'Docente']))

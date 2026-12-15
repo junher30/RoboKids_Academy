@@ -2,8 +2,7 @@
 
 import Link from 'next/link'
 import { useMemo } from 'react'
-import type { Assignment, KitSummary, RewardsData } from '@/api'
-import { Badge } from '@/components/Badge'
+import type { Assignment, KitSummary } from '@/api'
 import { GradeChip, formatGrade, performance } from '@/components/Grade'
 import { buttonClass } from '@/components/Button'
 import { KitArt } from '@/components/KitArt'
@@ -15,7 +14,6 @@ import { useApi } from '@/useApi'
 export function StudentHome() {
   const kits = useApi<KitSummary[]>('/kits')
   const learning = useApi<Assignment[]>('/learning')
-  const rewards = useApi<RewardsData>('/rewards/me')
   const escena = useMemo(() => crearEscena(retos[3]), [])
   const pending = learning.data?.flatMap(a => a.actividades.map(task => ({ ...task, grupo: a.grupo }))).filter(a => !a.entrega)
   const started = kits.data?.filter(k => k.completadas > 0 && k.completadas < k.etapas)
@@ -65,20 +63,13 @@ export function StudentHome() {
       <div className="mx-auto w-full max-w-md"><Stage escena={escena} estado={escena.inicio} /></div>
     </section>
 
-    <div className="mt-10 grid gap-10 md:grid-cols-2">
+    <div className="mt-10">
       <section>
         <h2 className="text-2xl font-extrabold">Actividades por entregar</h2>
         {!pending ? <div className="mt-4"><Load error={learning.error} retry={learning.load} /></div> : pending.length === 0 ? <p className="mt-3">No tienes actividades por entregar.</p>
           : <ul className="mt-3 divide-y-2 divide-gris border-y-2 border-gris">{pending.map(a => <li key={a.id}>
             <Link className="group block py-4" href="/panel/actividades"><span className="font-bold break-words underline-offset-4 group-hover:text-purpura group-hover:underline">{a.titulo}</span><span className="block text-sm">{a.grupo}</span></Link>
           </li>)}</ul>}
-      </section>
-      <section>
-        <h2 className="text-2xl font-extrabold">Mis insignias</h2>
-        {!rewards.data ? <div className="mt-4"><Load error={rewards.error} retry={rewards.load} /></div>
-          : rewards.data.insignias.length === 0 ? <p className="mt-3">Entrega una actividad con meta para ganar tu primera insignia.</p>
-          : <ul className="mt-4 flex flex-wrap gap-4">{rewards.data.insignias.slice(0, 4).map(i => <li key={i.id} className="w-24 text-center text-sm font-semibold break-words"><span className="flex justify-center"><Badge earned /></span>{i.nombre}</li>)}</ul>}
-        <Link href="/panel/escolar/logros" className="mt-3 inline-flex min-h-11 items-center font-bold text-azul underline underline-offset-4 hover:text-purpura">Ver mis logros</Link>
       </section>
     </div>
 

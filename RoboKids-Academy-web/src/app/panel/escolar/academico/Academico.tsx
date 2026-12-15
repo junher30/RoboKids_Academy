@@ -2,11 +2,11 @@
 
 import Link from 'next/link'
 import { useState } from 'react'
-import { Icon } from '@/components/Icon'
 import { Load } from '@/components/Load'
 import { useApi } from '@/useApi'
 import { useAccount } from '../../account'
-import { isDemo } from '../simulacion'
+import { EtiquetaDemo } from '../EtiquetaDemo'
+import { TodasLasInsignias } from '../TodasLasInsignias'
 import { actual, delAnio, type Periodo } from './datos'
 import { Carga, VistaDocente } from './Docente'
 import { VistaEstudiante } from './Estudiante'
@@ -16,12 +16,16 @@ import { Pestanas, Vacio, campo } from './ui'
 export function Academico({ slug }: { slug: string }) {
   const account = useAccount()
   const has = (p: string) => account.permisos.includes(p)
+  const [vista, setVista] = useState<'mios' | 'todas'>('mios')
+  const todas = slug === 'logros' && vista === 'todas'
   return <>
-    {isDemo(account.email) && <p className="mt-3 inline-flex items-center gap-2 rounded-full bg-amarillo/60 px-3 py-1 text-sm font-bold text-azul print:hidden">
-      <Icon name="alerta" className="size-4" /> Cuenta de demostración · datos ficticios guardados en la base
-    </p>}
-    <div className="mt-6">{has('academico.calificar') ? <VistaDocente slug={slug} />
-      : has('academico.consultar') ? <VistaEstudiante slug={slug} />
+    <EtiquetaDemo />
+    {slug === 'logros' && <div className="mt-6"><Pestanas label="Logros" valor={vista} onChange={setVista} opciones={[
+      { id: 'mios', nombre: has('academico.calificar') || has('academico.consultar') ? 'Mis logros' : 'Logros por asignatura' },
+      { id: 'todas', nombre: 'Todas las insignias y cómo ganarlas' },
+    ]} /></div>}
+    <div className="mt-6">{todas ? <TodasLasInsignias /> : has('academico.calificar') ? <VistaDocente slug={slug} />
+      : has('academico.consultar') ? <VistaEstudiante slug={slug} verTodas={() => { setVista('todas'); window.scrollTo({ top: 0 }) }} />
       : has('academico.administrar') ? <VistaAdministracion slug={slug} />
       : <Vacio>Tu cuenta no tiene acceso a la información académica.</Vacio>}</div>
   </>

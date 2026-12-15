@@ -39,8 +39,8 @@ export function LoginForm({ onMood, onError }: { onMood: (mood: Mood) => void; o
     if (status !== 'ready') return
     const input = email.current!
     const missing: Errors = {}
-    if (!input.value.trim()) missing.email = 'Escribe tu correo.'
-    else if (!input.validity.valid) missing.email = 'Revisa el correo. Ejemplo: nombre@colegio.edu'
+    if (!input.value.trim()) missing.email = 'Escribe tu correo o tu código.'
+    else if (input.value.includes('@') && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(input.value.trim())) missing.email = 'Revisa el correo. Ejemplo: nombre@colegio.edu'
     if (!password.current!.value) missing.password = 'Escribe tu contraseña.'
     if (missing.email || missing.password) return fail(missing)
     setErrors({})
@@ -68,8 +68,8 @@ export function LoginForm({ onMood, onError }: { onMood: (mood: Mood) => void; o
   return (
     <form method="post" noValidate onSubmit={submit} className="mt-6 grid gap-5">
       <div className="login-line [--d:130ms]">
-        <label className="font-bold" htmlFor="email">Correo electrónico</label>
-        <input ref={email} id="email" name="email" type="email" inputMode="email" autoCapitalize="none" spellCheck={false} autoComplete="username" maxLength={254} required
+        <label className="font-bold" htmlFor="email">Correo o código</label>
+        <input ref={email} id="email" name="email" type="text" autoCapitalize="none" spellCheck={false} autoComplete="username" maxLength={254} required
           aria-invalid={Boolean(errors.email)} aria-describedby={errors.email ? 'email-error' : undefined}
           onFocus={() => onMood('email')} onBlur={() => onMood('idle')} onChange={() => setErrors(e => ({ ...e, email: undefined, form: undefined }))}
           className={field + border(errors.email)} />

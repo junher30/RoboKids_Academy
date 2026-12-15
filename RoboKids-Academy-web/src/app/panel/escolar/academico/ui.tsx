@@ -1,6 +1,7 @@
 'use client'
 
-import type { ReactNode } from 'react'
+import { useState, type ReactNode } from 'react'
+import { ApiError } from '@/api'
 
 export const box = 'rounded-3xl bg-blanco p-6 shadow-[0_18px_40px_-24px_rgb(63_81_181/.5)]'
 export const th = 'px-3 py-3 text-left text-sm font-bold'
@@ -36,3 +37,26 @@ export function Cifras({ items }: { items: [string, ReactNode, string?][] }) {
 }
 
 export const Vacio = ({ children }: { children: ReactNode }) => <p className={box + ' text-lg'}>{children}</p>
+
+export function Etiqueta({ tono, children }: { tono: 'ok' | 'mal' | 'info'; children: ReactNode }) {
+  return <span className={`inline-block rounded-full px-3 py-0.5 text-sm font-bold ${tono === 'ok' ? 'bg-amarillo text-carbon' : tono === 'mal' ? 'bg-rojo text-blanco' : 'bg-cielo text-azul'}`}>{children}</span>
+}
+
+export function Barra({ valor, tono = 'bg-amarillo' }: { valor: number; tono?: string }) {
+  return <span aria-hidden="true" className="mt-1.5 block h-3 overflow-hidden rounded-full bg-cielo"><span className={`block h-full rounded-full ${tono}`} style={{ width: `${Math.min(100, Math.max(0, valor))}%` }} /></span>
+}
+
+/** Ejecuta un cambio en la API: evita envíos dobles y guarda el aviso para mostrarlo con <Aviso>. */
+export function useAccion() {
+  const [ocupado, setOcupado] = useState(false)
+  const [aviso, setAviso] = useState<{ ok: boolean; texto: string }>()
+  async function ejecutar(accion: () => Promise<unknown>, listo = '') {
+    setOcupado(true); setAviso(undefined)
+    try { await accion(); setAviso(listo ? { ok: true, texto: listo } : undefined); return true }
+    catch (e) { setAviso({ ok: false, texto: e instanceof ApiError ? e.message : 'Ocurrió un problema. Intenta de nuevo.' }); return false }
+    finally { setOcupado(false) }
+  }
+  return { ocupado, aviso, ejecutar }
+}
+export const Aviso = ({ aviso }: { aviso?: { ok: boolean; texto: string } }) =>
+  <p role={aviso?.ok ? 'status' : 'alert'} className={`rounded-xl p-3 font-semibold empty:hidden ${aviso?.ok ? 'bg-cielo' : 'border-2 border-rojo'}`}>{aviso?.texto}</p>

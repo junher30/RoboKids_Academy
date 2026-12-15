@@ -21,6 +21,9 @@ export function adminItems(account: Account): MenuItem[] {
   const has = (p: string) => account.permisos.includes(p)
   return [
     ...(has('usuarios.ver') ? [{ href: '/panel/admin/cuentas', label: 'Cuentas y permisos', icon: 'usuarios' as const }] : []),
+    ...(has('usuarios.administrar') && has('academico.administrar') ? [{ href: '/panel/admin/importar', label: 'Importar estudiantes', icon: 'mas' as const }] : []),
+    ...(has('usuarios.ver') && has('usuarios.administrar') ? [{ href: '/panel/admin/reconocimientos', label: 'Reconocimientos', icon: 'logros' as const }] : []),
+    ...(has('usuarios.administrar') ? [{ href: '/panel/admin/fotos', label: 'Fotos por autorizar', icon: 'persona' as const }] : []),
     ...(has('academico.administrar') ? [{ href: '/panel/escolar/horario-clases', label: 'Horarios de clase', icon: 'horario' as const }] : []),
     ...(has('academico.administrar') ? [{ href: '/panel/admin/academico', label: 'Estructura académica', icon: 'plan' as const }] : []),
     ...(has('historial.ver') ? [{ href: '/panel/admin/historial', label: 'Historial', icon: 'historial' as const }] : []),
@@ -29,7 +32,7 @@ export function adminItems(account: Account): MenuItem[] {
 
 export type SchoolItem = { slug: string; label: string; icon: IconName; text: string; /** Solo para la administración. */ soloAdmin?: true }
 
-// Apartados de la plataforma escolar, por categoría. Académico (fase 2) ya usa datos reales; los demás grupos llegan en las fases 3 a 6.
+// Apartados de la plataforma escolar, por categoría. Todos usan datos de la base.
 export const schoolGroups: { title: string; items: SchoolItem[] }[] = [
   { title: 'Académico', items: [
     { slug: 'logros', label: 'Logros', icon: 'logros', text: 'Los logros de cada asignatura en el periodo.' },
@@ -43,7 +46,7 @@ export const schoolGroups: { title: string; items: SchoolItem[] }[] = [
     { slug: 'panel-de-control', label: 'Panel de Control', icon: 'tablero', text: 'Un resumen de todo lo pendiente en un solo lugar.' },
     { slug: 'agenda-virtual', label: 'Agenda virtual', icon: 'agenda', text: 'Las tareas y compromisos anotados día a día.' },
     { slug: 'bandeja-de-entrada', label: 'Bandeja de Entrada', icon: 'bandeja', text: 'Mensajes entre estudiantes, docentes y la administración.' },
-    { slug: 'enviar-tareas', label: 'Enviar Tareas', icon: 'enviar', text: 'Para entregar las tareas sin salir de la plataforma.' },
+    { slug: 'enviar-tareas', label: 'Enviar Tareas', icon: 'enviar', text: 'Para enviar y entregar las tareas sin salir de la plataforma.' },
     { slug: 'control-lectura-tareas', label: 'Control lectura tareas', icon: 'lectura', text: 'Quién ya leyó cada tarea enviada.' },
     { slug: 'circulares', label: 'Circulares', icon: 'circular', text: 'Los comunicados oficiales del colegio.' },
   ] },
@@ -65,7 +68,8 @@ export const schoolGroups: { title: string; items: SchoolItem[] }[] = [
     { slug: 'reportes-parciales', label: 'Reportes parciales', icon: 'reporte', text: 'Los reportes del corte parcial.' },
   ] },
   { title: 'Cuenta', items: [
-    { slug: 'cambiar-clave', label: 'Cambiar Clave', icon: 'clave', text: 'Para cambiar la clave de la plataforma escolar.' },
+    { slug: 'foto-de-perfil', label: 'Foto de perfil', icon: 'persona', text: 'Para poner o cambiar tu foto.' },
+    { slug: 'cambiar-clave', label: 'Cambiar Clave', icon: 'clave', text: 'Para cambiar la clave de la plataforma escolar.', soloAdmin: true },
   ] },
 ]
 export const schoolItems = schoolGroups.flatMap(g => g.items)

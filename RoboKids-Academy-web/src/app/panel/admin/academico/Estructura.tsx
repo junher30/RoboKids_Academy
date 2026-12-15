@@ -14,7 +14,7 @@ type Datos = {
   cursos: { id: string; nombre: string; directorId: string | null; estudiantes: number }[]
   cargas: { id: string; cursoId: string; asignaturaId: string; docenteId: string; intensidad: number }[]
   docentes: { id: string; nombre: string }[]
-  estudiantes: { id: string; nombre: string; cursoId: string | null }[]
+  estudiantes: { id: string; nombre: string; codigo: string | null; cursoId: string | null }[]
 }
 type Ctx = { datos: Datos; ejecutar: (fn: () => Promise<unknown>, ok?: string) => Promise<boolean> }
 
@@ -115,22 +115,50 @@ function Cursos({ datos, ejecutar }: Ctx) {
   </>
 }
 
+/** Matrícula por curso. Se pueden elegir varios estudiantes y moverlos juntos, por ejemplo al pasar de año. */
 function Matricula({ datos, ejecutar }: Ctx) {
   const [q, setQ] = useState('')
-  const lista = datos.estudiantes.filter(e => e.nombre.toLowerCase().includes(q.trim().toLowerCase()))
+  const [cursoId, setCursoId] = useState(datos.cursos[0]?.id ?? '')
+  const [elegidos, setElegidos] = useState<string[]>([])
+  const [destino, setDestino] = useState('')
+  const [ocupado, setOcupado] = useState(false)
   if (!datos.cursos.length) return <p className={box}>Primero crea un curso.</p>
+  const plano = (t: string) => t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase()
+  const busca = plano(q.trim())
+  // Al buscar se mira en todo el colegio; si no, solo el curso elegido.
+  const lista = datos.estudiantes.filter(e => busca ? plano(e.nombre + ' ' + (e.codigo ?? '')).includes(busca) : (e.cursoId ?? '') === cursoId)
+  const visibles = lista.slice(0, 100)
+  const nombreDe = (id: string) => datos.cursos.find(c => c.id === id)?.nombre ?? 'sin curso'
+  const sinCurso = datos.estudiantes.filter(e => !e.cursoId).length
+  const yaHay = datos.cursos.find(c => c.id === destino)?.estudiantes ?? 0
+  async function mover() {
+    const a = destino === 'ninguno' ? 'sin curso' : nombreDe(destino)
+    if (!confirm(`¿Mover ${elegidos.length} estudiantes a ${a}?${yaHay ? ` Ese curso ya tiene ${yaHay}.` : ''} Sus notas y fallas del curso anterior dejarán de verse en sus boletines.`)) return
+    setOcupado(true)
+    if (await ejecutar(() => api('/academic/admin/enrollments/move', { estudiantes: elegidos, cursoId: destino === 'ninguno' ? null : destino }), `${elegidos.length} estudiantes quedaron en ${a}.`)) setElegidos([])
+    setOcupado(false)
+  }
   return <>
-    <label className="block max-w-sm font-semibold">Buscar estudiante<input value={q} onChange={e => setQ(e.target.value)} className={campo} /></label>
-    <div className="mt-6"><Tabla caption="Matrícula" head={['Estudiante', 'Curso']}>
-      {lista.map(e => <tr key={e.id}>
-        <th scope="row" className={td + ' text-left font-semibold'}>{e.nombre}</th>
-        <td className={td}><label><span className="sr-only">Curso de {e.nombre}</span>
-          <select value={e.cursoId ?? ''} className="min-h-11 w-full max-w-xs rounded-lg border-2 border-carbon/30 bg-blanco px-2"
-            onChange={ev => ejecutar(() => api(`/academic/admin/enrollments/${e.id}`, { cursoId: ev.target.value || null }, 'PUT'), ev.target.value ? `${e.nombre} quedó matriculado.` : `${e.nombre} quedó sin curso.`)}>
-            <option value="">Sin curso</option>{datos.cursos.map(c => <option key={c.id} value={c.id}>{c.nombre}</option>)}
-          </select></label></td>
-      </tr>)}
-    </Tabla></div>
+    <div className="grid gap-4 sm:grid-cols-2">
+      <label className="font-semibold">Curso<select value={cursoId} disabled={!!busca} onChange={e => { setCursoId(e.target.value); setElegidos([]) }} className={campo}>
+        {datos.cursos.map(c => <option key={c.id} value={c.id}>{c.nombre} · {c.estudiantes} estudiantes</option>)}<option value="">Sin curso · {sinCurso} estudiantes</option></select></label>
+      <label className="font-semibold">Buscar en todo el colegio<input type="search" value={q} onChange={e => { setQ(e.target.value); setElegidos([]) }} placeholder="Nombre o código" className={campo} /></label>
+    </div>
+    {visibles.length === 0 ? <p className={box + ' mt-6'}>{busca ? 'Nadie coincide con la búsqueda.' : 'No hay estudiantes aquí.'}</p> : <>
+      <div className={box + ' mt-6 flex flex-wrap items-end gap-3 py-4'}>
+        <label className="flex min-h-12 items-center gap-3 font-semibold"><input type="checkbox" className="size-5 accent-azul" checked={visibles.every(e => elegidos.includes(e.id))} onChange={e => setElegidos(e.target.checked ? visibles.map(x => x.id) : [])} />Elegir todos ({visibles.length})</label>
+        <label className="min-w-48 flex-1 font-semibold">Mover a<select value={destino} onChange={e => setDestino(e.target.value)} className={campo}><option value="" disabled>Elige un curso</option>{datos.cursos.filter(c => busca || c.id !== cursoId).map(c => <option key={c.id} value={c.id}>{c.nombre}</option>)}<option value="ninguno">Sin curso</option></select></label>
+        <button className={boton} disabled={ocupado || !elegidos.length || !destino} onClick={mover}>Mover {elegidos.length || ''}</button>
+        <p className="w-full text-sm">Al pasar de año, imprime antes los boletines y empieza por el grado más alto, para no mezclar cursos. Deja sin marcar a quienes repiten.</p>
+      </div>
+      <div className="mt-4"><Tabla caption="Matrícula" head={['Elegir', 'Estudiante', 'Código', 'Curso']}>
+        {visibles.map(e => <tr key={e.id}>
+          <td className={td}><label className="grid size-11 place-items-center"><span className="sr-only">Elegir a {e.nombre}</span><input type="checkbox" className="size-5 accent-azul" checked={elegidos.includes(e.id)} onChange={x => setElegidos(x.target.checked ? [...elegidos, e.id] : elegidos.filter(id => id !== e.id))} /></label></td>
+          <th scope="row" className={td + ' text-left font-semibold'}>{e.nombre}</th><td className={td}>{e.codigo ?? '—'}</td><td className={td}>{nombreDe(e.cursoId ?? '')}</td>
+        </tr>)}
+      </Tabla></div>
+      {lista.length > 100 && <p className="mt-3 text-sm">Se muestran 100 de {lista.length}. Escribe más letras para encontrar a alguien.</p>}
+    </>}
   </>
 }
 

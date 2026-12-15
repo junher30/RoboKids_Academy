@@ -1,9 +1,10 @@
 import { createHash } from 'node:crypto'
-import { BadRequestException, Body, Controller, Get, HttpCode, Inject, Post, Req, Res } from '@nestjs/common'
+import { BadRequestException, Body, Controller, ForbiddenException, Get, HttpCode, Inject, Post, Req, Res } from '@nestjs/common'
 import type { CookieOptions, Request, Response } from 'express'
 import { CurrentAccount, Public, cookieName, sessionToken } from './access.guard.js'
 import { AuthService, type Account } from './auth.service.js'
 import { checkPassword, credentialFor } from './passwords.js'
+import { rank } from '../administration/rules.js'
 import { Database } from '../database.js'
 
 const cookieOptions = (): CookieOptions => ({
@@ -30,7 +31,7 @@ export class AuthController {
     const { email, password, remember } = (body ?? {}) as Record<string, unknown>
     if (typeof email !== 'string' || typeof password !== 'string' || !email.trim() || !password
       || email.length > 254 || password.length > 256) {
-      throw new BadRequestException('Indica tu correo y contraseña.')
+      throw new BadRequestException('Indica tu correo o código y tu contraseña.')
     }
     const result = await this.auth.login(email, password, remember === true, request.ip ?? 'desconocida')
     await this.auth.logout(sessionToken(request))
@@ -53,10 +54,11 @@ export class AuthController {
     return account
   }
 
-  /** Cambiar la propia clave. Cierra las demás sesiones abiertas. */
+  /** Cambiar la propia clave, solo la administración: la de estudiantes y docentes la define el colegio. Cierra las demás sesiones abiertas. */
   @Post('me/password')
   @HttpCode(204)
   async changePassword(@Body() body: unknown, @CurrentAccount() account: Account, @Req() request: Request) {
+    if (rank(account.roles) < 2) throw new ForbiddenException('Tu clave la administra el colegio. Si la olvidaste o alguien más la conoce, pide una nueva a la administración.')
     const { actual, nueva } = (body ?? {}) as Record<string, unknown>
     if (typeof actual !== 'string' || typeof nueva !== 'string' || !actual || actual.length > 256) {
       throw new BadRequestException('Escribe tu clave actual y la nueva.')
