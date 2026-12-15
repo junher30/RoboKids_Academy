@@ -38,12 +38,16 @@ scp -p .env.venta USUARIO@IP:robokids/.env.venta
 6. **Encender** (la primera vez tarda varios minutos):
 
 ```bash
-ssh USUARIO@IP 'cd robokids && docker compose -f compose.venta.yml --env-file .env.venta up -d --build'
+ssh USUARIO@IP 'cd robokids && docker compose -f compose.venta.yml --env-file .env.venta --profile https up -d --build'
 ```
 
 Caddy obtiene y renueva solo el certificado HTTPS, si el dominio ya apunta al servidor. La API y la base no quedan abiertas a internet. Al arrancar se aplican las migraciones y, si la base está vacía, se crea el colegio.
 
 **Actualizar:** repite el envío del código y el último paso. Los datos se conservan.
+
+### Servidor que ya tiene nginx
+
+Es el caso del servidor actual, que aloja otros sitios. El código está en `/opt/robokids-venta` y la web queda en `127.0.0.1:3100`; no se enciende Caddy. Falta un registro DNS `A` para el subdominio, un sitio de nginx que apunte a ese puerto y su certificado con `certbot --nginx`.
 
 ## Mantenimiento
 
